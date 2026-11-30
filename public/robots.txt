@@ -1,0 +1,8 @@
+# smugpara.com
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /order/
+Disallow: /api/
+
+Sitemap: https://smugpara.com/sitemap.xml

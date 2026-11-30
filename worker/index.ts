@@ -12,7 +12,7 @@
 // - Wrong addresses: the app still loads and shows its 404 screen, but the reply is marked 404 so Google
 //   doesn't list it as a real page.
 
-import { NOT_FOUND_META, OTHER_ROUTES, PAGE_META, cleanPath, type PageMeta } from '../src/lib/pageMeta'
+import { NOT_FOUND_META, OTHER_ROUTES, PAGE_META, SITEMAP_PATHS, cleanPath, type PageMeta } from '../src/lib/pageMeta'
 
 interface Env {
   ASSETS: { fetch: (req: Request | string) => Promise<Response> }
@@ -155,6 +155,7 @@ function metaPage(page: Response, origin: string, path: string, m: PageMeta): Re
     `<meta name="twitter:image" content="${esc(logo)}" />`,
     `<link rel="canonical" href="${esc(canonical)}" />`,
   )
+  if (m.noindex) tags.push(`<meta name="robots" content="noindex" />`)
   return rewrite(page, m.title, tags)
 }
 
@@ -165,6 +166,22 @@ function notFoundPage(page: Response): Response {
     `<meta name="robots" content="noindex" />`,
   ], 'no-store')
   return new Response(out.body, { status: 404, headers: out.headers })
+}
+
+/** /sitemap.xml: the public pages plus every live product, so Google finds the https://smugpara.com addresses. */
+async function sitemap(env: Env, origin: string): Promise<Response> {
+  const cfg = await loadConfig(env, origin)
+  let products: { slug: string; updated_at?: string | null }[] = []
+  if (cfg) {
+    const res = await fetch(`${cfg.url}/rest/v1/products?active=eq.true&select=*`, { headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` }, cf: { cacheTtl: 300 } } as RequestInit).catch(() => null)
+    if (res?.ok) products = await res.json().catch(() => []) as typeof products
+  }
+  const urls = [
+    ...SITEMAP_PATHS.map((p) => `  <url><loc>${HOME}${p === '/' ? '/' : p}</loc></url>`),
+    ...products.map((p) => `  <url><loc>${HOME}/shop/${esc(p.slug)}</loc>${p.updated_at ? `<lastmod>${p.updated_at.slice(0, 10)}</lastmod>` : ''}</url>`),
+  ]
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
 }
 
 const json = (body: unknown, status = 200) =>
@@ -242,6 +259,7 @@ export default {
     if (url.pathname === '/api/ai-art') {
       return req.method === 'POST' ? aiArt(req, env, url.origin) : json({ error: 'Use POST.' }, 405)
     }
+    if (url.pathname === '/sitemap.xml') return sitemap(env, url.origin)
     const special = /^\/(shop|d)\//.test(url.pathname)
     if (!special) {
       const path = cleanPath(url.pathname)
@@ -252,7 +270,11 @@ export default {
         if (meta) return metaPage(await appPage(env, url.origin), url.origin, path, meta)
         if (!OTHER_ROUTES.test(path)) return notFoundPage(await appPage(env, url.origin))
       }
-      return env.ASSETS.fetch(req) // the home page, admin, order pages and every file, served as before
+      const res = await env.ASSETS.fetch(req) // the home page, admin, order pages and every file, served as before
+      // A file that doesn't exist (e.g. /old-sitemap.xml, /wp-login.php) would otherwise get the app's page with a 200,
+      // which Google reads as a broken page. Send a plain 404 instead.
+      const isMissingFile = /\.[a-z0-9]+$/i.test(path) && !/\.html?$/i.test(path) && (res.headers.get('Content-Type') ?? '').includes('text/html')
+      return isMissingFile ? new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } }) : res
     }
     const page = await env.ASSETS.fetch(new Request(`${url.origin}/`, req))
     const slug = url.pathname.match(/^\/shop\/([a-z0-9-]+)\/?$/i)?.[1]
