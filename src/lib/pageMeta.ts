@@ -3,7 +3,8 @@
 // link previews (WhatsApp, Instagram, iMessage) see them, and the app (lib/usePageMeta.ts) keeps them right as
 // people move between pages. Plain data only: the Worker can't use anything from the browser.
 
-export interface PageMeta { title: string; description: string }
+/** noindex: a private or step-in-a-flow page (sign-in, account, checkout) that Google should not list. */
+export interface PageMeta { title: string; description: string; noindex?: boolean }
 
 /** The one public address of the shop. */
 export const SITE = 'https://smugpara.com'
@@ -32,10 +33,12 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/signin': {
     title: 'Sign in | Smug Para',
     description: 'Sign in to Smug Para to save your designs, follow your orders and earn rewards. No password needed.',
+    noindex: true,
   },
   '/account': {
     title: 'My account | Smug Para',
     description: 'Your Smug Para designs, orders, points and rewards.',
+    noindex: true,
   },
   '/character': {
     title: 'Character Tees: put yourself in the world | Smug Para',
@@ -52,6 +55,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/checkout': {
     title: 'Checkout | Smug Para',
     description: 'Place your Smug Para order for delivery or pickup in Trinidad and Tobago.',
+    noindex: true,
   },
   '/terms': {
     title: 'Terms of service | Smug Para',
@@ -66,6 +70,9 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: 'How returns and exchanges work at Smug Para for custom orders and ready-made tees.',
   },
 }
+
+/** Public pages listed in /sitemap.xml (served by the Worker), with product pages added from the database. */
+export const SITEMAP_PATHS = ['/', '/shop', '/character', '/faq', '/track', '/terms', '/privacy', '/returns']
 
 /** Real pages that have no entry above. Anything else without a file extension is a wrong address (a 404). */
 export const OTHER_ROUTES = /^\/(admin(\/.*)?|order\/[^/]+)$/
