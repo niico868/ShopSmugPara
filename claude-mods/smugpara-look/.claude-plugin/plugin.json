@@ -1,0 +1,9 @@
+{
+  "name": "smugpara-look",
+  "version": "0.1.0",
+  "description": "Smug Para brand colours for Claude: clean white and red by day, a night dock by night.",
+  "author": {
+    "name": "Smug Para"
+  },
+  "license": "UNLICENSED"
+}

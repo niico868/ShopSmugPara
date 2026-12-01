@@ -1,0 +1,9 @@
+{
+  "name": "smugpara-mods",
+  "owner": { "name": "Smug Para" },
+  "metadata": { "description": "Claude mods for the Smug Para shop: brand theme, dock panel and /newdrop." },
+  "plugins": [
+    { "name": "smugpara-look", "source": "./claude-mods/smugpara-look", "description": "Smug Para colours for Claude: white and signal red, with a dark night version." },
+    { "name": "smugpara-dock", "source": "./claude-mods/smugpara-dock", "description": "Dock panel with the weekly cargo countdown and a shop to-do list, plus /todo and /newdrop." }
+  ]
+}
