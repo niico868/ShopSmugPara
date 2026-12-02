@@ -25,6 +25,5 @@ def go():
     b=place_box(b,back,601,0,446,top=231)
     b=place_box(b,one,342,784,60)
     b=place_box(b,tb,205,352,80,rot=60)
-    b=place_box(b,rif,998,366,86,rot=-60)
     on_white(b,f'{OUT}/board-brothers-v1-back.jpg')
 if __name__=='__main__': go()
