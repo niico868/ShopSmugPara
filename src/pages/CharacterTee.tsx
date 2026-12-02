@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
-import { Check, ChevronLeft, ChevronRight, Images, Lock, Minus, Plus, RefreshCw, Trash2, UserPlus } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Images, Lock, Minus, MonitorSmartphone, Plus, RefreshCw, Trash2, UserPlus } from 'lucide-react'
 import { listProducts, uploadFace } from '../lib/api'
 import type { OrderItem, Product } from '../lib/types'
 import { Button, Empty, Input, PageLoader, Select, Textarea } from '../components/ui'
 import { ProductImg } from '../components/ProductImg'
 import { SlotArt } from '../components/character/SlotArt'
+import { WA_GREEN, WhatsAppOrder } from '../components/character/WhatsAppOrder'
+import { WhatsAppIcon } from '../components/icons'
 import { cx, money, uid } from '../lib/format'
 import { useCart } from '../store/cart'
 import { toast } from '../components/Toast'
@@ -26,11 +29,14 @@ const ACTION_IDEAS = ['counting cash on the jetty', 'steering the pirogue', 'lea
 const people = (n: number) => Array.from({ length: n }, () => blankPerson(uid()))
 /** Which card is lit on the first screen. Squad is just a team of 6 or more. */
 type Who = 'solo' | 'duo' | 'team' | 'squad'
+/** Before step 1 the customer picks how to order (owner, 2 Dec 2026): online keeps the steps, WhatsApp is a short form. */
+type How = 'online' | 'whatsapp'
 
 export default function CharacterTee() {
   const add = useCart((s) => s.add)
   const navigate = useNavigate()
   const [products, setProducts] = useState<Record<string, Product> | null | undefined>()
+  const [how, setHow] = useState<How | null>(null)
   const [step, setStep] = useState(0)
   const [picked, setPicked] = useState(false)
   const [mode, setMode] = useState<Mode>('solo')
@@ -193,7 +199,7 @@ export default function CharacterTee() {
         </div>
 
         <div ref={top} className="scroll-mt-24">
-          {step === 0 && (
+          {how !== 'whatsapp' && step === 0 && (
             <>
               <p className="text-sm font-semibold uppercase tracking-widest text-acid">{MODE_COPY.solo.eyebrow}</p>
               <h1 className="mt-2 whitespace-pre-line font-poster text-2xl uppercase leading-tight tracking-wide sm:text-3xl">{MODE_COPY.solo.title}</h1>
@@ -201,9 +207,33 @@ export default function CharacterTee() {
             </>
           )}
 
+          {/* How to order: online (the steps below) or WhatsApp (a short form and a chat) */}
+          {how === null && (
+            <div className="mt-8 animate-rise">
+              <h2 className="font-poster text-xl uppercase tracking-wide">How do you want to order?</h2>
+              <div className="mt-4 grid gap-3">
+                <HowCard onClick={() => { sfx('select'); setHow('online'); go(0) }} icon={<MonitorSmartphone size={22} />} iconCls="bg-black text-white"
+                  title="Set up online" sub="Upload your photos and pay right here in 5 quick steps." />
+                <HowCard onClick={() => { sfx('select'); setHow('whatsapp'); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} icon={<WhatsAppIcon size={22} />} iconCls={WA_GREEN}
+                  title="Order on WhatsApp" sub="Leave your name and number, then chat with us and send your photos there." />
+              </div>
+              <p className="mt-3 border-l-2 border-acid pl-3 text-sm text-ink-200">From {money(soloPrice)} a tee. {CREW_LINE}</p>
+            </div>
+          )}
+            {/* Phones: the same two choices pinned to the bottom, so they show before the scroll. Portalled to body because the page wrapper keeps a transform. */}
+            {how === null && createPortal(
+            <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-ink-800 bg-white/95 p-3 backdrop-blur md:hidden">
+              <Button size="lg" className="min-w-0 flex-1 !px-3" onClick={() => { sfx('select'); setHow('online'); go(0) }}>Set up online</Button>
+              <button onClick={() => { sfx('select'); setHow('whatsapp'); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
+                className={cx('flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 py-3.5 text-base font-semibold active:scale-[.96]', WA_GREEN)}><WhatsAppIcon size={18} /> WhatsApp</button>
+            </div>, document.body)}
+
+          {how === 'whatsapp' && <WhatsAppOrder soloPrice={soloPrice} teamPrice={teamPrice} bigPrice={bigPrice} onBack={() => setHow(null)} />}
+
+          {how === 'online' && <>
           {/* Progress: where you are, and a way back */}
           <div className={cx('flex items-center gap-3', step === 0 ? 'mt-8' : 'mt-0')}>
-            {step > 0 && <button onClick={() => go(step - 1)} className="-ml-2 rounded-full p-2 text-ink-400 hover:text-black" aria-label="Back"><ChevronLeft size={20} /></button>}
+            <button onClick={() => (step > 0 ? go(step - 1) : setHow(null))} className="-ml-2 rounded-full p-2 text-ink-400 hover:text-black" aria-label={step > 0 ? 'Back' : 'Other ways to order'}><ChevronLeft size={20} /></button>
             <div className="flex-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-ink-400">Step {step + 1} of {STEPS.length}</p>
               <div className="mt-1.5 flex gap-1" aria-hidden>{STEPS.map((s, i) => <span key={s} className={cx('h-1 flex-1 rounded-full transition', i <= step ? 'bg-black' : 'bg-ink-800')} />)}</div>
@@ -402,10 +432,26 @@ export default function CharacterTee() {
               </Button>
             </div>
           </div>
+          </>}
           <p className="mt-6 hidden text-xs text-ink-400 md:block">{PRICE_INCLUDES}. Original fan-inspired artwork, not official or endorsed by any studio.</p>
         </div>
       </div>
     </div>
+  )
+}
+
+/** One of the two ways to order, on the first screen. */
+function HowCard({ onClick, icon, iconCls, title, sub }: { onClick: () => void; icon: ReactNode; iconCls: string; title: string; sub: string }) {
+  return (
+    <button onClick={onClick}
+      className="group flex w-full items-center gap-4 rounded-2xl border border-ink-700 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-black hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,.25)] active:scale-[.98] sm:p-5">
+      <span className={cx('grid h-12 w-12 shrink-0 place-items-center rounded-full transition group-hover:scale-105', iconCls)}>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <b className="block text-base">{title}</b>
+        <span className="block text-sm text-ink-400">{sub}</span>
+      </span>
+      <ArrowRight size={18} className="shrink-0 text-ink-400 transition group-hover:translate-x-1 group-hover:text-black" />
+    </button>
   )
 }
 

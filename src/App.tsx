@@ -29,6 +29,7 @@ const Designs = lazy(() => import('./pages/admin/Designs'))
 const SettingsPage = lazy(() => import('./pages/admin/SettingsPage'))
 const Rewards = lazy(() => import('./pages/admin/Rewards'))
 const ContrabandAdmin = lazy(() => import('./pages/admin/Contraband'))
+const WhatsAppLeads = lazy(() => import('./pages/admin/WhatsAppLeads'))
 
 function NotFound() {
   const { pathname } = useLocation()
@@ -72,6 +73,7 @@ export default function App() {
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="products" element={<Products />} />
           <Route path="designs" element={<Designs />} />
+          <Route path="whatsapp" element={<WhatsAppLeads />} />
           <Route path="rewards" element={<Rewards />} />
           <Route path="contraband" element={<ContrabandAdmin />} />
           <Route path="settings" element={<SettingsPage />} />

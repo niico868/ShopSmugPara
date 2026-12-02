@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Coins, LayoutDashboard, LogOut, Map, Package, Palette, Settings, ShoppingCart, ExternalLink, Menu } from 'lucide-react'
+import { Coins, LayoutDashboard, LogOut, Map, MessageCircle, Package, Palette, Settings, ShoppingCart, ExternalLink, Menu } from 'lucide-react'
 import { adminSignOut, isAdmin, subscribeOrders } from '../../lib/api'
+import { subscribeLeads } from '../../lib/whatsappLeads'
 import { DEMO } from '../../lib/supabase'
 import { Logo } from '../../components/Layout'
 import { PageLoader } from '../../components/ui'
@@ -14,6 +15,7 @@ const NAV = [
   { to: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   { to: '/admin/products', label: 'Products', icon: Package },
   { to: '/admin/designs', label: 'Custom designs', icon: Palette },
+  { to: '/admin/whatsapp', label: 'WhatsApp orders', icon: MessageCircle },
   { to: '/admin/rewards', label: 'Rewards', icon: Coins },
   { to: '/admin/contraband', label: 'Contraband', icon: Map },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
@@ -41,6 +43,16 @@ export default function AdminLayout() {
     return subscribeOrders((o) => {
       if (o?.code) {
         toast.success(`New order ${o.code} from ${o.customer_name}`)
+        ping()
+      }
+    })
+  }, [ok])
+  // A Character Tee customer chose "Order on WhatsApp": ping, wherever the owner is in Admin.
+  useEffect(() => {
+    if (!ok) return
+    return subscribeLeads((l) => {
+      if (l?.ref) {
+        toast.success(`New WhatsApp order ${l.ref} from ${l.name}`)
         ping()
       }
     })
