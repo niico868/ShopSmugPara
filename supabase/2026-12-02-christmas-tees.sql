@@ -262,10 +262,10 @@ Two riders, one boat, and the coast guard closing in. She keeps her eyes on the 
 THE DETAILS
 • Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem
 • Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it
-• Regular-fit tee in black or charcoal
+• Black regular-fit tee
 • Heavyweight cotton
 • Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
-   350, 'Christmas', '{#111111,#4A4A4C}', '{S,M,L,XL,2XL}',
+   350, 'Christmas', '{#111111}', '{S,M,L,XL,2XL}',
    '/products/bonnie-and-clyde-black-back.jpg', '{/products/bonnie-and-clyde-black-front.jpg}', true, true, false, '[
   {
     "id": "black",
@@ -276,17 +276,6 @@ THE DETAILS
     "images": [
       "/products/bonnie-and-clyde-black-back.jpg",
       "/products/bonnie-and-clyde-black-front.jpg"
-    ]
-  },
-  {
-    "id": "charcoal",
-    "style": "Regular tee",
-    "color": "Charcoal / teal print",
-    "swatch": "#4A4A4C",
-    "print": "#6CC5BE",
-    "images": [
-      "/products/bonnie-and-clyde-charcoal-back.jpg",
-      "/products/bonnie-and-clyde-charcoal-front.jpg"
     ]
   }
 ]'::jsonb),

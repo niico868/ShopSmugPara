@@ -169,13 +169,12 @@ export const seedProducts = (): Product[] => [
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111", "#4A4A4C"], "/products/bonnie-and-clyde-black-back.jpg",
-      "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it\n\u2022 Regular-fit tee in black or charcoal\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
+    ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111"], "/products/bonnie-and-clyde-black-back.jpg",
+      "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it\n\u2022 Black regular-fit tee\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
     images: ["/products/bonnie-and-clyde-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
       { id: "black", style: "Regular tee", color: "Black / teal print", swatch: "#111111", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-black-back.jpg", "/products/bonnie-and-clyde-black-front.jpg"] },
-      { id: "charcoal", style: "Regular tee", color: "Charcoal / teal print", swatch: "#4A4A4C", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-charcoal-back.jpg", "/products/bonnie-and-clyde-charcoal-front.jpg"] },
     ],
   },
   {

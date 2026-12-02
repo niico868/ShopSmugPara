@@ -16,4 +16,4 @@ def run():
     f=dipdye('regular','front')
     f=place_rel(f, nr, 0.53, 0.175); f=place_rel(f, da, 0.22, 0.75, -0.20); f=place_rel(f, cr, 0.19, 0.77, 0.22)
     on_white(f, f'{OUT}/rough-seas-front.jpg')
-run()
+if __name__=="__main__": run()

@@ -9,7 +9,7 @@
 --   3. Dead Run, Air Drip V2, SP Essential and Bonnie and Clyde show the back photo first.
 --   4. Air Drip V2 description no longer mentions sleeve prints.
 --   5. Rough Seas: the storm print now sits on the back under the SP logo, and the back shows first.
---   6. Bonnie and Clyde description mentions the SP logo above the back print.
+--   6. Bonnie and Clyde comes in black only (charcoal removed); description mentions the SP logo above the back print.
 -- The Results panel should end with 8 rows.
 -- =====================================================================
 
@@ -140,17 +140,6 @@ set image_url = '/products/bonnie-and-clyde-black-back.jpg',
       "/products/bonnie-and-clyde-black-back.jpg",
       "/products/bonnie-and-clyde-black-front.jpg"
     ]
-  },
-  {
-    "id": "charcoal",
-    "style": "Regular tee",
-    "color": "Charcoal / teal print",
-    "swatch": "#4A4A4C",
-    "print": "#6CC5BE",
-    "images": [
-      "/products/bonnie-and-clyde-charcoal-back.jpg",
-      "/products/bonnie-and-clyde-charcoal-front.jpg"
-    ]
   }
 ]'::jsonb
 where slug = 'bonnie-and-clyde';
@@ -176,9 +165,9 @@ Two riders, one boat, and the coast guard closing in. She keeps her eyes on the 
 THE DETAILS
 • Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem
 • Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it
-• Regular-fit tee in black or charcoal
+• Black regular-fit tee
 • Heavyweight cotton
-• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm' where slug = 'bonnie-and-clyde';
+• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm', colors = '{#111111}' where slug = 'bonnie-and-clyde';
 
 select name, price, image_url from public.products
 where slug in ('mj-survivor','hellfire-halo','smugglers-crewneck','dead-run','air-drip-v2','sp-essential','bonnie-and-clyde','rough-seas')
