@@ -170,7 +170,7 @@ export const seedProducts = (): Product[] => [
   },
   {
     ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111", "#4A4A4C"], "/products/bonnie-and-clyde-black-back.jpg",
-      "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering\n\u2022 Regular-fit tee in black or charcoal\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
+      "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it\n\u2022 Regular-fit tee in black or charcoal\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
     images: ["/products/bonnie-and-clyde-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
@@ -179,9 +179,9 @@ export const seedProducts = (): Product[] => [
     ],
   },
   {
-    ...p("rough-seas", "Rough Seas", 350, "Christmas", ["#9EB1C6"], "/products/rough-seas-front.jpg",
-      "THE STORY\nFour engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn't pick the weather. They picked the run. The manifest on the back tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.\n\nTHE DETAILS\n\u2022 Front: the storm crossing under ice-cut Smugglers lettering\n\u2022 Back: No Risk No Reward in storm grey, the SP monogram at the neck, the cargo manifest and the crossed-rifles crest at the hem\n\u2022 Limited edition dip-dye: sky blue fading down into deep-water black\n\u2022 Regular-fit tee, heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
-    images: ["/products/rough-seas-back.jpg"],
+    ...p("rough-seas", "Rough Seas", 350, "Christmas", ["#9EB1C6"], "/products/rough-seas-back.jpg",
+      "THE STORY\nFour engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn't pick the weather. They picked the run. The manifest on the front tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.\n\nTHE DETAILS\n\u2022 Back: the storm crossing under ice-cut Smugglers lettering, with the SP monogram above it\n\u2022 Front: No Risk No Reward in storm grey, the cargo manifest and the crossed-rifles crest at the hem\n\u2022 Limited edition dip-dye: sky blue fading down into deep-water black\n\u2022 Regular-fit tee, heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
+    images: ["/products/rough-seas-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {

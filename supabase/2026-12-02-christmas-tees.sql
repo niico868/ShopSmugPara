@@ -261,7 +261,7 @@ Two riders, one boat, and the coast guard closing in. She keeps her eyes on the 
 
 THE DETAILS
 • Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem
-• Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering
+• Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it
 • Regular-fit tee in black or charcoal
 • Heavyweight cotton
 • Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
@@ -292,16 +292,16 @@ THE DETAILS
 ]'::jsonb),
   ('rough-seas', 'Rough Seas',
    'THE STORY
-Four engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn''t pick the weather. They picked the run. The manifest on the back tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.
+Four engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn''t pick the weather. They picked the run. The manifest on the front tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.
 
 THE DETAILS
-• Front: the storm crossing under ice-cut Smugglers lettering
-• Back: No Risk No Reward in storm grey, the SP monogram at the neck, the cargo manifest and the crossed-rifles crest at the hem
+• Back: the storm crossing under ice-cut Smugglers lettering, with the SP monogram above it
+• Front: No Risk No Reward in storm grey, the cargo manifest and the crossed-rifles crest at the hem
 • Limited edition dip-dye: sky blue fading down into deep-water black
 • Regular-fit tee, heavyweight cotton
 • Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
    350, 'Christmas', '{#9EB1C6}', '{S,M,L,XL,2XL}',
-   '/products/rough-seas-front.jpg', '{/products/rough-seas-back.jpg}', true, true, false, null),
+   '/products/rough-seas-back.jpg', '{/products/rough-seas-front.jpg}', true, true, false, null),
   ('dead-run', 'Dead Run',
    'THE STORY
 Not every run makes it home. Down where the light gets thin, the boat rests on the sea floor with the bales still strapped in, and the sharks are the only crew left on watch. Everybody knew the price before they left the dock. No risk, no reward.

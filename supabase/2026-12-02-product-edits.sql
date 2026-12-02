@@ -8,7 +8,9 @@
 --   2. Smugglers Crewneck price becomes TTD 350.
 --   3. Dead Run, Air Drip V2, SP Essential and Bonnie and Clyde show the back photo first.
 --   4. Air Drip V2 description no longer mentions sleeve prints.
--- The Results panel should end with 7 rows.
+--   5. Rough Seas: the storm print now sits on the back under the SP logo, and the back shows first.
+--   6. Bonnie and Clyde description mentions the SP logo above the back print.
+-- The Results panel should end with 8 rows.
 -- =====================================================================
 
 update public.products set name = 'MJ - SVR' where slug = 'mj-survivor';
@@ -154,6 +156,30 @@ set image_url = '/products/bonnie-and-clyde-black-back.jpg',
 where slug = 'bonnie-and-clyde';
 
 -- Shows the result.
+update public.products
+set image_url = '/products/rough-seas-back.jpg',
+    images = '{/products/rough-seas-front.jpg}',
+    description = 'THE STORY
+Four engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn''t pick the weather. They picked the run. The manifest on the front tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.
+
+THE DETAILS
+• Back: the storm crossing under ice-cut Smugglers lettering, with the SP monogram above it
+• Front: No Risk No Reward in storm grey, the cargo manifest and the crossed-rifles crest at the hem
+• Limited edition dip-dye: sky blue fading down into deep-water black
+• Regular-fit tee, heavyweight cotton
+• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm'
+where slug = 'rough-seas';
+
+update public.products set description = 'THE STORY
+Two riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.
+
+THE DETAILS
+• Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem
+• Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it
+• Regular-fit tee in black or charcoal
+• Heavyweight cotton
+• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm' where slug = 'bonnie-and-clyde';
+
 select name, price, image_url from public.products
-where slug in ('mj-survivor','hellfire-halo','smugglers-crewneck','dead-run','air-drip-v2','sp-essential','bonnie-and-clyde')
+where slug in ('mj-survivor','hellfire-halo','smugglers-crewneck','dead-run','air-drip-v2','sp-essential','bonnie-and-clyde','rough-seas')
 order by name;
