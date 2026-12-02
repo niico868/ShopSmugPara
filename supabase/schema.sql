@@ -328,6 +328,48 @@ do $$ begin
   alter publication supabase_realtime add table public.order_events;
 exception when duplicate_object then null; end $$;
 
+-- ---------- WhatsApp orders for Character Tees (2026-12-02-whatsapp-leads.sql) ---
+create table if not exists public.whatsapp_leads (
+  id uuid primary key default gen_random_uuid(),
+  ref text not null default '',
+  name text not null,
+  phone text not null,
+  who text not null default 'solo',          -- solo, team or squad
+  people int not null default 1,
+  team_name text not null default '',
+  color text not null default 'Black',
+  sizes text not null default '',
+  scene text not null default '',
+  needed_by text not null default '',
+  note text not null default '',
+  status text not null default 'new',        -- new, contacted, photos, ordered, closed
+  admin_note text not null default '',
+  created_at timestamptz not null default now()
+);
+create index if not exists whatsapp_leads_created_idx on public.whatsapp_leads (created_at desc);
+
+alter table public.whatsapp_leads enable row level security;
+
+drop policy if exists "anyone adds a whatsapp lead" on public.whatsapp_leads;
+create policy "anyone adds a whatsapp lead" on public.whatsapp_leads for insert to anon, authenticated
+  with check (
+    status = 'new' and admin_note = ''
+    and char_length(name) between 1 and 80
+    and char_length(phone) between 5 and 30
+    and people between 1 and 50
+    and char_length(ref) <= 12 and char_length(team_name) <= 60 and char_length(color) <= 20
+    and char_length(sizes) <= 200 and char_length(scene) <= 300
+    and char_length(needed_by) <= 60 and char_length(note) <= 1000
+  );
+
+drop policy if exists "admins manage whatsapp leads" on public.whatsapp_leads;
+create policy "admins manage whatsapp leads" on public.whatsapp_leads for all
+  using (public.is_admin()) with check (public.is_admin());
+
+do $$ begin
+  alter publication supabase_realtime add table public.whatsapp_leads;
+exception when duplicate_object then null; end $$;
+
 -- =====================================================================
 -- LAST STEP: make yourself an admin. Create your user first under
 -- Authentication > Users > Add user, then run this with your email:
