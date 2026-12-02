@@ -29,15 +29,15 @@ where slug = 'sovereignty-fm';
 
 insert into public.products (slug, name, description, price, category, colors, sizes, image_url, images, featured, active, premium, variants)
 values
-  ('mj-survivor', 'MJ-Survivor',
+  ('mj-survivor', 'MJ - SVR',
    'When I come back like Jordan wearin'' the 4-5. The world belongs to risk takers, and December is comeback season. Black oversized tee with the risk-takers portrait on the front and the red lyric stack on the back. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    350, 'Christmas', '{#111111}', '{S,M,L,XL,2XL}',
    '/products/mj-survivor-front.jpg', '{/products/mj-survivor-back.jpg}', true, true, false, null),
   ('air-drip-v2', 'Air Drip V2',
-   'Special delivery for the season. No Risk No Reward on the chest, and across the back a Smuggler''s Paradise plane drops its bags over the islands like Christmas came early. White regular-fit tee with small prints on both sleeves. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   'Special delivery for the season. No Risk No Reward on the chest, and across the back a Smuggler''s Paradise plane drops its bags over the islands like Christmas came early, with Only the real and 1 of 1 at the hem. White regular-fit tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
-   '/products/air-drip-v2-front.jpg', '{/products/air-drip-v2-back.jpg}', true, true, false, null),
-  ('hellfire-halo', 'Hellfire Halo',
+   '/products/air-drip-v2-back.jpg', '{/products/air-drip-v2-front.jpg}', true, true, false, null),
+  ('hellfire-halo', 'Lil Ze',
    'Not every angel wears white. A hand-drawn gunman with a burning halo rises from the hem, the crossed-rifles Smugglers Paradise crest sits on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee with the print in red, blue or grey. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
    '/products/hellfire-halo-red-front.jpg', '{/products/hellfire-halo-back.jpg}', true, true, false, '[
@@ -82,7 +82,7 @@ values
   ('sp-essential', 'SP Essential',
    'The everyday one. The SP palm monogram on the chest, and SMUGGLERS PARADISE with Faith Rewards The Brave across the back. Pick regular or oversized, in black, white or cream. An easy gift that goes with everything this Christmas. Heavyweight cotton.',
    350, 'Essentials', '{#111111,#FFFFFF,#EFE6D2}', '{S,M,L,XL,2XL}',
-   '/products/sp-essential-regular-black-front.jpg', '{/products/sp-essential-regular-black-back.jpg}', false, true, false, '[
+   '/products/sp-essential-regular-black-back.jpg', '{/products/sp-essential-regular-black-front.jpg}', false, true, false, '[
   {
     "id": "regular-black",
     "style": "Regular tee",
@@ -90,8 +90,8 @@ values
     "swatch": "#111111",
     "print": "#F4F4F4",
     "images": [
-      "/products/sp-essential-regular-black-front.jpg",
-      "/products/sp-essential-regular-black-back.jpg"
+      "/products/sp-essential-regular-black-back.jpg",
+      "/products/sp-essential-regular-black-front.jpg"
     ]
   },
   {
@@ -101,8 +101,8 @@ values
     "swatch": "#FFFFFF",
     "print": "#111111",
     "images": [
-      "/products/sp-essential-regular-white-front.jpg",
-      "/products/sp-essential-regular-white-back.jpg"
+      "/products/sp-essential-regular-white-back.jpg",
+      "/products/sp-essential-regular-white-front.jpg"
     ]
   },
   {
@@ -112,8 +112,8 @@ values
     "swatch": "#EFE6D2",
     "print": "#111111",
     "images": [
-      "/products/sp-essential-regular-cream-front.jpg",
-      "/products/sp-essential-regular-cream-back.jpg"
+      "/products/sp-essential-regular-cream-back.jpg",
+      "/products/sp-essential-regular-cream-front.jpg"
     ]
   },
   {
@@ -123,8 +123,8 @@ values
     "swatch": "#111111",
     "print": "#F4F4F4",
     "images": [
-      "/products/sp-essential-oversized-black-front.jpg",
-      "/products/sp-essential-oversized-black-back.jpg"
+      "/products/sp-essential-oversized-black-back.jpg",
+      "/products/sp-essential-oversized-black-front.jpg"
     ]
   },
   {
@@ -134,8 +134,8 @@ values
     "swatch": "#FFFFFF",
     "print": "#111111",
     "images": [
-      "/products/sp-essential-oversized-white-front.jpg",
-      "/products/sp-essential-oversized-white-back.jpg"
+      "/products/sp-essential-oversized-white-back.jpg",
+      "/products/sp-essential-oversized-white-front.jpg"
     ]
   },
   {
@@ -145,8 +145,8 @@ values
     "swatch": "#EFE6D2",
     "print": "#111111",
     "images": [
-      "/products/sp-essential-oversized-cream-front.jpg",
-      "/products/sp-essential-oversized-cream-back.jpg"
+      "/products/sp-essential-oversized-cream-back.jpg",
+      "/products/sp-essential-oversized-cream-front.jpg"
     ]
   }
 ]'::jsonb),
@@ -253,7 +253,7 @@ values
    '/products/legends-never-die-front.jpg', '{/products/legends-never-die-back.jpg}', true, true, true, null),
   ('smugglers-crewneck', 'Smugglers Crewneck',
    'For the cool Christmas nights. Smugglers arched in outlined letters across the front and down the sleeve, Faith Rewards The Brave on the back, and the skull crest by the hem. Charcoal grey crewneck sweater. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
-   450, 'Sweaters', '{#4A4A4C}', '{S,M,L,XL,2XL}',
+   350, 'Sweaters', '{#4A4A4C}', '{S,M,L,XL,2XL}',
    '/products/smugglers-crewneck-front.jpg', '{/products/smugglers-crewneck-back.jpg}', true, true, false, null),
   ('bonnie-and-clyde', 'Bonnie and Clyde',
    'THE STORY
@@ -266,7 +266,7 @@ THE DETAILS
 • Heavyweight cotton
 • Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
    350, 'Christmas', '{#111111,#4A4A4C}', '{S,M,L,XL,2XL}',
-   '/products/bonnie-and-clyde-black-front.jpg', '{/products/bonnie-and-clyde-black-back.jpg}', true, true, false, '[
+   '/products/bonnie-and-clyde-black-back.jpg', '{/products/bonnie-and-clyde-black-front.jpg}', true, true, false, '[
   {
     "id": "black",
     "style": "Regular tee",
@@ -274,8 +274,8 @@ THE DETAILS
     "swatch": "#111111",
     "print": "#6CC5BE",
     "images": [
-      "/products/bonnie-and-clyde-black-front.jpg",
-      "/products/bonnie-and-clyde-black-back.jpg"
+      "/products/bonnie-and-clyde-black-back.jpg",
+      "/products/bonnie-and-clyde-black-front.jpg"
     ]
   },
   {
@@ -285,8 +285,8 @@ THE DETAILS
     "swatch": "#4A4A4C",
     "print": "#6CC5BE",
     "images": [
-      "/products/bonnie-and-clyde-charcoal-front.jpg",
-      "/products/bonnie-and-clyde-charcoal-back.jpg"
+      "/products/bonnie-and-clyde-charcoal-back.jpg",
+      "/products/bonnie-and-clyde-charcoal-front.jpg"
     ]
   }
 ]'::jsonb),
@@ -313,7 +313,7 @@ THE DETAILS
 • Heavyweight cotton
 • Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
    350, 'Christmas', '{#111111,#FFFFFF}', '{S,M,L,XL,2XL}',
-   '/products/dead-run-black-front.jpg', '{/products/dead-run-black-back.jpg}', true, true, false, '[
+   '/products/dead-run-black-back.jpg', '{/products/dead-run-black-front.jpg}', true, true, false, '[
   {
     "id": "black",
     "style": "Regular tee",
@@ -321,8 +321,8 @@ THE DETAILS
     "swatch": "#111111",
     "print": "#4F7FC0",
     "images": [
-      "/products/dead-run-black-front.jpg",
-      "/products/dead-run-black-back.jpg"
+      "/products/dead-run-black-back.jpg",
+      "/products/dead-run-black-front.jpg"
     ]
   },
   {
@@ -332,8 +332,8 @@ THE DETAILS
     "swatch": "#FFFFFF",
     "print": "#4F7FC0",
     "images": [
-      "/products/dead-run-white-front.jpg",
-      "/products/dead-run-white-back.jpg"
+      "/products/dead-run-white-back.jpg",
+      "/products/dead-run-white-front.jpg"
     ]
   }
 ]'::jsonb)

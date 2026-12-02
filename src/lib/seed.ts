@@ -91,19 +91,19 @@ export const seedProducts = (): Product[] => [
   },
   // Christmas cargo, Essentials and sweaters (2 Dec 2026). supabase/2026-12-02-christmas-tees.sql adds them live.
   {
-    ...p("mj-survivor", "MJ-Survivor", 350, "Christmas", ["#111111"], "/products/mj-survivor-front.jpg",
+    ...p("mj-survivor", "MJ - SVR", 350, "Christmas", ["#111111"], "/products/mj-survivor-front.jpg",
       "When I come back like Jordan wearin' the 4-5. The world belongs to risk takers, and December is comeback season. Black oversized tee with the risk-takers portrait on the front and the red lyric stack on the back. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/mj-survivor-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("air-drip-v2", "Air Drip V2", 350, "Christmas", ["#FFFFFF"], "/products/air-drip-v2-front.jpg",
-      "Special delivery for the season. No Risk No Reward on the chest, and across the back a Smuggler's Paradise plane drops its bags over the islands like Christmas came early. White regular-fit tee with small prints on both sleeves. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
-    images: ["/products/air-drip-v2-back.jpg"],
+    ...p("air-drip-v2", "Air Drip V2", 350, "Christmas", ["#FFFFFF"], "/products/air-drip-v2-back.jpg",
+      "Special delivery for the season. No Risk No Reward on the chest, and across the back a Smuggler's Paradise plane drops its bags over the islands like Christmas came early, with Only the real and 1 of 1 at the hem. White regular-fit tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
+    images: ["/products/air-drip-v2-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("hellfire-halo", "Hellfire Halo", 350, "Christmas", ["#FFFFFF"], "/products/hellfire-halo-red-front.jpg",
+    ...p("hellfire-halo", "Lil Ze", 350, "Christmas", ["#FFFFFF"], "/products/hellfire-halo-red-front.jpg",
       "Not every angel wears white. A hand-drawn gunman with a burning halo rises from the hem, the crossed-rifles Smugglers Paradise crest sits on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee with the print in red, blue or grey. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/hellfire-halo-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
@@ -120,17 +120,17 @@ export const seedProducts = (): Product[] => [
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("sp-essential", "SP Essential", 350, "Essentials", ["#111111", "#FFFFFF", "#EFE6D2"], "/products/sp-essential-regular-black-front.jpg",
+    ...p("sp-essential", "SP Essential", 350, "Essentials", ["#111111", "#FFFFFF", "#EFE6D2"], "/products/sp-essential-regular-black-back.jpg",
       "The everyday one. The SP palm monogram on the chest, and SMUGGLERS PARADISE with Faith Rewards The Brave across the back. Pick regular or oversized, in black, white or cream. An easy gift that goes with everything this Christmas. Heavyweight cotton.", false),
-    images: ["/products/sp-essential-regular-black-back.jpg"],
+    images: ["/products/sp-essential-regular-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
-      { id: "regular-black", style: "Regular tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-regular-black-front.jpg", "/products/sp-essential-regular-black-back.jpg"] },
-      { id: "regular-white", style: "Regular tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-regular-white-front.jpg", "/products/sp-essential-regular-white-back.jpg"] },
-      { id: "regular-cream", style: "Regular tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-regular-cream-front.jpg", "/products/sp-essential-regular-cream-back.jpg"] },
-      { id: "oversized-black", style: "Oversized tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-oversized-black-front.jpg", "/products/sp-essential-oversized-black-back.jpg"] },
-      { id: "oversized-white", style: "Oversized tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-oversized-white-front.jpg", "/products/sp-essential-oversized-white-back.jpg"] },
-      { id: "oversized-cream", style: "Oversized tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-oversized-cream-front.jpg", "/products/sp-essential-oversized-cream-back.jpg"] },
+      { id: "regular-black", style: "Regular tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-regular-black-back.jpg", "/products/sp-essential-regular-black-front.jpg"] },
+      { id: "regular-white", style: "Regular tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-regular-white-back.jpg", "/products/sp-essential-regular-white-front.jpg"] },
+      { id: "regular-cream", style: "Regular tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-regular-cream-back.jpg", "/products/sp-essential-regular-cream-front.jpg"] },
+      { id: "oversized-black", style: "Oversized tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-oversized-black-back.jpg", "/products/sp-essential-oversized-black-front.jpg"] },
+      { id: "oversized-white", style: "Oversized tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-oversized-white-back.jpg", "/products/sp-essential-oversized-white-front.jpg"] },
+      { id: "oversized-cream", style: "Oversized tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-oversized-cream-back.jpg", "/products/sp-essential-oversized-cream-front.jpg"] },
     ],
   },
   {
@@ -163,19 +163,19 @@ export const seedProducts = (): Product[] => [
     premium: true,
   },
   {
-    ...p("smugglers-crewneck", "Smugglers Crewneck", 450, "Sweaters", ["#4A4A4C"], "/products/smugglers-crewneck-front.jpg",
+    ...p("smugglers-crewneck", "Smugglers Crewneck", 350, "Sweaters", ["#4A4A4C"], "/products/smugglers-crewneck-front.jpg",
       "For the cool Christmas nights. Smugglers arched in outlined letters across the front and down the sleeve, Faith Rewards The Brave on the back, and the skull crest by the hem. Charcoal grey crewneck sweater. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/smugglers-crewneck-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111", "#4A4A4C"], "/products/bonnie-and-clyde-black-front.jpg",
+    ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111", "#4A4A4C"], "/products/bonnie-and-clyde-black-back.jpg",
       "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering\n\u2022 Regular-fit tee in black or charcoal\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
-    images: ["/products/bonnie-and-clyde-black-back.jpg"],
+    images: ["/products/bonnie-and-clyde-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
-      { id: "black", style: "Regular tee", color: "Black / teal print", swatch: "#111111", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-black-front.jpg", "/products/bonnie-and-clyde-black-back.jpg"] },
-      { id: "charcoal", style: "Regular tee", color: "Charcoal / teal print", swatch: "#4A4A4C", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-charcoal-front.jpg", "/products/bonnie-and-clyde-charcoal-back.jpg"] },
+      { id: "black", style: "Regular tee", color: "Black / teal print", swatch: "#111111", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-black-back.jpg", "/products/bonnie-and-clyde-black-front.jpg"] },
+      { id: "charcoal", style: "Regular tee", color: "Charcoal / teal print", swatch: "#4A4A4C", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-charcoal-back.jpg", "/products/bonnie-and-clyde-charcoal-front.jpg"] },
     ],
   },
   {
@@ -185,13 +185,13 @@ export const seedProducts = (): Product[] => [
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("dead-run", "Dead Run", 350, "Christmas", ["#111111", "#FFFFFF"], "/products/dead-run-black-front.jpg",
+    ...p("dead-run", "Dead Run", 350, "Christmas", ["#111111", "#FFFFFF"], "/products/dead-run-black-back.jpg",
       "THE STORY\nNot every run makes it home. Down where the light gets thin, the boat rests on the sea floor with the bales still strapped in, and the sharks are the only crew left on watch. Everybody knew the price before they left the dock. No risk, no reward.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in deep-sea blue, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the SP monogram at the neck over the sunken boat, the sharks and ice-cut Smugglers lettering\n\u2022 Regular-fit tee in black or white\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
-    images: ["/products/dead-run-black-back.jpg"],
+    images: ["/products/dead-run-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
-      { id: "black", style: "Regular tee", color: "Black / blue print", swatch: "#111111", print: "#4F7FC0", images: ["/products/dead-run-black-front.jpg", "/products/dead-run-black-back.jpg"] },
-      { id: "white", style: "Regular tee", color: "White / blue print", swatch: "#FFFFFF", print: "#4F7FC0", images: ["/products/dead-run-white-front.jpg", "/products/dead-run-white-back.jpg"] },
+      { id: "black", style: "Regular tee", color: "Black / blue print", swatch: "#111111", print: "#4F7FC0", images: ["/products/dead-run-black-back.jpg", "/products/dead-run-black-front.jpg"] },
+      { id: "white", style: "Regular tee", color: "White / blue print", swatch: "#FFFFFF", print: "#4F7FC0", images: ["/products/dead-run-white-back.jpg", "/products/dead-run-white-front.jpg"] },
     ],
   },
   // Character Tees (sold on /character only; supabase/2026-11-21-character-tees.sql adds them live).
