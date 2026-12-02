@@ -112,8 +112,10 @@ const done = new Map<string, string>()
  * order line kept it), the new one is shown anyway, so a browser's cached old copy can never come back.
  */
 const RENAMED: Record<string, string> = {
-  '/products/sovereignty-fm-front.jpg': '/products/sovereignty-fm-white-front.jpg',
-  '/products/sovereignty-fm-back.jpg': '/products/sovereignty-fm-white-back.jpg',
+  '/products/sovereignty-fm-front.jpg': '/products/sovereignty-fm-v2-front.jpg',
+  '/products/sovereignty-fm-back.jpg': '/products/sovereignty-fm-v2-back.jpg',
+  '/products/sovereignty-fm-white-front.jpg': '/products/sovereignty-fm-v2-front.jpg',
+  '/products/sovereignty-fm-white-back.jpg': '/products/sovereignty-fm-v2-back.jpg',
 }
 export const currentPhoto = <T extends string | null | undefined>(src: T): T =>
   (src ? (RENAMED[src.replace(/^https?:\/\/[^/]+/, '').split('?')[0]] ?? src) : src) as T

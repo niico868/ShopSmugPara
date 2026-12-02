@@ -1,0 +1,217 @@
+-- =====================================================================
+-- Smug Para: Christmas tees + new Sovereignty (Female) photos (2 Dec 2026)
+-- Paste ALL of this into Supabase > SQL Editor > New query > Run. Safe to re-run.
+-- The photos ship with the website update, so run this once that is live.
+--
+-- What it does:
+--   1. Sovereignty (Female) shows the new front and back photos.
+--   2. Adds 6 tees at TTD 350, sizes S to 2XL:
+--        Christmas:  MJ-Survivor, Air Drip V2, Hellfire Halo, Plata o Plomo
+--        Essentials: SP Essential (regular or oversized; black, white, cream)
+--                    Smugglers Essential (regular or oversized; black, white, cream, navy)
+--   Running it again resets these 6 to the text, price and photos below.
+--   Change prices or text any time in Admin > Products.
+-- The Results panel should end with 7 rows (Sovereignty (Female) + the 6 new tees).
+-- =====================================================================
+
+alter table public.products add column if not exists images text[] not null default '{}';
+alter table public.products add column if not exists premium boolean not null default false;
+alter table public.products add column if not exists variants jsonb;
+
+update public.products
+set image_url = '/products/sovereignty-fm-v2-front.jpg',
+    images    = '{/products/sovereignty-fm-v2-back.jpg}'
+where slug = 'sovereignty-fm';
+
+insert into public.products (slug, name, description, price, category, colors, sizes, image_url, images, featured, active, premium, variants)
+values
+  ('mj-survivor', 'MJ-Survivor',
+   'When I come back like Jordan wearin'' the 4-5. The world belongs to risk takers, and December is comeback season. Black oversized tee with the risk-takers portrait on the front and the red lyric stack on the back. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   350, 'Christmas', '{#111111}', '{S,M,L,XL,2XL}',
+   '/products/mj-survivor-front.jpg', '{/products/mj-survivor-back.jpg}', true, true, false, null),
+  ('air-drip-v2', 'Air Drip V2',
+   'Special delivery for the season. No Risk No Reward on the chest, and across the back a Smuggler''s Paradise plane drops its bags over the islands like Christmas came early. White regular-fit tee with small prints on both sleeves. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
+   '/products/air-drip-v2-front.jpg', '{/products/air-drip-v2-back.jpg}', true, true, false, null),
+  ('hellfire-halo', 'Hellfire Halo',
+   'Not every angel wears white. A red hand-drawn gunman with a burning halo rises from the hem, crossed rifles sit on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
+   '/products/hellfire-halo-front.jpg', '{/products/hellfire-halo-back.jpg}', true, true, false, null),
+  ('plata-o-plomo', 'Plata o Plomo',
+   'Silver or lead. The eyes over the dollar up front with the Smugglers Paradise crest at the hem, and the gold piece, the roll and the skull on the back. Black regular-fit tee for the ones who end the year on their own terms. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   350, 'Christmas', '{#111111}', '{S,M,L,XL,2XL}',
+   '/products/plata-o-plomo-front.jpg', '{/products/plata-o-plomo-back.jpg}', true, true, false, null),
+  ('sp-essential', 'SP Essential',
+   'The everyday one. The SP palm monogram on the chest, and SMUGGLERS PARADISE with Faith Rewards The Brave across the back. Pick regular or oversized, in black, white or cream. An easy gift that goes with everything this Christmas. Heavyweight cotton.',
+   350, 'Essentials', '{#111111,#FFFFFF,#EFE6D2}', '{S,M,L,XL,2XL}',
+   '/products/sp-essential-regular-black-front.jpg', '{/products/sp-essential-regular-black-back.jpg}', false, true, false, '[
+  {
+    "id": "regular-black",
+    "style": "Regular tee",
+    "color": "Black / white print",
+    "swatch": "#111111",
+    "print": "#F4F4F4",
+    "images": [
+      "/products/sp-essential-regular-black-front.jpg",
+      "/products/sp-essential-regular-black-back.jpg"
+    ]
+  },
+  {
+    "id": "regular-white",
+    "style": "Regular tee",
+    "color": "White / black print",
+    "swatch": "#FFFFFF",
+    "print": "#111111",
+    "images": [
+      "/products/sp-essential-regular-white-front.jpg",
+      "/products/sp-essential-regular-white-back.jpg"
+    ]
+  },
+  {
+    "id": "regular-cream",
+    "style": "Regular tee",
+    "color": "Cream / black print",
+    "swatch": "#EFE6D2",
+    "print": "#111111",
+    "images": [
+      "/products/sp-essential-regular-cream-front.jpg",
+      "/products/sp-essential-regular-cream-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-black",
+    "style": "Oversized tee",
+    "color": "Black / white print",
+    "swatch": "#111111",
+    "print": "#F4F4F4",
+    "images": [
+      "/products/sp-essential-oversized-black-front.jpg",
+      "/products/sp-essential-oversized-black-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-white",
+    "style": "Oversized tee",
+    "color": "White / black print",
+    "swatch": "#FFFFFF",
+    "print": "#111111",
+    "images": [
+      "/products/sp-essential-oversized-white-front.jpg",
+      "/products/sp-essential-oversized-white-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-cream",
+    "style": "Oversized tee",
+    "color": "Cream / black print",
+    "swatch": "#EFE6D2",
+    "print": "#111111",
+    "images": [
+      "/products/sp-essential-oversized-cream-front.jpg",
+      "/products/sp-essential-oversized-cream-back.jpg"
+    ]
+  }
+]'::jsonb),
+  ('smugglers-essential', 'Smugglers Essential',
+   'SMUGGLERS arched across the chest, the crossed-rifles crest on the upper back. Pick regular or oversized: black with gold, white or cream with slate, or navy with white. A staple for the holidays and every day after. Heavyweight cotton.',
+   350, 'Essentials', '{#111111,#FFFFFF,#EFE6D2,#1F2A44}', '{S,M,L,XL,2XL}',
+   '/products/smugglers-essential-regular-black-front.jpg', '{/products/smugglers-essential-regular-black-back.jpg}', false, true, false, '[
+  {
+    "id": "regular-black",
+    "style": "Regular tee",
+    "color": "Black / gold print",
+    "swatch": "#111111",
+    "print": "#F2B91A",
+    "images": [
+      "/products/smugglers-essential-regular-black-front.jpg",
+      "/products/smugglers-essential-regular-black-back.jpg"
+    ]
+  },
+  {
+    "id": "regular-white",
+    "style": "Regular tee",
+    "color": "White / slate print",
+    "swatch": "#FFFFFF",
+    "print": "#5A6372",
+    "images": [
+      "/products/smugglers-essential-regular-white-front.jpg",
+      "/products/smugglers-essential-regular-white-back.jpg"
+    ]
+  },
+  {
+    "id": "regular-cream",
+    "style": "Regular tee",
+    "color": "Cream / slate print",
+    "swatch": "#EFE6D2",
+    "print": "#5A6372",
+    "images": [
+      "/products/smugglers-essential-regular-cream-front.jpg",
+      "/products/smugglers-essential-regular-cream-back.jpg"
+    ]
+  },
+  {
+    "id": "regular-navy",
+    "style": "Regular tee",
+    "color": "Navy / white print",
+    "swatch": "#1F2A44",
+    "print": "#F4F4F4",
+    "images": [
+      "/products/smugglers-essential-regular-navy-front.jpg",
+      "/products/smugglers-essential-regular-navy-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-black",
+    "style": "Oversized tee",
+    "color": "Black / gold print",
+    "swatch": "#111111",
+    "print": "#F2B91A",
+    "images": [
+      "/products/smugglers-essential-oversized-black-front.jpg",
+      "/products/smugglers-essential-oversized-black-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-white",
+    "style": "Oversized tee",
+    "color": "White / slate print",
+    "swatch": "#FFFFFF",
+    "print": "#5A6372",
+    "images": [
+      "/products/smugglers-essential-oversized-white-front.jpg",
+      "/products/smugglers-essential-oversized-white-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-cream",
+    "style": "Oversized tee",
+    "color": "Cream / slate print",
+    "swatch": "#EFE6D2",
+    "print": "#5A6372",
+    "images": [
+      "/products/smugglers-essential-oversized-cream-front.jpg",
+      "/products/smugglers-essential-oversized-cream-back.jpg"
+    ]
+  },
+  {
+    "id": "oversized-navy",
+    "style": "Oversized tee",
+    "color": "Navy / white print",
+    "swatch": "#1F2A44",
+    "print": "#F4F4F4",
+    "images": [
+      "/products/smugglers-essential-oversized-navy-front.jpg",
+      "/products/smugglers-essential-oversized-navy-back.jpg"
+    ]
+  }
+]'::jsonb)
+on conflict (slug) do update set
+  name = excluded.name, description = excluded.description, price = excluded.price, category = excluded.category,
+  colors = excluded.colors, sizes = excluded.sizes, image_url = excluded.image_url, images = excluded.images,
+  featured = excluded.featured, active = true, variants = excluded.variants;
+
+-- Shows the result: 7 rows, the new tees at 350.
+select name, price, category, coalesce(jsonb_array_length(variants), 1) as looks, image_url
+from public.products
+where slug in ('sovereignty-fm', 'mj-survivor', 'air-drip-v2', 'hellfire-halo', 'plata-o-plomo', 'sp-essential', 'smugglers-essential')
+order by category, name;

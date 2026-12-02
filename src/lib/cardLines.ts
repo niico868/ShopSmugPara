@@ -8,6 +8,12 @@ const LINES: Record<string, (p: Product) => [string, string]> = {
   sovereignty: () => ['Oversized Tee', 'Ultra Heavyweight'],
   'sovereignty-fm': () => ['Cropped Tee', 'Ultra Heavyweight'],
   '11-11-frtb': (p) => ['Oversized Tee', `Limited Availability · ${p.variants?.length || 6} looks`],
+  'mj-survivor': () => ['Oversized Tee', 'Christmas Cargo'],
+  'air-drip-v2': () => ['Regular Fit Tee', 'Christmas Cargo'],
+  'hellfire-halo': () => ['Regular Fit Tee', 'Christmas Cargo'],
+  'plata-o-plomo': () => ['Regular Fit Tee', 'Christmas Cargo'],
+  'sp-essential': (p) => ['Regular or Oversized', `${p.colors.length || 3} colours`],
+  'smugglers-essential': (p) => ['Regular or Oversized', `${p.colors.length || 4} colours`],
 }
 
 export function cardLines(p: Product): string[] {
