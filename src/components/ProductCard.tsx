@@ -6,6 +6,7 @@ import { fitStyle, usePhotoFit } from '../lib/photoFit'
 import { cardLines } from '../lib/cardLines'
 import { useOnWhite } from '../lib/onWhite'
 import { CautionTape, isArchivedDrop } from './CautionTape'
+import { useReveal } from '../lib/reveal'
 
 /** `delay` staggers cards in a grid so they rise in one after another. */
 export function ProductCard({ product, delay = 0 }: { product: Product; delay?: number }) {
@@ -15,15 +16,19 @@ export function ProductCard({ product, delay = 0 }: { product: Product; delay?: 
   const left = useSaleLeft(product.sale_ends_at)
   const frontFit = usePhotoFit(front)
   const backFit = usePhotoFit(back)
+  const reveal = useReveal<HTMLDivElement>()
   return (
     <Link to={`/shop/${product.slug}`} className="group block animate-rise transition active:scale-[.98]" style={{ animationDelay: `${Math.min(delay, 8) * 50}ms` }}>
       <div className="relative aspect-square overflow-hidden border border-ink-800 bg-white">
         {/* Photos are zoomed so the shirt fills the card instead of floating in white margin. */}
+        {/* The garment fades and glides in through the card's white as it scrolls into view (lib/reveal). */}
+        <div ref={reveal} className="reveal absolute inset-0" style={{ transitionDelay: `${(delay % 4) * 70}ms` }}>
         <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.04]">
           {front && <img src={front} alt={product.name} loading="lazy" decoding="async" style={fitStyle(frontFit)} className="absolute inset-0 h-full w-full object-contain transition-transform duration-300" />}
           {back && (
             <img src={back} alt={`${product.name}, back`} loading="lazy" decoding="async" style={fitStyle(backFit)} className="absolute inset-0 h-full w-full object-contain opacity-0 transition duration-500 group-hover:opacity-100" />
           )}
+        </div>
         </div>
         {isArchivedDrop(product) && <CautionTape />}
         {left !== null && (

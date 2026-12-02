@@ -37,14 +37,28 @@ const links = [
   { to: '/faq', label: 'FAQ' },
 ]
 
-/** `tight`: the header on a signed-in phone, where the points counter needs the room, so the name waits for 420px. */
-/** `header`: in the top bar the name steps aside on small tablets (768-879px) so it never runs into the nav links. */
-export function Logo({ className, light, tight, header }: { className?: string; light?: boolean; tight?: boolean; header?: boolean }) {
+/**
+ * The mark and the shop name.
+ * - `header`: in the top bar. On phones the name is shortened ("Smug Para") and the logo box takes whatever room the
+ *   icons leave; if the name wouldn't fit there it steps aside entirely (a container query in index.css), so it can
+ *   never run under the treasure chest or points pill whatever the phone width or points count. On small tablets
+ *   (768-879px) it also steps aside so it never runs into the nav links.
+ * - `compact`: the admin sidebar, short name in a smaller size.
+ */
+export function Logo({ className, light, header, compact }: { className?: string; light?: boolean; header?: boolean; compact?: boolean }) {
   const { settings } = useSettings()
+  const full = settings.store_name
+  const short = full.replace(/\s+app$/i, '')
   return (
-    <Link to="/" aria-label="Smugglers Paradise home" className={cx('group flex items-center gap-2.5', className)}>
-      <img src={light ? '/brand/logo-mark-white.svg' : '/brand/logo-mark.svg'} alt="" className="h-9 w-auto sm:h-10 transition group-hover:-rotate-6" />
-      <span className={cx('whitespace-nowrap font-poster text-sm uppercase tracking-wider min-[400px]:text-base sm:text-lg', tight ? 'max-[419px]:hidden' : 'max-[379px]:hidden', header && 'md:max-[879px]:hidden')}>{settings.store_name}</span>
+    <Link to="/" aria-label="Smugglers Paradise home" className={cx('group flex items-center gap-2.5', header && 'logo-fit max-md:min-w-0 max-md:flex-1', className)}>
+      <img src={light ? '/brand/logo-mark-white.svg' : '/brand/logo-mark.svg'} alt="" className={cx('w-auto shrink-0 transition group-hover:-rotate-6', compact ? 'h-8' : 'h-9 sm:h-10')} />
+      {compact ? (
+        <span className="whitespace-nowrap font-poster text-sm uppercase tracking-wider">{short}</span>
+      ) : (
+        <span className={cx('logo-name whitespace-nowrap font-poster text-sm uppercase tracking-wider sm:text-lg', !header && 'max-[339px]:hidden', header && 'md:max-[879px]:hidden')}>
+          <span className="sm:hidden">{short}</span><span className="max-sm:hidden">{full}</span>
+        </span>
+      )}
     </Link>
   )
 }
@@ -90,7 +104,7 @@ export default function Layout() {
       </div>
       <header className="sticky top-0 z-40 border-b border-black/10 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4">
-          <Logo tight={!!account} header />
+          <Logo header />
           <nav className="hidden items-center gap-1 md:flex">
             {links.map((l) => {
               const lit = beacon && l.to === '/design'

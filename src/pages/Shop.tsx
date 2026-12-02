@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import type { Product } from '../lib/types'
-import { ProductCard } from '../components/ProductCard'
+import { ColourGroups } from '../components/ColourGroups'
 import { Empty, PageLoader, Select, inputCls } from '../components/ui'
 import { cx } from '../lib/format'
 import { huntSpot } from '../lib/contraband'
@@ -49,9 +49,8 @@ export default function Shop() {
       </div>
       <div className="mt-10">
         {!products ? <PageLoader /> : shown.length === 0 ? <Empty title="No designs match">Try another search or category.</Empty> : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-            {shown.map((p, i) => <ProductCard key={p.id} product={p} delay={i} />)}
-          </div>
+          // Grouped by tee colour (owner, 2 Dec 2026); the sort applies inside each colour.
+          <ColourGroups products={shown} />
         )}
       </div>
     </div>

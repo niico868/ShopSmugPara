@@ -51,8 +51,8 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
-      <aside className={cx('fixed inset-y-0 left-0 z-40 w-60 border-r border-ink-800 bg-ink-950 p-4 transition-transform lg:static lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
-        <Logo className="mb-8 px-2" />
+      <aside className={cx('fixed inset-y-0 left-0 z-40 w-60 overflow-hidden border-r border-ink-800 bg-ink-950 p-4 transition-transform lg:static lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
+        <Logo compact className="mb-8 px-2" />
         <nav className="space-y-1">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} onClick={() => setOpen(false)} className={({ isActive }) => cx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition', isActive ? 'bg-black text-white' : 'text-ink-200 hover:bg-ink-800')}>
@@ -70,7 +70,7 @@ export default function AdminLayout() {
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex h-14 items-center border-b border-ink-800 bg-ink-950/80 px-4 backdrop-blur lg:hidden">
           <button onClick={() => setOpen(true)} aria-label="Menu" className="rounded-lg p-2 hover:bg-ink-800"><Menu size={20} /></button>
-          <span className="ml-2 font-semibold">Admin</span>
+          <span className="ml-2 truncate font-semibold">Admin</span>
         </header>
         <main className="mx-auto max-w-7xl p-4 sm:p-8"><Outlet /></main>
       </div>

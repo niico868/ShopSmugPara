@@ -4,13 +4,12 @@ import { ArrowRight, Brush, Instagram } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import { CHARACTER_CATEGORY } from '../lib/character'
 import type { Product } from '../lib/types'
-import { ProductCard } from '../components/ProductCard'
+import { ColourGroups } from '../components/ColourGroups'
 import { TeeMockup } from '../components/TeeMockup'
 import { Button } from '../components/ui'
 import { useSettings } from '../lib/settings'
 import { COMMUNITY, COMMUNITY_NAME, CORE_MESSAGE, INSTAGRAM, TIKTOK, brandMark } from '../lib/brand'
 import { TikTokIcon, WhatsAppIcon } from '../components/icons'
-import { cx } from '../lib/format'
 import { huntSpot } from '../lib/contraband'
 import { XrayScan, scanFrames } from '../components/XrayScan'
 import { saleEnded, useSaleLeft, shortLeft } from '../components/SaleTimer'
@@ -75,8 +74,10 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-black text-white">
-        {/* The brand emblem, faint behind the hero */}
-        <span aria-hidden className="pointer-events-none absolute -right-24 top-1/2 hidden h-[520px] w-[860px] -translate-y-1/2 opacity-[.07] md:block" style={brandMark('/brand/emblem.svg', '#ffffff')} />
+        {/* The Smugglers Paradise monogram pattern, drifting slowly behind the hero (index.css .hero-pattern). */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><span className="hero-pattern" /></span>
+        {/* Soft dark wash on the copy side so the headline always reads cleanly over the pattern. */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="animate-rise">
             {dock.phase === 'off' ? (
@@ -136,9 +137,10 @@ export default function Home() {
                 </span>
               </Link>
             ) : lead ? (
-              <Link {...huntSpot('home-drop')} to={`/shop/${lead.slug}`} className="group block bg-white p-2 text-black transition hover:-translate-y-1 sm:p-3">
-                <ProductImg src={lead.image_url} alt={lead.name} className="block aspect-square w-full scale-[1.04] object-contain" />
-                <span className="mt-2 flex items-baseline justify-between gap-3 border-t border-black px-1 pt-3 sm:mt-3">
+              <Link {...huntSpot('home-drop')} to={`/shop/${lead.slug}`} className="hero-glass group block p-2 text-black sm:p-3">
+                {/* Multiplied onto the glass, so the photo's white backdrop takes the panel's soft grey. */}
+                <ProductImg src={lead.image_url} alt={lead.name} className="block aspect-square w-full scale-[1.04] object-contain mix-blend-multiply" />
+                <span className="mt-2 flex items-baseline justify-between gap-3 border-t border-black/60 px-1 pt-3 sm:mt-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[.25em] text-acid">{dock.phase === 'closed' ? 'On the shelf' : 'New drop'}</span>
                   <span className="font-pirate text-2xl">{lead.name}</span>
                 </span>
@@ -157,14 +159,8 @@ export default function Home() {
           <Link to="/shop" className="-my-3.5 shrink-0 py-3.5 text-xs font-semibold uppercase tracking-[.2em] hover:text-acid">View all</Link>
         </div>
         {shown.length ? (
-          // Three pieces fill three columns on desktop; on phones an odd last card sits centred instead of alone on the left.
-          <div className={cx('grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5', shown.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
-            {shown.map((p, i) => (
-              <div key={p.id} className={cx(shown.length % 2 === 1 && i === shown.length - 1 && 'max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-0.375rem)] sm:max-lg:w-[calc(50%-0.625rem)]')}>
-                <ProductCard product={p} />
-              </div>
-            ))}
-          </div>
+          // Grouped by tee colour, like the shop (owner, 2 Dec 2026).
+          <ColourGroups products={shown} compact />
         ) : (
           <p className="py-10 text-center text-sm text-ink-400">New pieces are on the way.</p>
         )}
