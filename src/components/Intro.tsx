@@ -56,11 +56,16 @@ function preload(onStep: (done: number, total: number) => void): Promise<void> {
   return Promise.all([fonts, photos]).then(() => undefined)
 }
 
-/** Skipped in the admin panel, and with ?intro=off (used for screenshots). */
+/** Shown once per browsing session (owner, 2 Dec 2026): a refresh or another tab in the same session skips it. */
+const SEEN = 'sp.intro'
+const seen = () => { try { return sessionStorage.getItem(SEEN) === '1' } catch { return false } }
+const markSeen = () => { try { sessionStorage.setItem(SEEN, '1') } catch { /* storage blocked: it just shows again */ } }
+
+/** Skipped once seen this session, in the admin panel, and with ?intro=off (used for screenshots). */
 const wanted = () => {
   if (typeof window === 'undefined') return false
   const { pathname, search } = window.location
-  return !pathname.startsWith('/admin') && !/[?&]intro=off\b/.test(search)
+  return !pathname.startsWith('/admin') && !/[?&]intro=off\b/.test(search) && !seen()
 }
 
 type Stage = 'loading' | 'ready' | 'leaving' | 'gone'
@@ -109,6 +114,7 @@ export function Intro() {
   const enter = (withSound: boolean) => {
     if (stage !== 'ready') return
     if (withSound) play({ cue: true })
+    markSeen()
     setStage('leaving')
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     window.setTimeout(() => setStage('gone'), reduce ? 250 : 1050)
