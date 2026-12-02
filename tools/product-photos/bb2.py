@@ -23,7 +23,7 @@ def go():
     on_white(f,f'{OUT}/board-brothers-v1-front.jpg')
     b=blank_s('oversized','white','back')
     b=place_box(b,back,601,0,446,top=231)
-    b=place_box(b,one,342,784,60)
+    b=place_box(b,one,335,978,60)
     b=place_box(b,tb,205,352,80,rot=60)
     on_white(b,f'{OUT}/board-brothers-v1-back.jpg')
 if __name__=='__main__': go()
