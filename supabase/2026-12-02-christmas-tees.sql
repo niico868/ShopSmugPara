@@ -8,7 +8,7 @@
 --   1. Sovereignty (Female) shows the new front and back photos.
 --   2. Adds 12 products, sizes S to 2XL:
 --        Christmas (TTD 350): MJ-Survivor, Air Drip V2, Hellfire Halo (red, blue or grey print),
---                             Plata o Plomo, Board Brothers V2, Bonnie and Clyde (black or charcoal),
+--                             Plata o Plomo, Board Brothers V1, Bonnie and Clyde (black or charcoal),
 --                             Rough Seas (limited dip-dye), Dead Run (black or white)
 --        Christmas (TTD 450, premium): Legends Never Die
 --        Essentials (TTD 350): SP Essential, Smugglers Essential (regular or oversized, several colours)
@@ -243,7 +243,7 @@ values
     ]
   }
 ]'::jsonb),
-  ('board-brothers-v1', 'Board Brothers V2',
+  ('board-brothers-v1', 'Board Brothers V1',
    'Brothers on the same boat. A sunset run across open water on the front with Smugglers Paradise in gold script, and the crew heading home under Faith Rewards The Brave on the back, with small prints on both sleeves. White oversized tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
    '/products/board-brothers-v1-front.jpg', '{/products/board-brothers-v1-back.jpg}', true, true, false, null),

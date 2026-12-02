@@ -150,7 +150,7 @@ export const seedProducts = (): Product[] => [
     ],
   },
   {
-    ...p("board-brothers-v1", "Board Brothers V2", 350, "Christmas", ["#FFFFFF"], "/products/board-brothers-v1-front.jpg",
+    ...p("board-brothers-v1", "Board Brothers V1", 350, "Christmas", ["#FFFFFF"], "/products/board-brothers-v1-front.jpg",
       "Brothers on the same boat. A sunset run across open water on the front with Smugglers Paradise in gold script, and the crew heading home under Faith Rewards The Brave on the back, with small prints on both sleeves. White oversized tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/board-brothers-v1-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
