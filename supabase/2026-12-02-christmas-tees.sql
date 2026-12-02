@@ -1,17 +1,19 @@
 -- =====================================================================
--- Smug Para: Christmas tees + new Sovereignty (Female) photos (2 Dec 2026)
+-- Smug Para: Christmas tees, Essentials, a crewneck + new Sovereignty (Female) photos (2 Dec 2026)
 -- Paste ALL of this into Supabase > SQL Editor > New query > Run. Safe to re-run.
 -- The photos ship with the website update, so run this once that is live.
 --
 -- What it does:
 --   1. Sovereignty (Female) shows the new front and back photos.
---   2. Adds 6 tees at TTD 350, sizes S to 2XL:
---        Christmas:  MJ-Survivor, Air Drip V2, Hellfire Halo, Plata o Plomo
---        Essentials: SP Essential (regular or oversized; black, white, cream)
---                    Smugglers Essential (regular or oversized; black, white, cream, navy)
---   Running it again resets these 6 to the text, price and photos below.
+--   2. Adds 9 products, sizes S to 2XL:
+--        Christmas (TTD 350): MJ-Survivor, Air Drip V2, Hellfire Halo (red, blue or grey print),
+--                             Plata o Plomo, Board Brothers V1
+--        Christmas (TTD 450, premium): Legends Never Die
+--        Essentials (TTD 350): SP Essential, Smugglers Essential (regular or oversized, several colours)
+--        Sweaters (TTD 450): Smugglers Crewneck
+--   Running it again resets these products to the text, price and photos below.
 --   Change prices or text any time in Admin > Products.
--- The Results panel should end with 7 rows (Sovereignty (Female) + the 6 new tees).
+-- The Results panel should end with 10 rows.
 -- =====================================================================
 
 alter table public.products add column if not exists images text[] not null default '{}';
@@ -34,9 +36,43 @@ values
    350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
    '/products/air-drip-v2-front.jpg', '{/products/air-drip-v2-back.jpg}', true, true, false, null),
   ('hellfire-halo', 'Hellfire Halo',
-   'Not every angel wears white. A red hand-drawn gunman with a burning halo rises from the hem, crossed rifles sit on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   'Not every angel wears white. A hand-drawn gunman with a burning halo rises from the hem, the crossed-rifles Smugglers Paradise crest sits on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee with the print in red, blue or grey. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
-   '/products/hellfire-halo-front.jpg', '{/products/hellfire-halo-back.jpg}', true, true, false, null),
+   '/products/hellfire-halo-red-front.jpg', '{/products/hellfire-halo-back.jpg}', true, true, false, '[
+  {
+    "id": "red",
+    "style": "Regular tee",
+    "color": "White / red print",
+    "swatch": "#FFFFFF",
+    "print": "#C8203A",
+    "images": [
+      "/products/hellfire-halo-red-front.jpg",
+      "/products/hellfire-halo-back.jpg"
+    ]
+  },
+  {
+    "id": "blue",
+    "style": "Regular tee",
+    "color": "White / blue print",
+    "swatch": "#FFFFFF",
+    "print": "#1FA3D8",
+    "images": [
+      "/products/hellfire-halo-blue-front.jpg",
+      "/products/hellfire-halo-back.jpg"
+    ]
+  },
+  {
+    "id": "grey",
+    "style": "Regular tee",
+    "color": "White / grey print",
+    "swatch": "#FFFFFF",
+    "print": "#6E7E86",
+    "images": [
+      "/products/hellfire-halo-grey-front.jpg",
+      "/products/hellfire-halo-back.jpg"
+    ]
+  }
+]'::jsonb),
   ('plata-o-plomo', 'Plata o Plomo',
    'Silver or lead. The eyes over the dollar up front with the Smugglers Paradise crest at the hem, and the gold piece, the roll and the skull on the back. Black regular-fit tee for the ones who end the year on their own terms. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    350, 'Christmas', '{#111111}', '{S,M,L,XL,2XL}',
@@ -204,14 +240,26 @@ values
       "/products/smugglers-essential-oversized-navy-back.jpg"
     ]
   }
-]'::jsonb)
+]'::jsonb),
+  ('board-brothers-v1', 'Board Brothers V1',
+   'Brothers on the same boat. A sunset run across open water on the front with Smugglers Paradise in gold script, and the crew heading home under Faith Rewards The Brave on the back, with small prints on both sleeves. White oversized tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   350, 'Christmas', '{#FFFFFF}', '{S,M,L,XL,2XL}',
+   '/products/board-brothers-v1-front.jpg', '{/products/board-brothers-v1-back.jpg}', true, true, false, null),
+  ('legends-never-die', 'Legends Never Die',
+   'Legends never die, they just get the last word of the year. The portrait under gold Legends Never Die lettering on the front, SMUG PARA with the SP monogram across the back, and prints on both sleeves. Black premium oversized tee in our boxy premium cut. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   450, 'Christmas', '{#111111}', '{S,M,L,XL,2XL}',
+   '/products/legends-never-die-front.jpg', '{/products/legends-never-die-back.jpg}', true, true, true, null),
+  ('smugglers-crewneck', 'Smugglers Crewneck',
+   'For the cool Christmas nights. Smugglers arched in outlined letters across the front and down the sleeve, Faith Rewards The Brave on the back, and the skull crest by the hem. Charcoal grey crewneck sweater. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
+   450, 'Sweaters', '{#4A4A4C}', '{S,M,L,XL,2XL}',
+   '/products/smugglers-crewneck-front.jpg', '{/products/smugglers-crewneck-back.jpg}', true, true, false, null)
 on conflict (slug) do update set
   name = excluded.name, description = excluded.description, price = excluded.price, category = excluded.category,
   colors = excluded.colors, sizes = excluded.sizes, image_url = excluded.image_url, images = excluded.images,
-  featured = excluded.featured, active = true, variants = excluded.variants;
+  featured = excluded.featured, active = true, premium = excluded.premium, variants = excluded.variants;
 
--- Shows the result: 7 rows, the new tees at 350.
-select name, price, category, coalesce(jsonb_array_length(variants), 1) as looks, image_url
+-- Shows the result.
+select name, price, category, premium, coalesce(jsonb_array_length(variants), 1) as looks, image_url
 from public.products
-where slug in ('sovereignty-fm', 'mj-survivor', 'air-drip-v2', 'hellfire-halo', 'plata-o-plomo', 'sp-essential', 'smugglers-essential')
+where slug in ('sovereignty-fm', 'mj-survivor', 'air-drip-v2', 'hellfire-halo', 'plata-o-plomo', 'sp-essential', 'smugglers-essential', 'board-brothers-v1', 'legends-never-die', 'smugglers-crewneck')
 order by category, name;

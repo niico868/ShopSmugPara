@@ -89,7 +89,7 @@ export const seedProducts = (): Product[] => [
       { id: 'vest-white', style: 'Cut sleeve vest', color: 'White / black print', swatch: '#FFFFFF', print: '#111111', images: ['/products/frtb-vest-white-front.jpg', '/products/frtb-vest-white-back.jpg'] },
     ],
   },
-  // Christmas cargo + Essentials (2 Dec 2026). supabase/2026-12-02-christmas-tees.sql adds them live.
+  // Christmas cargo, Essentials and sweaters (2 Dec 2026). supabase/2026-12-02-christmas-tees.sql adds them live.
   {
     ...p("mj-survivor", "MJ-Survivor", 350, "Christmas", ["#111111"], "/products/mj-survivor-front.jpg",
       "When I come back like Jordan wearin' the 4-5. The world belongs to risk takers, and December is comeback season. Black oversized tee with the risk-takers portrait on the front and the red lyric stack on the back. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
@@ -103,10 +103,15 @@ export const seedProducts = (): Product[] => [
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("hellfire-halo", "Hellfire Halo", 350, "Christmas", ["#FFFFFF"], "/products/hellfire-halo-front.jpg",
-      "Not every angel wears white. A red hand-drawn gunman with a burning halo rises from the hem, crossed rifles sit on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
+    ...p("hellfire-halo", "Hellfire Halo", 350, "Christmas", ["#FFFFFF"], "/products/hellfire-halo-red-front.jpg",
+      "Not every angel wears white. A hand-drawn gunman with a burning halo rises from the hem, the crossed-rifles Smugglers Paradise crest sits on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee with the print in red, blue or grey. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/hellfire-halo-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    variants: [
+      { id: "red", style: "Regular tee", color: "White / red print", swatch: "#FFFFFF", print: "#C8203A", images: ["/products/hellfire-halo-red-front.jpg", "/products/hellfire-halo-back.jpg"] },
+      { id: "blue", style: "Regular tee", color: "White / blue print", swatch: "#FFFFFF", print: "#1FA3D8", images: ["/products/hellfire-halo-blue-front.jpg", "/products/hellfire-halo-back.jpg"] },
+      { id: "grey", style: "Regular tee", color: "White / grey print", swatch: "#FFFFFF", print: "#6E7E86", images: ["/products/hellfire-halo-grey-front.jpg", "/products/hellfire-halo-back.jpg"] },
+    ],
   },
   {
     ...p("plata-o-plomo", "Plata o Plomo", 350, "Christmas", ["#111111"], "/products/plata-o-plomo-front.jpg",
@@ -120,12 +125,12 @@ export const seedProducts = (): Product[] => [
     images: ["/products/sp-essential-regular-black-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
-      {id: "regular-black", style: "Regular tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-regular-black-front.jpg", "/products/sp-essential-regular-black-back.jpg"]},
-      {id: "regular-white", style: "Regular tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-regular-white-front.jpg", "/products/sp-essential-regular-white-back.jpg"]},
-      {id: "regular-cream", style: "Regular tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-regular-cream-front.jpg", "/products/sp-essential-regular-cream-back.jpg"]},
-      {id: "oversized-black", style: "Oversized tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-oversized-black-front.jpg", "/products/sp-essential-oversized-black-back.jpg"]},
-      {id: "oversized-white", style: "Oversized tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-oversized-white-front.jpg", "/products/sp-essential-oversized-white-back.jpg"]},
-      {id: "oversized-cream", style: "Oversized tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-oversized-cream-front.jpg", "/products/sp-essential-oversized-cream-back.jpg"]},
+      { id: "regular-black", style: "Regular tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-regular-black-front.jpg", "/products/sp-essential-regular-black-back.jpg"] },
+      { id: "regular-white", style: "Regular tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-regular-white-front.jpg", "/products/sp-essential-regular-white-back.jpg"] },
+      { id: "regular-cream", style: "Regular tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-regular-cream-front.jpg", "/products/sp-essential-regular-cream-back.jpg"] },
+      { id: "oversized-black", style: "Oversized tee", color: "Black / white print", swatch: "#111111", print: "#F4F4F4", images: ["/products/sp-essential-oversized-black-front.jpg", "/products/sp-essential-oversized-black-back.jpg"] },
+      { id: "oversized-white", style: "Oversized tee", color: "White / black print", swatch: "#FFFFFF", print: "#111111", images: ["/products/sp-essential-oversized-white-front.jpg", "/products/sp-essential-oversized-white-back.jpg"] },
+      { id: "oversized-cream", style: "Oversized tee", color: "Cream / black print", swatch: "#EFE6D2", print: "#111111", images: ["/products/sp-essential-oversized-cream-front.jpg", "/products/sp-essential-oversized-cream-back.jpg"] },
     ],
   },
   {
@@ -134,15 +139,34 @@ export const seedProducts = (): Product[] => [
     images: ["/products/smugglers-essential-regular-black-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     variants: [
-      {id: "regular-black", style: "Regular tee", color: "Black / gold print", swatch: "#111111", print: "#F2B91A", images: ["/products/smugglers-essential-regular-black-front.jpg", "/products/smugglers-essential-regular-black-back.jpg"]},
-      {id: "regular-white", style: "Regular tee", color: "White / slate print", swatch: "#FFFFFF", print: "#5A6372", images: ["/products/smugglers-essential-regular-white-front.jpg", "/products/smugglers-essential-regular-white-back.jpg"]},
-      {id: "regular-cream", style: "Regular tee", color: "Cream / slate print", swatch: "#EFE6D2", print: "#5A6372", images: ["/products/smugglers-essential-regular-cream-front.jpg", "/products/smugglers-essential-regular-cream-back.jpg"]},
-      {id: "regular-navy", style: "Regular tee", color: "Navy / white print", swatch: "#1F2A44", print: "#F4F4F4", images: ["/products/smugglers-essential-regular-navy-front.jpg", "/products/smugglers-essential-regular-navy-back.jpg"]},
-      {id: "oversized-black", style: "Oversized tee", color: "Black / gold print", swatch: "#111111", print: "#F2B91A", images: ["/products/smugglers-essential-oversized-black-front.jpg", "/products/smugglers-essential-oversized-black-back.jpg"]},
-      {id: "oversized-white", style: "Oversized tee", color: "White / slate print", swatch: "#FFFFFF", print: "#5A6372", images: ["/products/smugglers-essential-oversized-white-front.jpg", "/products/smugglers-essential-oversized-white-back.jpg"]},
-      {id: "oversized-cream", style: "Oversized tee", color: "Cream / slate print", swatch: "#EFE6D2", print: "#5A6372", images: ["/products/smugglers-essential-oversized-cream-front.jpg", "/products/smugglers-essential-oversized-cream-back.jpg"]},
-      {id: "oversized-navy", style: "Oversized tee", color: "Navy / white print", swatch: "#1F2A44", print: "#F4F4F4", images: ["/products/smugglers-essential-oversized-navy-front.jpg", "/products/smugglers-essential-oversized-navy-back.jpg"]},
+      { id: "regular-black", style: "Regular tee", color: "Black / gold print", swatch: "#111111", print: "#F2B91A", images: ["/products/smugglers-essential-regular-black-front.jpg", "/products/smugglers-essential-regular-black-back.jpg"] },
+      { id: "regular-white", style: "Regular tee", color: "White / slate print", swatch: "#FFFFFF", print: "#5A6372", images: ["/products/smugglers-essential-regular-white-front.jpg", "/products/smugglers-essential-regular-white-back.jpg"] },
+      { id: "regular-cream", style: "Regular tee", color: "Cream / slate print", swatch: "#EFE6D2", print: "#5A6372", images: ["/products/smugglers-essential-regular-cream-front.jpg", "/products/smugglers-essential-regular-cream-back.jpg"] },
+      { id: "regular-navy", style: "Regular tee", color: "Navy / white print", swatch: "#1F2A44", print: "#F4F4F4", images: ["/products/smugglers-essential-regular-navy-front.jpg", "/products/smugglers-essential-regular-navy-back.jpg"] },
+      { id: "oversized-black", style: "Oversized tee", color: "Black / gold print", swatch: "#111111", print: "#F2B91A", images: ["/products/smugglers-essential-oversized-black-front.jpg", "/products/smugglers-essential-oversized-black-back.jpg"] },
+      { id: "oversized-white", style: "Oversized tee", color: "White / slate print", swatch: "#FFFFFF", print: "#5A6372", images: ["/products/smugglers-essential-oversized-white-front.jpg", "/products/smugglers-essential-oversized-white-back.jpg"] },
+      { id: "oversized-cream", style: "Oversized tee", color: "Cream / slate print", swatch: "#EFE6D2", print: "#5A6372", images: ["/products/smugglers-essential-oversized-cream-front.jpg", "/products/smugglers-essential-oversized-cream-back.jpg"] },
+      { id: "oversized-navy", style: "Oversized tee", color: "Navy / white print", swatch: "#1F2A44", print: "#F4F4F4", images: ["/products/smugglers-essential-oversized-navy-front.jpg", "/products/smugglers-essential-oversized-navy-back.jpg"] },
     ],
+  },
+  {
+    ...p("board-brothers-v1", "Board Brothers V1", 350, "Christmas", ["#FFFFFF"], "/products/board-brothers-v1-front.jpg",
+      "Brothers on the same boat. A sunset run across open water on the front with Smugglers Paradise in gold script, and the crew heading home under Faith Rewards The Brave on the back, with small prints on both sleeves. White oversized tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
+    images: ["/products/board-brothers-v1-back.jpg"],
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+  },
+  {
+    ...p("legends-never-die", "Legends Never Die", 450, "Christmas", ["#111111"], "/products/legends-never-die-front.jpg",
+      "Legends never die, they just get the last word of the year. The portrait under gold Legends Never Die lettering on the front, SMUG PARA with the SP monogram across the back, and prints on both sleeves. Black premium oversized tee in our boxy premium cut. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
+    images: ["/products/legends-never-die-back.jpg"],
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    premium: true,
+  },
+  {
+    ...p("smugglers-crewneck", "Smugglers Crewneck", 450, "Sweaters", ["#4A4A4C"], "/products/smugglers-crewneck-front.jpg",
+      "For the cool Christmas nights. Smugglers arched in outlined letters across the front and down the sleeve, Faith Rewards The Brave on the back, and the skull crest by the hem. Charcoal grey crewneck sweater. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
+    images: ["/products/smugglers-crewneck-back.jpg"],
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   // Character Tees (sold on /character only; supabase/2026-11-21-character-tees.sql adds them live).
   ...([

@@ -10,3 +10,10 @@ Turn a mockup (any background) into a shop photo: the tee on pure white, scaled 
   to the frame edge, or leaves marks or a grey halo on the white background.
 
 Needs Pillow, numpy, scipy (and cairosvg for the SP monogram).
+
+## With the Higgsfield connector
+- `remove_background` cut the Legends Never Die tee off sand and the crewnecks off a marble counter cleanly
+  (keep only the largest shape to drop the stools, then `defringe` in `cut.py` to clear any tinted edge).
+- `generate_image` (GPT Image 2.6, about 2 credits) turned the crewneck's back neckline into a front one. AI edits
+  redraw the whole picture slightly, so only the collar area of its result is pasted back onto the original;
+  the print itself is never taken from the AI image.
