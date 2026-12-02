@@ -6,6 +6,7 @@ import { SettingsProvider } from './lib/settings'
 import { AccountProvider } from './lib/auth'
 import { Toaster } from './components/Toast'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { Intro } from './components/Intro'
 import { SUPABASE_ERROR } from './lib/supabase'
 import './index.css'
 import { loadEditorFonts, prefetchEditorFonts } from './lib/fonts'
@@ -38,6 +39,7 @@ if (SUPABASE_ERROR) {
           </ErrorBoundary>
         </AccountProvider>
         <Toaster />
+        <Intro />
       </SettingsProvider>
     </BrowserRouter>
   </StrictMode>,
