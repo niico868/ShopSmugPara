@@ -1,0 +1,10 @@
+{
+  "name": "smugpara-dock",
+  "version": "0.2.0",
+  "description": "Smug Para dock panel: weekly cargo countdown and a shop to-do list beside the chat, plus /newdrop.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Smug Para"
+  },
+  "license": "UNLICENSED"
+}
