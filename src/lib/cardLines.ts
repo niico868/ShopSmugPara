@@ -15,6 +15,9 @@ const LINES: Record<string, (p: Product) => [string, string]> = {
   'legends-never-die': () => ['Premium Oversized Tee', 'Christmas Cargo'],
   'smugglers-crewneck': () => ['Crewneck Sweater', 'Christmas Cargo'],
   'plata-o-plomo': () => ['Regular Fit Tee', 'Christmas Cargo'],
+  'bonnie-and-clyde': (p) => ['Regular Fit Tee', `Christmas Cargo · ${p.variants?.length || 2} colours`],
+  'rough-seas': () => ['Regular Fit Tee', 'Limited Dip-Dye'],
+  'dead-run': (p) => ['Regular Fit Tee', `Christmas Cargo · ${p.variants?.length || 2} colours`],
   'sp-essential': (p) => ['Regular or Oversized', `${p.colors.length || 3} colours`],
   'smugglers-essential': (p) => ['Regular or Oversized', `${p.colors.length || 4} colours`],
 }

@@ -168,6 +168,32 @@ export const seedProducts = (): Product[] => [
     images: ["/products/smugglers-crewneck-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
+  {
+    ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111", "#4A4A4C"], "/products/bonnie-and-clyde-black-front.jpg",
+      "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering\n\u2022 Regular-fit tee in black or charcoal\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
+    images: ["/products/bonnie-and-clyde-black-back.jpg"],
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    variants: [
+      { id: "black", style: "Regular tee", color: "Black / teal print", swatch: "#111111", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-black-front.jpg", "/products/bonnie-and-clyde-black-back.jpg"] },
+      { id: "charcoal", style: "Regular tee", color: "Charcoal / teal print", swatch: "#4A4A4C", print: "#6CC5BE", images: ["/products/bonnie-and-clyde-charcoal-front.jpg", "/products/bonnie-and-clyde-charcoal-back.jpg"] },
+    ],
+  },
+  {
+    ...p("rough-seas", "Rough Seas", 350, "Christmas", ["#9EB1C6"], "/products/rough-seas-front.jpg",
+      "THE STORY\nFour engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn't pick the weather. They picked the run. The manifest on the back tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.\n\nTHE DETAILS\n\u2022 Front: the storm crossing under ice-cut Smugglers lettering\n\u2022 Back: No Risk No Reward in storm grey, the SP monogram at the neck, the cargo manifest and the crossed-rifles crest at the hem\n\u2022 Limited edition dip-dye: sky blue fading down into deep-water black\n\u2022 Regular-fit tee, heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
+    images: ["/products/rough-seas-back.jpg"],
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+  },
+  {
+    ...p("dead-run", "Dead Run", 350, "Christmas", ["#111111", "#FFFFFF"], "/products/dead-run-black-front.jpg",
+      "THE STORY\nNot every run makes it home. Down where the light gets thin, the boat rests on the sea floor with the bales still strapped in, and the sharks are the only crew left on watch. Everybody knew the price before they left the dock. No risk, no reward.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in deep-sea blue, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the SP monogram at the neck over the sunken boat, the sharks and ice-cut Smugglers lettering\n\u2022 Regular-fit tee in black or white\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
+    images: ["/products/dead-run-black-back.jpg"],
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    variants: [
+      { id: "black", style: "Regular tee", color: "Black / blue print", swatch: "#111111", print: "#4F7FC0", images: ["/products/dead-run-black-front.jpg", "/products/dead-run-black-back.jpg"] },
+      { id: "white", style: "Regular tee", color: "White / blue print", swatch: "#FFFFFF", print: "#4F7FC0", images: ["/products/dead-run-white-front.jpg", "/products/dead-run-white-back.jpg"] },
+    ],
+  },
   // Character Tees (sold on /character only; supabase/2026-11-21-character-tees.sql adds them live).
   ...([
     ['character-solo', 'Character Tee', 350, '/products/character-solo.jpg'],

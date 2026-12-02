@@ -1,19 +1,21 @@
 -- =====================================================================
 -- Smug Para: Christmas tees, Essentials, a crewneck + new Sovereignty (Female) photos (2 Dec 2026)
+-- Also: SP Essential front logo redrawn and Hellfire Halo shadow removed (photos only, ship with the website update).
 -- Paste ALL of this into Supabase > SQL Editor > New query > Run. Safe to re-run.
 -- The photos ship with the website update, so run this once that is live.
 --
 -- What it does:
 --   1. Sovereignty (Female) shows the new front and back photos.
---   2. Adds 9 products, sizes S to 2XL:
+--   2. Adds 12 products, sizes S to 2XL:
 --        Christmas (TTD 350): MJ-Survivor, Air Drip V2, Hellfire Halo (red, blue or grey print),
---                             Plata o Plomo, Board Brothers V1
+--                             Plata o Plomo, Board Brothers V1, Bonnie and Clyde (black or charcoal),
+--                             Rough Seas (limited dip-dye), Dead Run (black or white)
 --        Christmas (TTD 450, premium): Legends Never Die
 --        Essentials (TTD 350): SP Essential, Smugglers Essential (regular or oversized, several colours)
 --        Sweaters (TTD 450): Smugglers Crewneck
 --   Running it again resets these products to the text, price and photos below.
 --   Change prices or text any time in Admin > Products.
--- The Results panel should end with 10 rows.
+-- The Results panel should end with 13 rows.
 -- =====================================================================
 
 alter table public.products add column if not exists images text[] not null default '{}';
@@ -252,7 +254,89 @@ values
   ('smugglers-crewneck', 'Smugglers Crewneck',
    'For the cool Christmas nights. Smugglers arched in outlined letters across the front and down the sleeve, Faith Rewards The Brave on the back, and the skull crest by the hem. Charcoal grey crewneck sweater. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.',
    450, 'Sweaters', '{#4A4A4C}', '{S,M,L,XL,2XL}',
-   '/products/smugglers-crewneck-front.jpg', '{/products/smugglers-crewneck-back.jpg}', true, true, false, null)
+   '/products/smugglers-crewneck-front.jpg', '{/products/smugglers-crewneck-back.jpg}', true, true, false, null),
+  ('bonnie-and-clyde', 'Bonnie and Clyde',
+   'THE STORY
+Two riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.
+
+THE DETAILS
+• Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem
+• Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering
+• Regular-fit tee in black or charcoal
+• Heavyweight cotton
+• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
+   350, 'Christmas', '{#111111,#4A4A4C}', '{S,M,L,XL,2XL}',
+   '/products/bonnie-and-clyde-black-front.jpg', '{/products/bonnie-and-clyde-black-back.jpg}', true, true, false, '[
+  {
+    "id": "black",
+    "style": "Regular tee",
+    "color": "Black / teal print",
+    "swatch": "#111111",
+    "print": "#6CC5BE",
+    "images": [
+      "/products/bonnie-and-clyde-black-front.jpg",
+      "/products/bonnie-and-clyde-black-back.jpg"
+    ]
+  },
+  {
+    "id": "charcoal",
+    "style": "Regular tee",
+    "color": "Charcoal / teal print",
+    "swatch": "#4A4A4C",
+    "print": "#6CC5BE",
+    "images": [
+      "/products/bonnie-and-clyde-charcoal-front.jpg",
+      "/products/bonnie-and-clyde-charcoal-back.jpg"
+    ]
+  }
+]'::jsonb),
+  ('rough-seas', 'Rough Seas',
+   'THE STORY
+Four engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn''t pick the weather. They picked the run. The manifest on the back tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.
+
+THE DETAILS
+• Front: the storm crossing under ice-cut Smugglers lettering
+• Back: No Risk No Reward in storm grey, the SP monogram at the neck, the cargo manifest and the crossed-rifles crest at the hem
+• Limited edition dip-dye: sky blue fading down into deep-water black
+• Regular-fit tee, heavyweight cotton
+• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
+   350, 'Christmas', '{#9EB1C6}', '{S,M,L,XL,2XL}',
+   '/products/rough-seas-front.jpg', '{/products/rough-seas-back.jpg}', true, true, false, null),
+  ('dead-run', 'Dead Run',
+   'THE STORY
+Not every run makes it home. Down where the light gets thin, the boat rests on the sea floor with the bales still strapped in, and the sharks are the only crew left on watch. Everybody knew the price before they left the dock. No risk, no reward.
+
+THE DETAILS
+• Front: No Risk No Reward in deep-sea blue, with the crossed-rifles Smugglers Paradise crest at the hem
+• Back: the SP monogram at the neck over the sunken boat, the sharks and ice-cut Smugglers lettering
+• Regular-fit tee in black or white
+• Heavyweight cotton
+• Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm',
+   350, 'Christmas', '{#111111,#FFFFFF}', '{S,M,L,XL,2XL}',
+   '/products/dead-run-black-front.jpg', '{/products/dead-run-black-back.jpg}', true, true, false, '[
+  {
+    "id": "black",
+    "style": "Regular tee",
+    "color": "Black / blue print",
+    "swatch": "#111111",
+    "print": "#4F7FC0",
+    "images": [
+      "/products/dead-run-black-front.jpg",
+      "/products/dead-run-black-back.jpg"
+    ]
+  },
+  {
+    "id": "white",
+    "style": "Regular tee",
+    "color": "White / blue print",
+    "swatch": "#FFFFFF",
+    "print": "#4F7FC0",
+    "images": [
+      "/products/dead-run-white-front.jpg",
+      "/products/dead-run-white-back.jpg"
+    ]
+  }
+]'::jsonb)
 on conflict (slug) do update set
   name = excluded.name, description = excluded.description, price = excluded.price, category = excluded.category,
   colors = excluded.colors, sizes = excluded.sizes, image_url = excluded.image_url, images = excluded.images,
@@ -261,5 +345,5 @@ on conflict (slug) do update set
 -- Shows the result.
 select name, price, category, premium, coalesce(jsonb_array_length(variants), 1) as looks, image_url
 from public.products
-where slug in ('sovereignty-fm', 'mj-survivor', 'air-drip-v2', 'hellfire-halo', 'plata-o-plomo', 'sp-essential', 'smugglers-essential', 'board-brothers-v1', 'legends-never-die', 'smugglers-crewneck')
+where slug in ('sovereignty-fm', 'mj-survivor', 'air-drip-v2', 'hellfire-halo', 'plata-o-plomo', 'sp-essential', 'smugglers-essential', 'board-brothers-v1', 'legends-never-die', 'smugglers-crewneck', 'bonnie-and-clyde', 'rough-seas', 'dead-run')
 order by category, name;
