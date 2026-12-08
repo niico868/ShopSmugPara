@@ -9,6 +9,8 @@ export default {
         // Brand blue ("Caribbean electric"). Kept under the old name so existing classes pick it up.
         acid: { DEFAULT: '#F34949', dark: '#D93636', light: '#FF6B6B' },
         flame: '#e5484d',
+        // SMUGPARA COMMAND (the dark admin app under /admin).
+        cmd: { black: '#090909', char: '#171717', graphite: '#222222', line: '#2c2c2c', blue: '#5CAEDB', cyan: '#35D4E8', coral: '#FF5E5B', ivory: '#E8DFD0', grey: '#929292' },
       },
       fontFamily: {
         sans: ['"Creato Display"', 'Inter', 'system-ui', 'sans-serif'],
@@ -17,6 +19,9 @@ export default {
         poster: ['"Akira Expanded"', '"Archivo Black"', 'Impact', 'sans-serif'],
         // Smuggler's Paradise blackletter, for brand lines and captions.
         pirate: ['"Pirate Digits"', '"Jack Pirate"', '"Pirata One"', 'serif'],
+        // Admin wordmark: blackletter.
+        gothic: ['"Pirata One"', '"Pirate Digits"', 'serif'],
+        mono: ['ui-monospace', '"SF Mono"', 'Menlo', 'Consolas', 'monospace'],
       },
       borderRadius: { xl: '6px', '2xl': '8px', '3xl': '10px' },
       keyframes: {

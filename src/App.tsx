@@ -21,15 +21,28 @@ const Faq = lazy(() => import('./pages/Faq'))
 const Policy = lazy(() => import('./pages/Policy'))
 const OrderStatus = lazy(() => import('./pages/OrderStatus'))
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
-const Dashboard = lazy(() => import('./pages/admin/Dashboard'))
-const Orders = lazy(() => import('./pages/admin/Orders'))
 const OrderDetail = lazy(() => import('./pages/admin/OrderDetail'))
-const Products = lazy(() => import('./pages/admin/Products'))
 const Designs = lazy(() => import('./pages/admin/Designs'))
 const SettingsPage = lazy(() => import('./pages/admin/SettingsPage'))
 const Rewards = lazy(() => import('./pages/admin/Rewards'))
 const ContrabandAdmin = lazy(() => import('./pages/admin/Contraband'))
 const WhatsAppLeads = lazy(() => import('./pages/admin/WhatsAppLeads'))
+// SMUGPARA COMMAND (the dark admin app).
+const CmdHome = lazy(() => import('./pages/admin/command/Home'))
+const CmdOrders = lazy(() => import('./pages/admin/command/Orders'))
+const CmdProducts = lazy(() => import('./pages/admin/command/Products'))
+const CmdProductEditor = lazy(() => import('./pages/admin/command/ProductEditor'))
+const CmdCustomers = lazy(() => import('./pages/admin/command/Customers'))
+const CmdCustomerProfile = lazy(() => import('./pages/admin/command/Customers').then((m) => ({ default: m.CustomerProfile })))
+const CmdMessages = lazy(() => import('./pages/admin/command/Customers').then((m) => ({ default: m.Messages })))
+const CmdMore = lazy(() => import('./pages/admin/command/More'))
+const CmdNotifications = lazy(() => import('./pages/admin/command/More').then((m) => ({ default: m.Notifications })))
+const CmdConnection = lazy(() => import('./pages/admin/command/More').then((m) => ({ default: m.Connection })))
+const CmdWebsite = lazy(() => import('./pages/admin/command/Website'))
+const CmdDrops = lazy(() => import('./pages/admin/command/Drops'))
+const CmdAnalytics = lazy(() => import('./pages/admin/command/Analytics'))
+const CmdDiscounts = lazy(() => import('./pages/admin/command/Discounts'))
+const Legacy = lazy(() => import('./pages/admin/command/Shell').then((m) => ({ default: m.Legacy })))
 
 function NotFound() {
   const { pathname } = useLocation()
@@ -68,15 +81,28 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="admin" element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="orders" element={<Orders />} />
-          <Route path="orders/:id" element={<OrderDetail />} />
-          <Route path="products" element={<Products />} />
-          <Route path="designs" element={<Designs />} />
-          <Route path="whatsapp" element={<WhatsAppLeads />} />
-          <Route path="rewards" element={<Rewards />} />
-          <Route path="contraband" element={<ContrabandAdmin />} />
-          <Route path="settings" element={<SettingsPage />} />
+          <Route index element={<CmdHome />} />
+          <Route path="orders" element={<CmdOrders />} />
+          <Route path="orders/:id" element={<Legacy><OrderDetail /></Legacy>} />
+          <Route path="products" element={<CmdProducts />} />
+          <Route path="products/new" element={<CmdProductEditor />} />
+          <Route path="products/:id" element={<CmdProductEditor />} />
+          <Route path="customers" element={<CmdCustomers />} />
+          <Route path="customers/message" element={<CmdMessages />} />
+          <Route path="customers/:key" element={<CmdCustomerProfile />} />
+          <Route path="more" element={<CmdMore />} />
+          <Route path="website" element={<CmdWebsite />} />
+          <Route path="drops" element={<CmdDrops />} />
+          <Route path="analytics" element={<CmdAnalytics />} />
+          <Route path="discounts" element={<CmdDiscounts />} />
+          <Route path="notifications" element={<CmdNotifications />} />
+          <Route path="connection" element={<CmdConnection />} />
+          <Route path="designs" element={<Legacy><Designs /></Legacy>} />
+          <Route path="whatsapp" element={<Legacy><WhatsAppLeads /></Legacy>} />
+          <Route path="rewards" element={<Legacy><Rewards /></Legacy>} />
+          <Route path="contraband" element={<Legacy><ContrabandAdmin /></Legacy>} />
+          <Route path="settings" element={<Legacy><SettingsPage /></Legacy>} />
+          <Route path="*" element={<CmdHome />} />
         </Route>
       </Routes>
     </Suspense>

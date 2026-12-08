@@ -16,6 +16,7 @@ import { saleEnded, useSaleLeft, shortLeft } from '../components/SaleTimer'
 import { cargoNo, dropPhase } from '../lib/dropSchedule'
 import { LookOut } from '../components/LookOut'
 import { ProductImg } from '../components/ProductImg'
+import HeroBanner from '../components/HeroBanner'
 
 const STEPS: { t: string; d: ReactNode }[] = [
   { t: 'Pick a tee', d: 'Shop a drop, or choose a regular or oversized blank.' },
@@ -73,6 +74,8 @@ export default function Home() {
 
   return (
     <>
+      {/* Owner's banner from Admin > Website Control (only when switched on). */}
+      <HeroBanner />
       <section className="relative overflow-hidden bg-black text-white">
         {/* The Smugglers Paradise monogram pattern, drifting slowly behind the hero (index.css .hero-pattern). */}
         <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><span className="hero-pattern" /></span>

@@ -5,7 +5,7 @@ import { AUTH_ERROR, signInWithGoogle, signOut, useAccount } from '../../lib/aut
 import { DEMO } from '../../lib/supabase'
 import { Button, Card, Field, Input } from '../../components/ui'
 import { GoogleIcon } from '../../components/GoogleIcon'
-import { Logo } from '../../components/Layout'
+import { Wordmark } from './command/Shell'
 
 export default function Login({ onDone }: { onDone: () => void }) {
   const { account } = useAccount()
@@ -26,7 +26,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-sm">
-        <Logo className="mb-8 justify-center" />
+        <div className="mb-8 flex flex-col items-center gap-3"><Wordmark size="lg" /><p className="text-[10px] font-semibold uppercase tracking-[.4em] text-cmd-grey">The business behind paradise</p></div>
         <Card>
           <div className="space-y-4">
             <h1 className="flex items-center gap-2 font-display text-xl font-bold"><Lock size={18} className="text-acid" /> Staff login</h1>

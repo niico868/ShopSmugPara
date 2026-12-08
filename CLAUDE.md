@@ -9,6 +9,7 @@ Read this first in every new chat so the owner doesn't have to explain the setup
 | Live site | https://smugpara.com | `www.`, `http://` and the old `shop-smug-para.neikoliaugustine.workers.dev` all redirect here (`worker/index.ts`). |
 | Hosting | Cloudflare Workers, project `shop-smug-para` (`wrangler.jsonc`) | Workers Builds: build `npm run build`, deploy `npx wrangler deploy`. Build variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` live in Cloudflare. Each branch gets a preview at `https://<branch-with-dashes>-shop-smug-para.neikoliaugustine.workers.dev`. |
 | Database, login, photos | Supabase project ref `lagtnvbimfbllcivwyxy` | Schema in `supabase/schema.sql`. Storage bucket `media`. Google sign-in is on. The Supabase connector in Claude may be signed in to a different account (on 23 Nov 2026 it only saw an empty project, "Neikoli Devs"), so check with `list_projects` before assuming you can query the live data. |
+| Admin app | `/admin` = SMUGPARA COMMAND (`src/pages/admin/command/`) | Dark app: Home, Orders, Products, Customers, More (Website Control, Drops, Analytics, Discounts, Notifications, Connection). Data via `command/data.ts` (orders + products from `lib/api.ts`). Older admin pages (order detail, settings, rewards…) are re-coloured with the `cmd-legacy` CSS. The store is NOT on Shopify. |
 | Demo mode | Local runs with no `VITE_SUPABASE_*` | Sample data from `src/lib/seed.ts`, admin PIN `smugpara`. Previews and screenshots use this. |
 
 ### Database changes (go-live SQL)
