@@ -150,3 +150,40 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 .slim-range--track { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 9999px; border: 1px solid #dcdcd8; }
 .slim-range--track::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 9999px; background: #fff; border: 2px solid #111; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .slim-range--track::-moz-range-thumb { width: 18px; height: 18px; border-radius: 9999px; background: #fff; border: 2px solid #111; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+
+/* =====================================================================
+   SMUGPARA COMMAND: the dark admin app under /admin (src/pages/admin/command).
+   ===================================================================== */
+.cmd { background: #090909; color: #E8DFD0; color-scheme: dark; min-height: 100vh; }
+.cmd ::selection { background: #FF5E5B; color: #090909; }
+.cmd :where(button, a, input, select, textarea):focus-visible { outline: 2px solid #FF5E5B; outline-offset: 2px; }
+.cmd-panel { background: linear-gradient(180deg, rgba(34,34,34,.72), rgba(23,23,23,.88)); border: 1px solid #2c2c2c; border-radius: 14px; box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 30px -18px rgba(0,0,0,.9); }
+.cmd-input { width: 100%; border-radius: 10px; border: 1px solid #2c2c2c; background: #111; padding: .65rem .85rem; font-size: .875rem; color: #E8DFD0; outline: none; transition: border-color .15s, box-shadow .15s; }
+.cmd-input::placeholder { color: #6f6f6f; }
+.cmd-input:focus { border-color: #FF5E5B; box-shadow: 0 0 0 3px rgba(255,94,91,.15); }
+.cmd-label { display: block; margin-bottom: .4rem; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #929292; }
+.cmd-skel { position: relative; overflow: hidden; background: #1c1c1c; border-radius: 10px; }
+.cmd-skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent); animation: shimmer 1.3s ease-in-out infinite; }
+.cmd-hero-fade { background: linear-gradient(90deg, rgba(9,9,9,.94) 0%, rgba(9,9,9,.72) 45%, rgba(9,9,9,.15) 100%); }
+.cmd-grain { background-image: url('/brand/monogram-tile.webp'); background-size: 220px; opacity: .05; }
+.cmd-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+.cmd-scroll::-webkit-scrollbar-thumb { background: #2c2c2c; border-radius: 6px; }
+.cmd-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Older admin pages (order detail, settings, rewards…) were built for the light storefront theme.
+   Inside the Command shell they're re-coloured dark so every page reads as one app. */
+.cmd-legacy { color: #E8DFD0; }
+.cmd-legacy .bg-ink-950, .cmd-legacy .bg-white { background-color: #111111 !important; }
+.cmd-legacy .bg-ink-900, .cmd-legacy .bg-ink-900\/70, .cmd-legacy .bg-ink-900\/60 { background-color: #171717 !important; }
+.cmd-legacy .bg-ink-800 { background-color: #222222 !important; }
+.cmd-legacy .bg-ink-700 { background-color: #2c2c2c !important; }
+.cmd-legacy .border-ink-800, .cmd-legacy .border-ink-700, .cmd-legacy .border-ink-600 { border-color: #2c2c2c !important; }
+.cmd-legacy .text-black, .cmd-legacy .text-ink-200, .cmd-legacy .hover\:text-black:hover { color: #E8DFD0 !important; }
+.cmd-legacy .text-ink-400, .cmd-legacy .text-ink-600 { color: #929292 !important; }
+.cmd-legacy .bg-black { background-color: #FF5E5B !important; color: #090909 !important; }
+.cmd-legacy .bg-black * { color: inherit; }
+.cmd-legacy .hover\:bg-ink-800:hover { background-color: #222222 !important; }
+.cmd-legacy .border-black { border-color: #E8DFD0 !important; }
+.cmd-legacy .hover\:bg-black:hover { background-color: #E8DFD0 !important; color: #090909 !important; }
+.cmd-legacy .font-poster { color: #E8DFD0; }
+.cmd-legacy input, .cmd-legacy select, .cmd-legacy textarea { color: #E8DFD0 !important; background-color: #111 !important; }

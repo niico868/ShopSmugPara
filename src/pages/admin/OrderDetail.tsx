@@ -21,6 +21,7 @@ export default function OrderDetail() {
   const [order, setOrder] = useState<Order | null | undefined>()
   const { settings } = useSettings()
   const [note, setNote] = useState('')
+  const [tracking, setTracking] = useState('')
   const [busy, setBusy] = useState(false)
   const { briefs, reload: reloadBriefs } = useCharacterBriefs(id)
 
@@ -34,6 +35,9 @@ export default function OrderDetail() {
   if (!order) return <Empty title="Order not found"><Link to="/admin/orders" className="text-acid">Back to orders</Link></Empty>
 
   const act = async (patch: { status?: OrderStatus; payment_status?: PaymentStatus }, n = '') => {
+    // Cancelling and refunding reverse points and rewards: always ask first.
+    if (patch.status === 'cancelled' && !window.confirm(`Cancel order ${order.code}? Any Paradise Points or reward codes on it are reversed.`)) return
+    if (patch.payment_status === 'refunded' && !window.confirm(`Mark ${order.code} as refunded? Send the money back by bank transfer yourself first: this only records it.`)) return
     setBusy(true)
     try {
       await updateOrder(order.id, patch, n)
@@ -123,6 +127,19 @@ export default function OrderDetail() {
           <CharacterBriefs briefs={briefs} code={order.code} onChange={reloadBriefs} />
 
           <ProofCard order={order} onSent={() => getOrder(order.id).then(setOrder)} />
+
+          {order.fulfillment === 'delivery' && order.status !== 'cancelled' && (
+            <Card className="print:hidden">
+              <p className="mb-1 font-semibold">Tracking</p>
+              <p className="mb-3 text-xs text-ink-400">Adds the courier and tracking number to the timeline the customer sees on their order page.</p>
+              <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (tracking.trim()) { act(order.status === 'ready' ? { status: 'shipped' } : {}, `Tracking: ${tracking.trim()}`); setTracking('') } }}>
+                <input value={tracking} onChange={(e) => setTracking(e.target.value)} placeholder="e.g. TTPost RR123456789TT" className="min-w-0 flex-1 rounded-xl border border-ink-700 bg-ink-900 px-3 py-2 text-sm" />
+                <Button size="sm" type="submit" disabled={busy || !tracking.trim()}>Add</Button>
+              </form>
+            </Card>
+          )}
+
+          <Link to={`/admin/customers/${encodeURIComponent((order.email || order.phone).toLowerCase())}`} className="block rounded-2xl border border-ink-800 p-4 text-sm font-semibold hover:bg-ink-800 print:hidden">View {order.customer_name.split(' ')[0]}&rsquo;s customer profile →</Link>
 
           <Card className="print:hidden">
             <p className="mb-4 font-semibold">Timeline</p>

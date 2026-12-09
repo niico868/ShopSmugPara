@@ -193,6 +193,15 @@ export interface Settings {
   payment_instructions: string
   /** Invite link to the community group that any rewards badge unlocks. Empty: the Smuggler World Community group (brand.ts). */
   community_url: string
+  /** Home hero banner (supabase/2026-12-08-hero-banner.sql). Missing until that SQL has run. */
+  hero_enabled?: boolean
+  hero_headline?: string
+  hero_sub?: string
+  hero_cta_label?: string
+  hero_cta_link?: string
+  hero_image?: string
+  hero_image_mobile?: string
+  hero_align?: 'left' | 'center'
 }
 
 export interface CheckoutInput {
