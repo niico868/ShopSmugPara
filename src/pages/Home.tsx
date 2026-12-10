@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowRight, Brush, Instagram } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import { CHARACTER_CATEGORY } from '../lib/character'
@@ -13,8 +13,7 @@ import { TikTokIcon, WhatsAppIcon } from '../components/icons'
 import { huntSpot } from '../lib/contraband'
 import { XrayScan, scanFrames } from '../components/XrayScan'
 import { saleEnded, useSaleLeft, shortLeft } from '../components/SaleTimer'
-import { cargoNo, dropPhase } from '../lib/dropSchedule'
-import { LookOut } from '../components/LookOut'
+import { dropPhase } from '../lib/dropSchedule'
 import { ProductImg } from '../components/ProductImg'
 import HeroBanner from '../components/HeroBanner'
 
@@ -31,15 +30,6 @@ const CODES = [
   { t: 'Purpose', d: 'Every move answers to something.\nOurs isn\u2019t random.' },
 ]
 
-/** The homepage line about this week's drop. Change it when the next cargo lands. */
-const THIS_WEEK = (
-  <>
-    This week&rsquo;s drop:{' '}
-    <Link to="/character" className="font-semibold text-white underline decoration-acid-light decoration-2 underline-offset-4 hover:text-acid-light">Grand Theft inspo tees</Link>{' '}
-    (collage and loading screen tees). Get yours while the drop lasts.
-  </>
-)
-
 const FOLLOW = 'inline-flex items-center gap-2 border border-black px-6 py-3 text-xs font-semibold uppercase tracking-[.2em] transition hover:bg-black hover:text-white'
 
 export default function Home() {
@@ -54,14 +44,7 @@ export default function Home() {
     const t = setInterval(() => setDock(dropPhase()), 60_000)
     return () => clearInterval(t)
   }, [])
-  const [lookOut, setLookOut] = useState(false)
-  const closeLookOut = useCallback(() => setLookOut(false), [])
   const community = settings.community_url || COMMUNITY
-  const lookOutLink = (
-    <button type="button" onClick={() => setLookOut(true)} className="inline py-2.5 font-semibold text-white underline decoration-acid-light decoration-2 underline-offset-4 hover:text-acid-light">
-      Look out.
-    </button>
-  )
 
   // This week's cargo: the limited drop still on sale.
   const cargo = products.find((p) => p.sale_ends_at && !saleEnded(p))
@@ -83,49 +66,13 @@ export default function Home() {
         <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="animate-rise">
-            {dock.phase === 'off' ? (
-              <>
-                <p className="mb-5 text-xs font-semibold uppercase tracking-[.3em] text-acid">Smuggler&rsquo;s Paradise &middot; Trinidad &amp; Tobago</p>
-                <p className="mb-1 text-sm font-semibold uppercase tracking-[.35em] text-white/60">Made for</p>
-                <h1 {...huntSpot('home-headline')} className="font-pirate text-[13vw] leading-[.95] sm:text-7xl lg:text-8xl">
-                  The Brave<br /><span className="text-acid">The Risk Takers</span><br />The Streets
-                </h1>
-                <p className="mt-6 max-w-md text-base text-white/70">
-                  Some move with the crowd. We move with intent. Heavyweight tees born on the beaches of Trinidad and Tobago, and a studio to print your own.
-                </p>
-              </>
-            ) : (
-              <>
-                {/* Cargo manifest label */}
-                <p className="mb-5 text-xs font-semibold uppercase leading-relaxed tracking-[.25em] text-acid">
-                  {dock.phase === 'live' ? (
-                    <>Cargo {cargoNo(dock.cargo)}{cargo ? <> &mdash; &ldquo;{cargo.name}&rdquo;</> : null}<br />On the dock until {dock.last ? 'Christmas Eve' : 'Wednesday'} 11:59pm</>
-                  ) : (
-                    <>Dock closed<br />Next cargo lands Wednesday, 12pm</>
-                  )}
-                </p>
-                <h1 {...huntSpot('home-headline')} className="font-pirate text-[13vw] leading-[.95] sm:text-7xl lg:text-8xl">
-                  Faith Rewards<br /><span className="text-acid">The Brave.</span>
-                </h1>
-                {dock.phase === 'live' && (
-                  <p className="mt-6 max-w-md text-base text-white/80">
-                    {THIS_WEEK}
-                  </p>
-                )}
-                {/* The cut-off, highlighted so nobody misses it. */}
-                <p className="mt-4 max-w-md border-l-2 border-acid-light pl-3 text-sm italic text-acid-light sm:text-base">
-                  {dock.phase === 'live'
-                    ? dock.last
-                      ? <>This drop leaves the dock on Christmas Eve at 11:59pm. It&rsquo;s the last shipment before Christmas. </>
-                      : <>This drop leaves the dock on Wednesday 11:59pm. A new shipment lands every Wednesday at noon till Christmas Eve. </>
-                    : <>Last week&rsquo;s cargo is gone for good. The next one lands Wednesday at noon. </>}
-                  {lookOutLink}
-                </p>
-              </>
-            )}
+            {/* Owner, 10 Dec 2026: keep the hero clean, just the tagline and two smaller buttons. */}
+            <h1 {...huntSpot('home-headline')} className="font-pirate text-[13vw] leading-[.95] sm:text-7xl lg:text-8xl">
+              Faith Rewards<br /><span className="text-acid">The Brave</span>
+            </h1>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={lead ? `/shop/${lead.slug}` : '/shop'}><Button size="lg" className="!bg-white !text-black hover:!bg-acid hover:!text-white">{lead ? `Shop ${lead.name}` : 'Shop now'} <ArrowRight size={18} /></Button></Link>
-              <Link to="/design"><Button size="lg" variant="outline" className="!border-white !text-white hover:!bg-white hover:!text-black"><Brush size={18} /> Design your own</Button></Link>
+              <Link to="/shop"><Button className="!bg-white !text-black hover:!bg-acid hover:!text-white">Shop <ArrowRight size={16} /></Button></Link>
+              <Link to="/design"><Button variant="outline" className="!border-white !text-white hover:!bg-white hover:!text-black"><Brush size={16} /> Design your own</Button></Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
@@ -154,7 +101,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <LookOut open={lookOut} onClose={closeLookOut} />
 
       <section className="mx-auto max-w-7xl px-4 pt-16">
         <div className="mb-8 flex items-end justify-between border-b border-black pb-3">
