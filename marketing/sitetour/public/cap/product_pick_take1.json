@@ -1,0 +1,65 @@
+[
+ {
+  "file": "00_start.png",
+  "label": "start",
+  "tap": null,
+  "scrollY": 0
+ },
+ {
+  "file": "01_pre-thumb-back.png",
+  "label": "pre-thumb-back",
+  "tap": {
+   "x": 148,
+   "y": 594.5
+  },
+  "scrollY": 0
+ },
+ {
+  "file": "02_post-thumb-back.png",
+  "label": "post-thumb-back",
+  "tap": null,
+  "scrollY": 0
+ },
+ {
+  "file": "03_scrolled.png",
+  "label": "scrolled",
+  "tap": null,
+  "scrollY": 640
+ },
+ {
+  "file": "04_pre-oversized.png",
+  "label": "pre-oversized",
+  "tap": {
+   "x": 192.71875,
+   "y": 436.71875
+  },
+  "scrollY": 640
+ },
+ {
+  "file": "05_post-oversized.png",
+  "label": "post-oversized",
+  "tap": null,
+  "scrollY": 640
+ },
+ {
+  "file": "06_pre-size-L.png",
+  "label": "pre-size-L",
+  "tap": {
+   "x": 152,
+   "y": 648.71875
+  },
+  "scrollY": 640
+ },
+ {
+  "file": "07_post-size-L.png",
+  "label": "post-size-L",
+  "tap": null,
+  "scrollY": 640
+ },
+ {
+  "file": "08_trust.png",
+  "label": "trust",
+  "tap": null,
+  "scrollY": 900
+ }
+]

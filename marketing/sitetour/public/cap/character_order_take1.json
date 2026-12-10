@@ -1,0 +1,83 @@
+[
+ {
+  "file": "00_start.png",
+  "label": "start",
+  "tap": null,
+  "scrollY": 0
+ },
+ {
+  "file": "01_pre-back.png",
+  "label": "pre-back",
+  "tap": {
+   "x": 227.0859375,
+   "y": 521.5
+  },
+  "scrollY": 0
+ },
+ {
+  "file": "02_post-back.png",
+  "label": "post-back",
+  "tap": null,
+  "scrollY": 0
+ },
+ {
+  "file": "03_pre-front.png",
+  "label": "pre-front",
+  "tap": {
+   "x": 166.453125,
+   "y": 521.5
+  },
+  "scrollY": 0
+ },
+ {
+  "file": "04_post-front.png",
+  "label": "post-front",
+  "tap": null,
+  "scrollY": 0
+ },
+ {
+  "file": "05_pre-setup.png",
+  "label": "pre-setup",
+  "tap": {
+   "x": 196.5,
+   "y": 425.5
+  },
+  "scrollY": 508
+ },
+ {
+  "file": "06_post-setup.png",
+  "label": "post-setup",
+  "tap": null,
+  "scrollY": 485
+ },
+ {
+  "file": "07_pre-team.png",
+  "label": "pre-team",
+  "tap": {
+   "x": 155.6015625,
+   "y": 550.5
+  },
+  "scrollY": 485
+ },
+ {
+  "file": "08_post-team.png",
+  "label": "post-team",
+  "tap": null,
+  "scrollY": 485
+ },
+ {
+  "file": "09_pre-squad.png",
+  "label": "pre-squad",
+  "tap": {
+   "x": 157.5703125,
+   "y": 628.5
+  },
+  "scrollY": 485
+ },
+ {
+  "file": "10_post-squad.png",
+  "label": "post-squad",
+  "tap": null,
+  "scrollY": 485
+ }
+]
