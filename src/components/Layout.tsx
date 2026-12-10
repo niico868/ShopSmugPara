@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Suspense, useEffect, useState } from 'react'
-import { ArrowUp, Download, Instagram, Mail, Menu, Phone, ShoppingBag, X, Sparkles, User } from 'lucide-react'
+import { ArrowUp, Instagram, Mail, Menu, Phone, ShoppingBag, X, Sparkles, User } from 'lucide-react'
 import { useAccount } from '../lib/auth'
 import { useCart, cartCount } from '../store/cart'
 import { useSettings } from '../lib/settings'
@@ -24,11 +24,6 @@ const HELP_LINKS = [
   { to: '/terms', label: 'Terms of service' },
   { to: '/privacy', label: 'Privacy policy' },
 ]
-
-// TEMPORARY (asked 9 Dec 2026): a WeTransfer download link at the bottom of every page.
-// It hides itself after TEMP_LINK_UNTIL (24 hours after it was asked for); delete this block in the removal PR.
-const TEMP_LINK = 'https://we.tl/t-3VvaJFCDLKmBdOm0'
-const TEMP_LINK_UNTIL = Date.parse('2026-12-10T13:32:00Z')
 
 // Footer links are 44px tall on phones (a comfortable tap), and tighten up from tablet size.
 const FOOT_LINK = 'block w-max py-3 hover:text-white md:py-1'
@@ -201,14 +196,6 @@ export default function Layout() {
             <TreasureMap className="mt-5" />
           </div>
         </div>
-        {Date.now() < TEMP_LINK_UNTIL && (
-          <div className="border-t border-white/10 px-4 py-4 text-center">
-            <a href={TEMP_LINK} target="_blank" rel="noreferrer"
-              className="inline-flex max-w-full items-center gap-2 py-2 text-sm font-semibold text-acid-light underline decoration-2 underline-offset-4 hover:text-white">
-              <Download size={16} className="shrink-0" /> Download the files on WeTransfer &rarr;
-            </a>
-          </div>
-        )}
         <p className="border-t border-white/10 py-5 text-center text-xs text-white/40">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
       </footer>
 
