@@ -14,7 +14,6 @@ import { huntSpot } from '../lib/contraband'
 import { XrayScan, scanFrames } from '../components/XrayScan'
 import { saleEnded, useSaleLeft, shortLeft } from '../components/SaleTimer'
 import { dropPhase } from '../lib/dropSchedule'
-import { PirogueLink } from '../components/PirogueButton'
 import { ProductImg } from '../components/ProductImg'
 import HeroBanner from '../components/HeroBanner'
 
@@ -67,13 +66,13 @@ export default function Home() {
         <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="animate-rise">
-            {/* Owner, 10 Dec 2026: keep the hero clean, just the tagline and two small pirogue buttons. */}
+            {/* Owner, 10 Dec 2026: keep the hero clean, just the tagline and two smaller buttons. */}
             <h1 {...huntSpot('home-headline')} className="font-pirate text-[13vw] leading-[.95] sm:text-7xl lg:text-8xl">
               Faith Rewards<br /><span className="text-acid">The Brave</span>
             </h1>
             <div className="mt-8 flex flex-wrap gap-3">
-              <PirogueLink to="/shop" variant="solid" width={132}>Shop <ArrowRight size={14} /></PirogueLink>
-              <PirogueLink to="/design" variant="outline" width={212}><Brush size={14} /> Design your own</PirogueLink>
+              <Link to="/shop"><Button className="!bg-white !text-black hover:!bg-acid hover:!text-white">Shop <ArrowRight size={16} /></Button></Link>
+              <Link to="/design"><Button variant="outline" className="!border-white !text-white hover:!bg-white hover:!text-black"><Brush size={16} /> Design your own</Button></Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
