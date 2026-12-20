@@ -45,8 +45,8 @@ export default function Product() {
     setP(undefined)
     setShot(0)
     getProduct(slug).then((x) => {
-      // Character Tees need photos and consent, so they are only sold on /character.
-      if (x?.category === CHARACTER_CATEGORY) { nav('/character', { replace: true }); return }
+      // Character Tees are retired; their old product links go to the Archive.
+      if (x?.category === CHARACTER_CATEGORY) { nav('/archive', { replace: true }); return }
       setP(x)
       if (x) {
         setColor(x.colors[0]); setVariant(x.variants?.[0] ?? null); setSize(x.sizes.includes('M') ? 'M' : x.sizes[0])
@@ -161,6 +161,10 @@ export default function Product() {
               {closed ? 'Sale ended' : added ? <><Check size={18} className="animate-pop-check" /> Added to bag</> : <>Add to bag · <Tick value={p.price * qty}>{money(p.price * qty)}</Tick></>}
             </Button>
           </div>
+          {/* One of the Archive's 3 quiet links (pages/Archive.tsx): only on drops that already closed. */}
+          {isArchivedDrop(p) && (
+            <p className="mt-3 text-sm text-ink-400">This one already left the dock. <Link to="/archive" className="font-semibold text-black underline underline-offset-2 hover:text-acid">See the archive</Link></p>
+          )}
 
           <div className="mt-8 grid gap-3 text-sm text-ink-400 sm:grid-cols-2">
             <p className="flex items-center gap-2"><Truck size={16} className="text-acid" /> Delivery or pickup</p>

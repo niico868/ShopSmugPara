@@ -40,9 +40,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: 'Your Smug Para designs, orders, points and rewards.',
     noindex: true,
   },
-  '/character': {
-    title: 'Character Tees: put yourself in the world | Smug Para',
-    description: 'Send a selfie or your whole team and get drawn in Grand Theft inspired art, Smuggler World version, on heavyweight tees. Made in Trinidad and Tobago.',
+  // Hidden on purpose (owner, 20 Dec 2026): kept out of search and the sitemap.
+  '/archive': {
+    title: 'The archive | Smug Para',
+    description: 'Past Smug Para cargo: drops that already left the dock.',
+    noindex: true,
   },
   '/track': {
     title: 'Track your order | Smug Para',
@@ -72,10 +74,11 @@ export const PAGE_META: Record<string, PageMeta> = {
 }
 
 /** Public pages listed in /sitemap.xml (served by the Worker), with product pages added from the database. */
-export const SITEMAP_PATHS = ['/', '/shop', '/character', '/faq', '/track', '/terms', '/privacy', '/returns']
+export const SITEMAP_PATHS = ['/', '/shop', '/faq', '/track', '/terms', '/privacy', '/returns']
 
 /** Real pages that have no entry above. Anything else without a file extension is a wrong address (a 404). */
-export const OTHER_ROUTES = /^\/(admin(\/.*)?|order\/[^/]+)$/
+// /character is the retired SPxGTA page; the app sends it on to /archive.
+export const OTHER_ROUTES = /^\/(admin(\/.*)?|order\/[^/]+|character)$/
 
 /** "/faq/" and "/faq" are the same page. */
 export const cleanPath = (pathname: string) => pathname.replace(/\/+$/, '') || '/'

@@ -36,7 +36,6 @@ const FOOT_CONTACT = 'flex w-max items-center gap-2 py-3 text-white/60 hover:tex
 
 const links = [
   { to: '/shop', label: 'Shop' },
-  { to: '/character', label: 'SPxGTA' },
   { to: '/design', label: 'Customs' },
   { to: '/track', label: 'Track' },
   { to: '/faq', label: 'FAQ' },
@@ -93,14 +92,14 @@ export default function Layout() {
   // Someone opened a shared design link: light up "Design your own" until they use it or close the tip.
   const beacon = loc.pathname.startsWith('/d/') && !tipOff
   // Some pages swap the moving top bar for their own line (owner, 23 Nov 2026).
-  const topLine = loc.pathname.startsWith('/character') ? 'Place your order. It only takes 5 minutes if your pictures are ready.' : settings.announcement || TAGLINE
+  const topLine = settings.announcement || TAGLINE
   const count = cartCount(items)
   const { account, ready } = useAccount()
   useEffect(() => { if (ready) syncPoints(!!account) }, [ready, account?.id])
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="overflow-hidden bg-black py-2 text-[11px] font-semibold uppercase tracking-[.25em] text-white">
+      <div className="overflow-hidden bg-black py-2 font-ticker text-[11px] uppercase tracking-[.12em] text-white">
         <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="flex items-center gap-2"><Sparkles size={12} className="text-acid-light" />{i % 2 ? BRAND_LINE : topLine}</span>
@@ -209,7 +208,10 @@ export default function Layout() {
             </a>
           </div>
         )}
-        <p className="border-t border-white/10 py-5 text-center text-xs text-white/40">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
+        <p className="border-t border-white/10 py-5 text-center text-xs text-white/40">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}
+          {/* One of the Archive's 3 quiet links (pages/Archive.tsx). Keep it low-key. */}
+          {' · '}<Link to="/archive" className="hover:text-white">Archive</Link>
+        </p>
       </footer>
 
       <CartDrawer />

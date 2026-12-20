@@ -22,7 +22,8 @@ Read this first in every new chat so the owner doesn't have to explain the setup
 - Custom tee pricing by total print length: 350 up to 15in, 400 at 21in, 450 at 30in, straight line between, +5 per inch beyond, rounded to the nearest 5. Customer copy talks in print length per side (e.g. "full print 22in long"), never square inches.
 - Weekly drops ("cargo"): a new cargo lands every Wednesday at noon; each drop leaves the dock Wednesday 11:59pm; the run ends Christmas Eve (`src/lib/dropSchedule.ts`). Times are Trinidad time (UTC-4).
 - Archived drops (sale ended Nov to Dec 2026) get caution tape across their photos (`src/components/CautionTape.tsx`).
-- Character Tees (nav label "SPxGTA", page `/character`): hoodies are switched off with `HOODIES_ON` in `src/lib/character.ts` (owner plans to re-add them). Apart from the nav label the owner chose, page copy never says GTA, "game" or Vice City.
+- Character Tees (old SPxGTA page): retired 20 Dec 2026. `/character` now redirects to the hidden Archive (`/archive`, `src/pages/Archive.tsx`), which shows them taped off with ended drops. The Archive is not in the menu or sitemap and has at most 3 links (footer bottom line, FAQ limited-drop answer, archived drop product page). Copy never says GTA, "game" or Vice City.
+- Shop categories (owner, 20 Dec 2026): Premium, Special drop, Standard, Essentials, in that order (`src/lib/categories.ts`).
 - Contacts: WhatsApp https://wa.me/message/AOEKBZDXW2VOE1, phone 1-868-338-1386, community group https://chat.whatsapp.com/JtNEjq0gi4WHlFLU5mePNP. Tagline "Faith Rewards The Brave".
 
 ### How the owner likes to work

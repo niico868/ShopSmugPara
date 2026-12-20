@@ -61,21 +61,21 @@ const p = (
 
 export const seedProducts = (): Product[] => [
   {
-    ...p('sovereignty', 'Sovereignty', 525, 'Oversized', ['#111111'], '/products/sovereignty-front.jpg',
+    ...p('sovereignty', 'Sovereignty', 400, 'Premium', ['#111111'], '/products/sovereignty-front.jpg',
       'Things money can\'t buy back. Black oversized, cropped tee with a gold print front and back. Ultra heavyweight 400gsm cotton.', true),
     images: ['/products/sovereignty-back.jpg'],
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
     premium: true,
   },
   {
-    ...p('sovereignty-fm', 'Sovereignty (Female)', 425, 'Cropped Tee', ['#FFFFFF'], '/products/sovereignty-fm-v2-front.jpg',
+    ...p('sovereignty-fm', 'Sovereignty (Female)', 400, 'Premium', ['#FFFFFF'], '/products/sovereignty-fm-v2-front.jpg',
       'Things money can\'t buy back. White oversized, extra cropped tee with a pink print front and back. Ultra heavyweight 400gsm cotton.', true),
     images: ['/products/sovereignty-fm-v2-back.jpg'],
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
     premium: true,
   },
   {
-    ...p('11-11-frtb', '11/11 FRTB', 350, 'Limited', ['#111111', '#FFFFFF'], '/products/frtb-tee-gold-front.jpg',
+    ...p('11-11-frtb', '11/11 FRTB', 350, 'Special drop', ['#111111', '#FFFFFF'], '/products/frtb-tee-gold-front.jpg',
       "Faith Rewards The Brave. Limited 11/11 drop, on sale until Wednesday 11:59pm. Unisex. Pick the oversized tee or the regular-size cut sleeve vest. Black with a gold or red print, or white with a black print. 240gsm heavyweight cotton.", true),
     images: ['/products/frtb-tee-gold-back.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
@@ -91,19 +91,19 @@ export const seedProducts = (): Product[] => [
   },
   // Christmas cargo, Essentials and sweaters (2 Dec 2026). supabase/2026-12-02-christmas-tees.sql adds them live.
   {
-    ...p("mj-survivor", "MJ - SVR", 350, "Christmas", ["#111111"], "/products/mj-survivor-front.jpg",
+    ...p("mj-survivor", "MJ - SVR", 350, 'Special drop', ["#111111"], "/products/mj-survivor-front.jpg",
       "When I come back like Jordan wearin' the 4-5. The world belongs to risk takers, and December is comeback season. Black oversized tee with the risk-takers portrait on the front and the red lyric stack on the back. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/mj-survivor-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("air-drip-v2", "Air Drip V2", 350, "Christmas", ["#FFFFFF"], "/products/air-drip-v2-back.jpg",
+    ...p("air-drip-v2", "Air Drip V2", 350, 'Standard', ["#FFFFFF"], "/products/air-drip-v2-back.jpg",
       "Special delivery for the season. No Risk No Reward on the chest, and across the back a Smuggler's Paradise plane drops its bags over the islands like Christmas came early, with Only the real and 1 of 1 at the hem. White regular-fit tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/air-drip-v2-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("hellfire-halo", "Lil Ze", 350, "Christmas", ["#FFFFFF"], "/products/hellfire-halo-red-front.jpg",
+    ...p("hellfire-halo", "Lil Ze", 350, 'Standard', ["#FFFFFF"], "/products/hellfire-halo-red-front.jpg",
       "Not every angel wears white. A hand-drawn gunman with a burning halo rises from the hem, the crossed-rifles Smugglers Paradise crest sits on the chest, and SMUG PARA eagles hold the fence on the back. White regular-fit tee with the print in red, blue or grey. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/hellfire-halo-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
@@ -114,13 +114,13 @@ export const seedProducts = (): Product[] => [
     ],
   },
   {
-    ...p("plata-o-plomo", "Plata o Plomo", 350, "Christmas", ["#111111"], "/products/plata-o-plomo-front.jpg",
+    ...p("plata-o-plomo", "Plata o Plomo", 295, 'Standard', ["#111111"], "/products/plata-o-plomo-front.jpg",
       "Silver or lead. The eyes over the dollar up front with the Smugglers Paradise crest at the hem, and the gold piece, the roll and the skull on the back. Black regular-fit tee for the ones who end the year on their own terms. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/plata-o-plomo-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("sp-essential", "SP Essential", 350, "Essentials", ["#111111", "#FFFFFF", "#EFE6D2"], "/products/sp-essential-regular-black-back.jpg",
+    ...p("sp-essential", "SP Essential", 200, 'Essentials', ["#111111", "#FFFFFF", "#EFE6D2"], "/products/sp-essential-regular-black-back.jpg",
       "The everyday one. The SP palm monogram on the chest, and SMUGGLERS PARADISE with Faith Rewards The Brave across the back. Pick regular or oversized, in black, white or cream. An easy gift that goes with everything this Christmas. Heavyweight cotton.", false),
     images: ["/products/sp-essential-regular-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
@@ -134,7 +134,7 @@ export const seedProducts = (): Product[] => [
     ],
   },
   {
-    ...p("smugglers-essential", "Smugglers Essential", 350, "Essentials", ["#111111", "#FFFFFF", "#EFE6D2", "#1F2A44"], "/products/smugglers-essential-regular-black-front.jpg",
+    ...p("smugglers-essential", "Smugglers Essential", 200, 'Essentials', ["#111111", "#FFFFFF", "#EFE6D2", "#1F2A44"], "/products/smugglers-essential-regular-black-front.jpg",
       "SMUGGLERS arched across the chest, the crossed-rifles crest on the upper back. Pick regular or oversized: black with gold, white or cream with slate, or navy with white. A staple for the holidays and every day after. Heavyweight cotton.", false),
     images: ["/products/smugglers-essential-regular-black-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
@@ -150,26 +150,26 @@ export const seedProducts = (): Product[] => [
     ],
   },
   {
-    ...p("board-brothers-v1", "Board Brothers V1", 350, "Christmas", ["#FFFFFF"], "/products/board-brothers-v1-front.jpg",
+    ...p("board-brothers-v1", "Board Brothers V1", 350, 'Standard', ["#FFFFFF"], "/products/board-brothers-v1-front.jpg",
       "Brothers on the same boat. A sunset run across open water on the front with Smugglers Paradise in gold script, and the crew heading home under Faith Rewards The Brave on the back, with small prints on both sleeves. White oversized tee. Heavyweight cotton. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/board-brothers-v1-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("legends-never-die", "Legends Never Die", 450, "Christmas", ["#111111"], "/products/legends-never-die-front.jpg",
+    ...p("legends-never-die", "Legends Never Die", 400, 'Premium', ["#111111"], "/products/legends-never-die-front.jpg",
       "Legends never die, they just get the last word of the year. The portrait under gold Legends Never Die lettering on the front, SMUG PARA with the SP monogram across the back, and prints on both sleeves. Black premium oversized tee in our boxy premium cut. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/legends-never-die-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     premium: true,
   },
   {
-    ...p("smugglers-crewneck", "Smugglers Crewneck", 350, "Sweaters", ["#4A4A4C"], "/products/smugglers-crewneck-front.jpg",
+    ...p("smugglers-crewneck", "Smugglers Crewneck", 350, 'Essentials', ["#4A4A4C"], "/products/smugglers-crewneck-front.jpg",
       "For the cool Christmas nights. Smugglers arched in outlined letters across the front and down the sleeve, Faith Rewards The Brave on the back, and the skull crest by the hem. Charcoal grey crewneck sweater. Part of the Christmas cargo run: the last drop leaves the dock Christmas Eve at 11:59pm.", true),
     images: ["/products/smugglers-crewneck-back.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("bonnie-and-clyde", "Bonnie and Clyde", 350, "Christmas", ["#111111"], "/products/bonnie-and-clyde-black-back.jpg",
+    ...p("bonnie-and-clyde", "Bonnie and Clyde", 295, 'Standard', ["#111111"], "/products/bonnie-and-clyde-black-back.jpg",
       "THE STORY\nTwo riders, one boat, and the coast guard closing in. She keeps her eyes on the water, he keeps his hands on the wheel, and the skull in the sky has watched this run a hundred times before. Some love stories get written in letters. This one got written in wake.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in sea-glass teal, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the full Bonnie and Clyde chase under ice-cut Smugglers lettering, with the SP monogram above it\n\u2022 Black regular-fit tee\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
     images: ["/products/bonnie-and-clyde-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
@@ -178,13 +178,13 @@ export const seedProducts = (): Product[] => [
     ],
   },
   {
-    ...p("rough-seas", "Rough Seas", 350, "Christmas", ["#9EB1C6"], "/products/rough-seas-back.jpg",
+    ...p("rough-seas", "Rough Seas", 350, 'Standard', ["#9EB1C6"], "/products/rough-seas-back.jpg",
       "THE STORY\nFour engines, three men and one storm. Lightning splits the sky, the sea comes over the side, and nobody lets go of the bucket. They didn't pick the weather. They picked the run. The manifest on the front tells the rest: port of origin Miami, destination Las Cuevas Bay, Trinidad. Cargo: classified.\n\nTHE DETAILS\n\u2022 Back: the storm crossing under ice-cut Smugglers lettering, with the SP monogram above it\n\u2022 Front: No Risk No Reward in storm grey, the cargo manifest and the crossed-rifles crest at the hem\n\u2022 Limited edition dip-dye: sky blue fading down into deep-water black\n\u2022 Regular-fit tee, heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
     images: ["/products/rough-seas-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
   },
   {
-    ...p("dead-run", "Dead Run", 350, "Christmas", ["#111111", "#FFFFFF"], "/products/dead-run-black-back.jpg",
+    ...p("dead-run", "Dead Run", 295, 'Standard', ["#111111", "#FFFFFF"], "/products/dead-run-black-back.jpg",
       "THE STORY\nNot every run makes it home. Down where the light gets thin, the boat rests on the sea floor with the bales still strapped in, and the sharks are the only crew left on watch. Everybody knew the price before they left the dock. No risk, no reward.\n\nTHE DETAILS\n\u2022 Front: No Risk No Reward in deep-sea blue, with the crossed-rifles Smugglers Paradise crest at the hem\n\u2022 Back: the SP monogram at the neck over the sunken boat, the sharks and ice-cut Smugglers lettering\n\u2022 Regular-fit tee in black or white\n\u2022 Heavyweight cotton\n\u2022 Christmas cargo: the last drop leaves the dock Christmas Eve at 11:59pm", true),
     images: ["/products/dead-run-black-front.jpg"],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
