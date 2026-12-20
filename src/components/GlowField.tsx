@@ -2,11 +2,9 @@ import { useEffect, useRef, type MutableRefObject } from 'react'
 import { cx } from '../lib/format'
 
 /**
- * Live brand-colour light drawn with a small WebGL shader (no images, no libraries).
- * - `silk`: the homepage hero. A glossy satin ribbon in terracotta and coral red, folding slowly on black
- *   (inspired by grainient.supply "Glossy 04", owner 20 Dec 2026).
- * - `footer`: the footer glow. A wave of terracotta light rising from the bottom edge; its crest and a soft coral
- *   halo lean towards the mouse or finger (inspired by the Tagion footer on Dribbble, owner 20 Dec 2026).
+ * The footer glow, drawn live with a small WebGL shader (no images, no libraries): a wave of terracotta light rising
+ * from the bottom edge; its crest and a soft coral halo lean towards the mouse or finger (after the Tagion footer on
+ * Dribbble, owner 20 Dec 2026). A glossy "silk" hero version was tried the same day and dropped by the owner.
  * It only draws while it's on screen and the tab is visible. With reduced motion it draws one still frame.
  * If WebGL isn't available the canvas stays empty and the CSS gradient on the wrapper (`.glow-fallback-*`) shows.
  */
@@ -19,7 +17,6 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;   // 0..1, y measured from the bottom
 uniform float uPower;  // 0..1, how far the footer has risen
-uniform float uMode;   // 0 = silk, 1 = footer
 uniform float uPx;     // drawing pixels per CSS pixel
 
 const vec3 INK    = vec3(0.030, 0.016, 0.014);
@@ -29,47 +26,6 @@ const vec3 CORAL  = vec3(0.953, 0.286, 0.286);// brand coral red  #F34949
 const vec3 CREAM  = vec3(1.0, 0.87, 0.78);    // warm highlight   #FFDEC7
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-
-// The silk ribbon: x is 0..aspect, y is 0..1. Returns the fold height and how much of the ribbon is here.
-vec2 silk(vec2 p, float aspect, float t){
-  float u = p.x / aspect;
-  float centre = 0.60 - 0.30 * u + 0.07 * sin(p.x * 1.6 + t * 0.55) + 0.035 * sin(p.x * 3.4 - t * 0.8);
-  centre += 0.04 * exp(-pow((u - uMouse.x) * 3.0, 2.0)) * (uMouse.y - 0.5);
-  float w = 0.06 + 0.17 * smoothstep(0.0, 1.0, u);
-  float d = (p.y - centre) / w;
-  float m = exp(-d * d * 0.9);
-  float folds = d * 3.3 + 1.2 * sin(p.x * 2.2 - t * 0.7 + d * 0.9) + 0.45 * sin(p.x * 5.5 + t * 0.9 - d * 1.7);
-  return vec2(m * pow(0.5 + 0.5 * sin(folds * 3.14159), 1.6), m);
-}
-
-vec3 silkColour(vec2 frag){
-  float aspect = uRes.x / uRes.y;
-  vec2 p = frag / uRes.y;
-  float t = uTime;
-  float e = 1.5 / uRes.y;
-  vec2 a = silk(p, aspect, t);
-  float hx = silk(p + vec2(e, 0.0), aspect, t).x;
-  float hy = silk(p + vec2(0.0, e), aspect, t).x;
-  vec3 n = normalize(vec3(-(hx - a.x) / e * 0.045, -(hy - a.x) / e * 0.045, 1.0));
-  vec3 L = normalize(vec3(-0.45, 0.65, 0.75));
-  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
-  float diff = max(dot(n, L), 0.0);
-  float spec = pow(max(dot(n, H), 0.0), 90.0);
-  float gloss = pow(max(dot(n, H), 0.0), 22.0);
-  float sheen = pow(max(dot(n, H), 0.0), 6.0);
-  float u = p.x / aspect;
-  vec3 base = mix(TERRA_D, TERRA, a.x);
-  base = mix(base, CORAL, smoothstep(0.35, 0.95, a.x) * (0.45 + 0.45 * sin(u * 4.0 - t * 0.35)));
-  vec3 col = INK;
-  col += base * (0.08 + 1.05 * diff) * a.y;
-  col += CORAL * sheen * 0.25 * a.y;
-  col += CREAM * gloss * 0.35 * a.y;
-  col += CREAM * spec * 1.6 * a.y;
-  // a faint coral bloom around the ribbon so it glows into the black
-  float centre = 0.60 - 0.30 * u + 0.07 * sin(p.x * 1.6 + t * 0.55) + 0.035 * sin(p.x * 3.4 - t * 0.8);
-  col += CORAL * 0.10 * exp(-pow((p.y - centre) * 3.2, 2.0));
-  return col;
-}
 
 // Measured in CSS pixels from the bottom edge, so the glow is the same size on a short desktop footer and a tall phone one.
 vec3 footerColour(vec2 frag){
@@ -96,14 +52,13 @@ vec3 footerColour(vec2 frag){
 }
 
 void main(){
-  vec3 c = uMode < 0.5 ? silkColour(gl_FragCoord.xy) : footerColour(gl_FragCoord.xy);
+  vec3 c = footerColour(gl_FragCoord.xy);
   c += (hash(gl_FragCoord.xy + fract(uTime * 7.0)) - 0.5) * 0.03; // grain
   gl_FragColor = vec4(c, 1.0);
 }
 `
 
 type Props = {
-  mode: 'silk' | 'footer'
   className?: string
   /** Element whose pointer moves steer the light (defaults to the canvas's parent). */
   pointerTarget?: MutableRefObject<HTMLElement | null>
@@ -111,7 +66,7 @@ type Props = {
   powerRef?: MutableRefObject<number>
 }
 
-export function GlowField({ mode, className, pointerTarget, powerRef }: Props) {
+export function GlowField({ className, pointerTarget, powerRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -144,12 +99,11 @@ export function GlowField({ mode, className, pointerTarget, powerRef }: Props) {
     const uTime = gl.getUniformLocation(prog, 'uTime')
     const uMouse = gl.getUniformLocation(prog, 'uMouse')
     const uPower = gl.getUniformLocation(prog, 'uPower')
-    gl.uniform1f(gl.getUniformLocation(prog, 'uMode'), mode === 'silk' ? 0 : 1)
     const uPx = gl.getUniformLocation(prog, 'uPx')
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    // The silk needs crisp highlights; the footer glow is soft, so it can draw at half size.
-    const scale = Math.min(window.devicePixelRatio || 1, 1.5) * (mode === 'silk' ? 0.8 : 0.5)
+    // The glow is soft, so it can draw at half size.
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5
     const resize = () => {
       const w = Math.max(1, Math.round(canvas.clientWidth * scale))
       const h = Math.max(1, Math.round(canvas.clientHeight * scale))
@@ -174,7 +128,7 @@ export function GlowField({ mode, className, pointerTarget, powerRef }: Props) {
     let visible = false
     let last = performance.now()
     // Start part-way in, so the first frame is already a nice fold rather than the shader's t=0.
-    let time = mode === 'silk' ? 14 : 6
+    let time = 6
     const draw = () => {
       resize()
       gl.uniform2f(uRes, canvas.width, canvas.height)
@@ -218,7 +172,7 @@ export function GlowField({ mode, className, pointerTarget, powerRef }: Props) {
       // Not loseContext(): React may mount this canvas again (dev StrictMode) and would get the dead context back.
       gl.deleteBuffer(buf); gl.deleteProgram(prog)
     }
-  }, [mode, pointerTarget, powerRef])
+  }, [pointerTarget, powerRef])
 
   return <canvas ref={canvasRef} aria-hidden className={cx('pointer-events-none block h-full w-full', className)} />
 }

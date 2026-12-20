@@ -42,7 +42,7 @@ export function RiseFooter({ children, className }: { children: ReactNode; class
   return (
     <footer ref={ref} className={cx('rise-footer relative isolate overflow-hidden bg-black text-white', armed && 'is-armed', landed && 'is-in', className)}>
       <div aria-hidden className="glow-fallback-footer pointer-events-none absolute inset-0 -z-10">
-        <GlowField mode="footer" pointerTarget={ref} powerRef={power} />
+        <GlowField pointerTarget={ref} powerRef={power} />
       </div>
       <div className="rise-footer__body">{children}</div>
     </footer>

@@ -117,7 +117,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 
 /* Homepage hero: the Smugglers Paradise monogram pattern drifting slowly behind everything. The tile is white on
    transparent; its opacity makes the marks read as a medium-dark grey on the black. */
-.hero-pattern { --tile: 220px; position: absolute; inset: calc(var(--tile) * -1) 0 0 calc(var(--tile) * -1); background: url('/brand/monogram-tile.webp') 0 0 / var(--tile) var(--tile) repeat; opacity: .13; animation: hero-drift 48s linear infinite; will-change: transform; }
+.hero-pattern { --tile: 220px; position: absolute; inset: calc(var(--tile) * -1) 0 0 calc(var(--tile) * -1); background: url('/brand/monogram-tile.webp') 0 0 / var(--tile) var(--tile) repeat; opacity: .2; animation: hero-drift 48s linear infinite; will-change: transform; }
 @media (min-width: 768px) { .hero-pattern { --tile: 320px; animation-duration: 64s; } }
 @keyframes hero-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--tile), var(--tile), 0); } }
 /* The glass panel behind the hero tee: translucent white, so it reads light grey and the pattern glides under it. The
@@ -125,12 +125,6 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 .hero-glass { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 30px 80px -30px rgba(0, 0, 0, .8); transition: box-shadow .4s ease; }
 /* No transform or backdrop filter on the panel: either would cut the photo off from what's behind it and bring the white square back. */
 .hero-glass:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 30px 90px -20px rgba(124, 200, 242, .35); }
-
-/* Homepage hero silk (components/GlowField): if WebGL is missing, a still CSS version of the same colours shows. */
-.glow-fallback-silk { background:
-  radial-gradient(60% 22% at 62% 48%, rgba(255, 222, 199, .35), transparent 70%),
-  radial-gradient(70% 35% at 55% 50%, rgba(243, 73, 73, .55), transparent 70%),
-  radial-gradient(90% 55% at 45% 55%, rgba(199, 92, 56, .55), transparent 75%), #080403; }
 
 /* Site footer (components/RiseFooter). --rise goes 0 -> 1 as the footer scrolls up into view. */
 .glow-fallback-footer { background: radial-gradient(90% 60% at 60% 100%, rgba(243, 73, 73, .6), rgba(199, 92, 56, .35) 45%, transparent 75%), #080403; }
