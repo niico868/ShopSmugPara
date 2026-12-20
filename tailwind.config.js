@@ -21,6 +21,8 @@ export default {
         pirate: ['"Pirate Digits"', '"Jack Pirate"', '"Pirata One"', 'serif'],
         // Admin wordmark: blackletter.
         gothic: ['"Pirata One"', '"Pirate Digits"', 'serif'],
+        // The moving top bar: LCD segment lettering (index.css explains the DS-Digital licence).
+        ticker: ['"Ticker LCD"', '"Creato Display"', 'monospace'],
         mono: ['ui-monospace', '"SF Mono"', 'Menlo', 'Consolas', 'monospace'],
       },
       borderRadius: { xl: '6px', '2xl': '8px', '3xl': '10px' },

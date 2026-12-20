@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/Layout'
 import { RouteProgress } from './components/Feedback'
 import { RequireAccount } from './components/RequireAccount'
@@ -11,7 +11,7 @@ import { applyPageMeta } from './lib/usePageMeta'
 const Shop = lazy(() => import('./pages/Shop'))
 const Product = lazy(() => import('./pages/Product'))
 const Designer = lazy(() => import('./pages/Designer'))
-const CharacterTee = lazy(() => import('./pages/CharacterTee'))
+const Archive = lazy(() => import('./pages/Archive'))
 const SignIn = lazy(() => import('./pages/SignIn'))
 const Account = lazy(() => import('./pages/Account'))
 const SharedDesign = lazy(() => import('./pages/SharedDesign'))
@@ -66,7 +66,9 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="shop" element={<Shop />} />
           <Route path="shop/:slug" element={<Product />} />
-          <Route path="character" element={<CharacterTee />} />
+          {/* The SPxGTA page is retired (owner, 20 Dec 2026); old links land on the hidden Archive. */}
+          <Route path="character" element={<Navigate to="/archive" replace />} />
+          <Route path="archive" element={<Archive />} />
           <Route path="design" element={<RequireAccount><Designer /></RequireAccount>} />
           <Route path="signin" element={<SignIn />} />
           <Route path="account" element={<RequireAccount><Account /></RequireAccount>} />

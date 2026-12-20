@@ -6,6 +6,7 @@ import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, ImagePlus, Star, Trash2, X
 import { deleteProduct, saveProduct, uploadMedia } from '../../../lib/api'
 import type { Product } from '../../../lib/types'
 import { SIZES, TEE_COLORS } from '../../../lib/constants'
+import { SHOP_CATEGORIES } from '../../../lib/categories'
 import { cx, money, slugify, uid } from '../../../lib/format'
 import { toast } from '../../../components/Toast'
 import { useCommand, refreshProducts, productPerf, saleEnded } from './data'
@@ -13,7 +14,7 @@ import { Area, Btn, Confirm, EmptyState, Field, In, Panel, Pill, Skel, Toggle, N
 import { sku } from './Products'
 
 const blank = (): Product => ({
-  id: uid(), slug: '', name: '', description: '', price: 350, category: 'Oversized', colors: ['#111111'],
+  id: uid(), slug: '', name: '', description: '', price: 350, category: 'Standard', colors: ['#111111'],
   sizes: ['S', 'M', 'L', 'XL', '2XL'], image_url: '', images: [], featured: false, active: false, premium: false,
   sale_ends_at: null, created_at: new Date().toISOString(),
 })
@@ -176,7 +177,7 @@ export default function ProductEditor() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Product type / collection" hint="Groups tees in the shop filter">
                 <In value={p.category} onChange={(e) => set('category', e.target.value)} list="cmd-cats" />
-                <datalist id="cmd-cats">{[...new Set(['Oversized', 'Regular fit', 'Premium Tee', 'Hoodie', 'Long Sleeve', 'Limited', ...(products ?? []).map((x) => x.category)])].map((c) => <option key={c}>{c}</option>)}</datalist>
+                <datalist id="cmd-cats">{[...new Set([...SHOP_CATEGORIES, ...(products ?? []).map((x) => x.category)])].map((c) => <option key={c}>{c}</option>)}</datalist>
               </Field>
               <Field label="Web address" hint={<>smugpara.com/shop/<b>{p.slug || slugify(p.name) || '…'}</b></>}>
                 <In value={p.slug} onChange={(e) => set('slug', slugify(e.target.value))} className={cx('font-mono', errors.slug && '!border-cmd-coral')} />

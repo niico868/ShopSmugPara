@@ -12,6 +12,12 @@
    UnifrakturCook Bold, a free (OFL) blackletter. Only this tiny subset is downloaded, and only when a number shows. */
 @font-face { font-family: 'Pirate Digits'; src: url('/fonts/unifraktur-cook-digits.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0030-0039, U+002F; }
 
+/* The moving top bar's LCD lettering (owner, 20 Dec 2026, asked for DS-Digital from dafont).
+   DS-Digital is shareware: free for personal use only, a paid licence for a shop. Until one is bought this is
+   DSEG14 Classic Bold, a free (OFL, public/fonts/dseg-OFL.txt) 14-segment LCD font that looks the same.
+   With a DS-Digital web licence: drop its .woff2 in public/fonts and point this src at it. */
+@font-face { font-family: 'Ticker LCD'; src: url('/fonts/dseg14-classic-bold.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

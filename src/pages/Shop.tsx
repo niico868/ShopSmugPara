@@ -9,15 +9,17 @@ import { huntSpot } from '../lib/contraband'
 import { sfx } from '../lib/feedback'
 
 import { CHARACTER_CATEGORY } from '../lib/character'
+import { sortCategories } from '../lib/categories'
+
 export default function Shop() {
   const [products, setProducts] = useState<Product[] | null>(null)
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('All')
   const [sort, setSort] = useState('new')
-  // Character Tees sell on their own page (/character), where customers add their photos.
+  // Character Tees are retired to the Archive (/archive), so they stay out of the shop.
   useEffect(() => { listProducts().then((all) => setProducts(all.filter((p) => p.category !== CHARACTER_CATEGORY))).catch(() => setProducts([])) }, [])
 
-  const cats = useMemo(() => ['All', ...new Set((products ?? []).map((p) => p.category))], [products])
+  const cats = useMemo(() => ['All', ...sortCategories([...new Set((products ?? []).map((p) => p.category))])], [products])
   const shown = useMemo(() => {
     let list = (products ?? []).filter((p) => (cat === 'All' || p.category === cat) && (p.name + p.description).toLowerCase().includes(q.toLowerCase()))
     if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price)

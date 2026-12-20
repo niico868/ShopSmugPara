@@ -128,7 +128,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
           id: 'limited-drops',
           q: 'What is a limited drop, and what does the countdown mean?',
           a: [
-            'Some tees are only sold for a short window. Their product page shows a **countdown** to when the sale closes, on Trinidad time. When it reaches zero the tee stays on the site to look at, but **Add to bag** changes to **Sale ended** and it can no longer be ordered.',
+            'Some tees are only sold for a short window. Their product page shows a **countdown** to when the sale closes, on Trinidad time. When it reaches zero the tee stays on the site to look at, but **Add to bag** changes to **Sale ended** and it can no longer be ordered. Drops that have left the dock rest in [the archive](/archive).',
           ],
           tags: 'drop countdown timer sale ended sold out frtb exclusive limited edition',
         },
