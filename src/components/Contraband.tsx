@@ -81,7 +81,7 @@ export function HuntCoin() {
 }
 
 /** The Hidden treasure button in the site footer. It opens a scroll with the day's clue. */
-export function TreasureMap({ className }: { className?: string }) {
+export function TreasureMap({ className, compact }: { className?: string; compact?: boolean }) {
   const hunt = usePoints((s) => s.hunt)
   const open = usePoints((s) => s.mapOpen)
   const answer = usePoints((s) => s.answer)
@@ -98,11 +98,19 @@ export function TreasureMap({ className }: { className?: string }) {
 
   return (
     <>
+      {compact ? (
+        // Phone footer: just the map, as an icon (owner, 20 Dec 2026).
+        <button onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={hunt && !hunt.claimed ? 'Today’s Contraband' : 'Hidden treasure'}
+          className={cx('group grid h-11 w-11 place-items-center rounded-full bg-[#efd9a7] ring-1 ring-white/20', className)}>
+          <MapIcon className="h-6 w-7 transition group-hover:rotate-6" />
+        </button>
+      ) : (
       <button onClick={() => setOpen(true)} className={cx('group flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[.2em] text-white ring-1 ring-white/20 transition hover:bg-white hover:text-black', className)}
         aria-haspopup="dialog">
         <span className="grid h-9 w-9 place-items-center rounded-full bg-[#efd9a7]"><MapIcon className="h-6 w-7 transition group-hover:rotate-6" /></span>
         {hunt && !hunt.claimed ? 'Today’s Contraband' : 'Hidden treasure'}
       </button>
+      )}
       {open && createPortal(
         <div className="fixed inset-0 z-[60] grid place-items-center bg-black/60 p-4" onClick={() => setOpen(false)}>
           <div role="dialog" aria-modal aria-label="Hidden treasure" onClick={(e) => e.stopPropagation()}
