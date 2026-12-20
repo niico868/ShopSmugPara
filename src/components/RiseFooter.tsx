@@ -134,7 +134,7 @@ const WORD = 'Smugglers Paradise'
 /** The big name at the bottom, set along an upward arch. Each letter lights up in turn as the footer lands. */
 export function ArchWordmark() {
   return (
-    <svg viewBox="0 0 1000 200" aria-hidden className="footer-wordmark mx-auto block w-full max-w-[1400px] select-none overflow-visible">
+    <svg viewBox="0 30 1000 170" aria-hidden className="footer-wordmark mx-auto block w-full max-w-[1400px] select-none overflow-visible">
       <defs>
         <path id="footer-arch" data-arch d={archPath(1)} />
         <linearGradient id="footer-ink" x1="0" y1="0" x2="0" y2="1">

@@ -27,8 +27,8 @@ const HELP_LINKS = [
 ]
 
 // Footer links are 44px tall on phones (a comfortable tap), and tighten up from tablet size.
-const FOOT_LINK = 'block w-max py-3 hover:text-white md:py-1'
-const FOOT_CONTACT = 'flex w-max items-center gap-2 py-3 text-white/60 hover:text-white md:py-1.5'
+const FOOT_LINK = 'block w-max py-1.5 hover:text-white md:py-1'
+const FOOT_CONTACT = 'flex w-max items-center gap-2 py-2 text-white/60 hover:text-white md:py-1.5'
 
 const links = [
   { to: '/shop', label: 'Shop' },
@@ -161,9 +161,16 @@ export default function Layout() {
 
       {/* Rises into place as you scroll down; pieces teleport in; the glow follows the mouse (components/RiseFooter). */}
       <RiseFooter className="mt-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-10 pt-14 sm:grid-cols-2 md:grid-cols-4">
-          <div {...depth(3)}>
-            <div {...phase(0)} className="w-max"><Logo light /></div>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 pb-4 pt-10 md:grid-cols-4 md:gap-8 md:pb-10 md:pt-14">
+          <div {...depth(3)} className="col-span-2 md:col-span-1">
+            {/* Phones: the sound switch and the treasure map sit as two icons to the right of the logo. */}
+            <div className="flex items-center justify-between gap-3">
+              <div {...phase(0)} className="w-max"><Logo light /></div>
+              <div {...phase(1)} className="flex items-center gap-2 md:hidden">
+                <SfxToggle compact className="grid h-11 !w-11 place-items-center rounded-full text-white/80 ring-1 ring-white/20 hover:text-white" />
+                <TreasureMap compact />
+              </div>
+            </div>
             <p {...phase(1)} className="mt-3 max-w-xs text-sm text-white/60">Streetwear for the bold, from Smuggler&rsquo;s Paradise in Trinidad and Tobago. Custom designs made to order, ready 5 work days after payment is made.</p>
             <p {...huntSpot('footer-tagline')} {...phase(2)} className="mt-4 w-max max-w-full font-pirate text-2xl text-white">{TAGLINE}</p>
           </div>
@@ -179,11 +186,11 @@ export default function Layout() {
               {HELP_LINKS.map((l, i) => <li key={l.to} {...phase(4 + i)}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
             </ul>
           </div>
-          <div {...depth(9)} className="text-sm">
-            <p {...phase(4)} className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Get in touch</p>
+          <div {...depth(9)} className="col-span-2 text-sm md:col-span-1">
+            <p {...phase(4)} className="mb-2 hidden text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:block">Get in touch</p>
             <div {...phase(5)} className="w-max">
               <a {...huntSpot('footer-whatsapp')} href={WHATSAPP_CHAT} target="_blank" rel="noreferrer"
-                className="my-2 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-black transition hover:bg-white">
+                className="mb-1 inline-flex items-center gap-2 rounded-full bg-[#25D366] md:my-2 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-white">
                 <WhatsAppIcon size={18} /> Chat on WhatsApp
               </a>
             </div>
@@ -192,17 +199,17 @@ export default function Layout() {
             <a {...huntSpot('footer-instagram')} {...phase(8)} className={FOOT_CONTACT} href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram @smugglerparadise</a>
             <a {...phase(9)} className={FOOT_CONTACT} href={TIKTOK} target="_blank" rel="noreferrer"><TikTokIcon size={16} /> TikTok @smugglerparadise</a>
             <a {...phase(10)} href={settings.community_url || COMMUNITY} target="_blank" rel="noreferrer"
-              className="mt-3 flex w-max max-w-full items-center gap-2 py-2 font-semibold text-acid-light underline decoration-2 underline-offset-4 hover:text-white">
+              className="mt-1 flex w-max max-w-full items-center gap-2 py-2 font-semibold text-white underline md:mt-3 md:text-acid-light decoration-2 underline-offset-4 hover:text-white">
               <WhatsAppIcon size={16} /> Join the {COMMUNITY_NAME} &rarr;
             </a>
-            <div {...phase(11)}><SfxToggle className="mt-3 text-white/60 hover:text-white" /></div>
+            <div {...phase(11)} className="max-md:hidden"><SfxToggle className="mt-3 text-white/60 hover:text-white" /></div>
             {/* The daily Contraband hunt lives here, so it's on every page without crowding the homepage hero. */}
-            <div {...phase(12)}><TreasureMap className="mt-5" /></div>
+            <div {...phase(12)} className="max-md:hidden"><TreasureMap className="mt-5" /></div>
           </div>
         </div>
         {/* The big name sits in the glow, like a signature at the bottom of the page. */}
         <div {...depth(-5)} className="px-4"><div {...phase(13)}><ArchWordmark /></div></div>
-        <p {...phase(14)} className="relative py-5 text-center text-xs text-white/70">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
+        <p {...phase(14)} className="relative pb-4 pt-2 text-center text-xs text-white/70 md:py-5">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
       </RiseFooter>
 
       <CartDrawer />

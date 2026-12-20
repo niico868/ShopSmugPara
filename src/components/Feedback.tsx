@@ -47,16 +47,17 @@ export function TopProgress() {
 }
 
 /** The footer switch for interface sounds. */
-export function SfxToggle({ className }: { className?: string }) {
+export function SfxToggle({ className, compact }: { className?: string; compact?: boolean }) {
   const { on, toggle } = useSfx()
   return (
     <button
       type="button"
       onClick={() => { toggle(); if (!on) setTimeout(() => sfx('select'), 0) }}
       aria-pressed={on}
+      aria-label={compact ? `Sound effects ${on ? 'on' : 'off'}` : undefined}
       className={cx('flex w-max items-center gap-2', className)}
     >
-      {on ? <Volume2 size={16} /> : <VolumeX size={16} />} Sound effects {on ? 'on' : 'off'}
+      {on ? <Volume2 size={compact ? 20 : 16} /> : <VolumeX size={compact ? 20 : 16} />}{!compact && ` Sound effects ${on ? 'on' : 'off'}`}
     </button>
   )
 }
