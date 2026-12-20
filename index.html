@@ -8,6 +8,7 @@
         location.replace('https://smugpara.com' + location.pathname + location.search + location.hash)
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Smuggler's Paradise team" />
     <meta name="theme-color" content="#F34949" />
     <meta name="description" content="Smuggler's Paradise streetwear from Trinidad and Tobago. Shop Smug Para heavyweight tees or design your own. Faith Rewards The Brave." />
     <link rel="icon" href="/brand/favicon.ico" sizes="any" />
@@ -32,21 +33,30 @@
     <meta name="twitter:title" content="Smug Para | Heavyweight tees and custom designs" />
     <meta name="twitter:image" content="https://smugpara.com/brand/og-image.png" />
     <link rel="canonical" href="https://smugpara.com/" />
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="ld-page">
       {
         "@context": "https://schema.org",
-        "@type": "ClothingStore",
-        "name": "Smug Para",
-        "alternateName": "Smuggler's Paradise",
-        "url": "https://smugpara.com/",
-        "logo": "https://smugpara.com/brand/icon-512.png",
-        "image": "https://smugpara.com/brand/og-image.png",
-        "description": "Heavyweight streetwear tees and custom printed designs from Trinidad and Tobago.",
-        "slogan": "Faith Rewards The Brave",
-        "email": "smugglersparadisehq@gmail.com",
-        "currenciesAccepted": "TTD",
-        "address": { "@type": "PostalAddress", "addressCountry": "TT" },
-        "sameAs": ["https://www.instagram.com/smugglerparadise/", "https://www.tiktok.com/@smugglerparadise"]
+        "@graph": [
+          {
+            "@type": ["Organization", "ClothingStore"],
+            "@id": "https://smugpara.com/#org",
+            "name": "Smug Para",
+            "alternateName": "Smuggler's Paradise",
+            "url": "https://smugpara.com/",
+            "logo": "https://smugpara.com/brand/icon-512.png",
+            "image": "https://smugpara.com/brand/og-image.png",
+            "description": "Heavyweight streetwear tees and custom printed designs from Trinidad and Tobago.",
+            "slogan": "Faith Rewards The Brave",
+            "email": "smugglersparadisehq@gmail.com",
+            "telephone": "+1-868-338-1386",
+            "currenciesAccepted": "TTD",
+            "areaServed": "Trinidad and Tobago",
+            "address": { "@type": "PostalAddress", "addressCountry": "TT" },
+            "contactPoint": { "@type": "ContactPoint", "telephone": "+1-868-338-1386", "contactType": "customer service", "url": "https://wa.me/message/AOEKBZDXW2VOE1", "areaServed": "TT" },
+            "sameAs": ["https://www.instagram.com/smugglerparadise/", "https://www.tiktok.com/@smugglerparadise"]
+          },
+          { "@type": "WebSite", "@id": "https://smugpara.com/#site", "name": "Smug Para", "url": "https://smugpara.com/", "publisher": { "@id": "https://smugpara.com/#org" } }
+        ]
       }
     </script>
     <title>Smug Para | Heavyweight tees and custom designs</title>

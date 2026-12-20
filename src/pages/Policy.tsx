@@ -4,12 +4,11 @@ import { Mail, Phone } from 'lucide-react'
 import { WhatsAppIcon } from '../components/icons'
 import { cx } from '../lib/format'
 import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, WHATSAPP } from '../lib/brand'
+import Byline from '../components/Byline'
 
 // Simple store policies: terms of service, privacy and returns. One page, three documents.
 
 export type PolicyId = 'terms' | 'privacy' | 'returns'
-
-const UPDATED = '13 November 2026'
 
 const WA = <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
 const MAIL = <a href={EMAIL_HREF}>{EMAIL}</a>
@@ -156,7 +155,7 @@ export default function Policy({ doc }: { doc: PolicyId }) {
       </section>
 
       <div className="mx-auto max-w-3xl px-4 py-10">
-        <p className="text-sm text-ink-400">Last updated {UPDATED}</p>
+        <Byline path={`/${doc}`} />
         <div className="policy mt-6 space-y-10">
           {d.sections.map((s) => (
             <section key={s.h}>

@@ -4,7 +4,10 @@ import { ArrowRight, ChevronDown, Search, X } from 'lucide-react'
 import { useSettings } from '../lib/settings'
 import { usePoints } from '../lib/points'
 import { cx, money } from '../lib/format'
-import { buildFaq, parseQuery, scoreItem, snippet, type FaqBlock, type FaqCategory, type FaqItem } from '../lib/faq'
+import { blocksText, buildFaq, parseQuery, scoreItem, snippet, type FaqBlock, type FaqCategory, type FaqItem } from '../lib/faq'
+import { KEY_QA, QUOTABLE, TLDR, faqPageLd, ldJson, pageLd } from '../lib/aeo'
+import { PAGE_META } from '../lib/pageMeta'
+import Byline from '../components/Byline'
 import { huntSpot } from '../lib/contraband'
 import { WhatsAppIcon } from '../components/icons'
 import { WHATSAPP } from '../lib/brand'
@@ -136,6 +139,20 @@ export default function Faq() {
     window.setTimeout(() => jump(id), 80)
   }, [hash])
 
+  // The page's structured data (the Worker sends the short answers): add every question here, plain text, once the
+  // live numbers are in. Back to the brand's Organization data when leaving the FAQ.
+  useEffect(() => {
+    const el = document.getElementById('ld-page')
+    if (!el) return
+    const m = PAGE_META['/faq']
+    const all = [...KEY_QA, ...cats.flatMap((c) => c.items.map((it) => ({ q: it.q, a: blocksText(it.a) })))]
+    const ld = pageLd('/faq', m.title, m.description)
+    ld['@graph'] = ld['@graph'].map((n) => ('@type' in n && n['@type'] === 'FAQPage' ? faqPageLd(all) : n))
+    const before = el.textContent
+    el.textContent = ldJson(ld)
+    return () => { el.textContent = before }
+  }, [cats])
+
   // Press / anywhere to search.
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -206,6 +223,8 @@ export default function Faq() {
         </div>
       </section>
 
+      <QuickAnswers hidden={searching} />
+
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-10 lg:grid-cols-[220px_1fr]">
         <nav aria-label="FAQ categories" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <p className="mb-2 hidden text-xs font-semibold uppercase tracking-[.2em] text-ink-400 lg:block">Categories</p>
@@ -268,6 +287,41 @@ function Category({ c, items, terms, isOpen, onToggle }: { c: FaqCategory; items
       <ul className="mt-1">
         {items.map((it) => <Question key={it.id} item={it} open={isOpen(it.id)} onToggle={() => onToggle(it.id)} terms={terms} />)}
       </ul>
+    </section>
+  )
+}
+
+/** Answer-first summary for people in a hurry, and for AI answers that quote the shop. */
+function QuickAnswers({ hidden }: { hidden: boolean }) {
+  return (
+    <section aria-labelledby="tldr" className={cx('border-b border-black/10 bg-ink-900/40', hidden && 'hidden')}>
+      <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <Byline path="/faq" />
+        <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[.3em] text-acid-dark">TL;DR</p>
+            <h2 id="tldr" className="mt-2 font-poster text-2xl uppercase sm:text-3xl">What is Smug Para, in short?</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink-200 marker:text-acid">
+              {TLDR.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            <blockquote className="mt-6 border-l-4 border-acid pl-4">
+              <p className="text-lg font-semibold leading-snug">&ldquo;{QUOTABLE}&rdquo;</p>
+              <footer className="mt-2 text-sm text-ink-400">Smuggler&rsquo;s Paradise, <cite className="not-italic">Faith Rewards The Brave</cite></footer>
+            </blockquote>
+          </div>
+          <div>
+            <h2 className="font-poster text-xl uppercase">Quick answers</h2>
+            <div className="mt-3 divide-y divide-black/10">
+              {KEY_QA.slice(1).map(({ q, a }) => (
+                <div key={q} className="py-3">
+                  <h3 className="font-semibold leading-snug">{q}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-200">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

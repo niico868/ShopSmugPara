@@ -8,11 +8,14 @@
 // - AI art (POST /api/ai-art): draws artwork from a customer's prompt with Workers AI (FLUX schnell).
 //   Supabase's claim_ai_art() checks the customer is signed in and under the daily limit first.
 // - Plain pages (/shop, /faq, /track ...): each gets its own title, description and share address from
-//   src/lib/pageMeta.ts, instead of all sharing the home page's.
+//   src/lib/pageMeta.ts, instead of all sharing the home page's. They also get the brand's Organization data, and the
+//   FAQ and policy pages their dates, Article data and (FAQ) question-and-answer data from src/lib/aeo.ts, so AI answer
+//   engines that don't run JavaScript can still read and quote them.
 // - Wrong addresses: the app still loads and shows its 404 screen, but the reply is marked 404 so Google
 //   doesn't list it as a real page.
 
 import { NOT_FOUND_META, OTHER_ROUTES, PAGE_META, SITEMAP_PATHS, cleanPath, type PageMeta } from '../src/lib/pageMeta'
+import { PAGE_DATES, ldJson, pageLd } from '../src/lib/aeo'
 
 interface Env {
   ASSETS: { fetch: (req: Request | string) => Promise<Response> }
@@ -156,6 +159,12 @@ function metaPage(page: Response, origin: string, path: string, m: PageMeta): Re
     `<link rel="canonical" href="${esc(canonical)}" />`,
   )
   if (m.noindex) tags.push(`<meta name="robots" content="noindex" />`)
+  const dates = PAGE_DATES[path]
+  if (dates) tags.push(
+    `<meta property="article:published_time" content="${dates.published}" />`,
+    `<meta property="article:modified_time" content="${dates.modified}" />`,
+  )
+  if (!m.noindex) tags.push(`<script type="application/ld+json" id="ld-page">${ldJson(pageLd(path, m.title, m.description))}</script>`)
   return rewrite(page, m.title, tags)
 }
 
