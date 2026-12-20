@@ -117,7 +117,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 
 /* Homepage hero: the Smugglers Paradise monogram pattern drifting slowly behind everything. The tile is white on
    transparent; its opacity makes the marks read as a medium-dark grey on the black. */
-.hero-pattern { --tile: 220px; position: absolute; inset: calc(var(--tile) * -1) 0 0 calc(var(--tile) * -1); background: url('/brand/monogram-tile.webp') 0 0 / var(--tile) var(--tile) repeat; opacity: .2; animation: hero-drift 48s linear infinite; will-change: transform; }
+.hero-pattern { --tile: 220px; position: absolute; inset: calc(var(--tile) * -1) 0 0 calc(var(--tile) * -1); background: url('/brand/monogram-tile.webp') 0 0 / var(--tile) var(--tile) repeat; opacity: .13; animation: hero-drift 48s linear infinite; will-change: transform; }
 @media (min-width: 768px) { .hero-pattern { --tile: 320px; animation-duration: 64s; } }
 @keyframes hero-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--tile), var(--tile), 0); } }
 /* The glass panel behind the hero tee: translucent white, so it reads light grey and the pattern glides under it. The
@@ -125,6 +125,30 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 .hero-glass { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 30px 80px -30px rgba(0, 0, 0, .8); transition: box-shadow .4s ease; }
 /* No transform or backdrop filter on the panel: either would cut the photo off from what's behind it and bring the white square back. */
 .hero-glass:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 30px 90px -20px rgba(124, 200, 242, .35); }
+
+/* Homepage hero silk (components/GlowField): if WebGL is missing, a still CSS version of the same colours shows. */
+.glow-fallback-silk { background:
+  radial-gradient(60% 22% at 62% 48%, rgba(255, 222, 199, .35), transparent 70%),
+  radial-gradient(70% 35% at 55% 50%, rgba(243, 73, 73, .55), transparent 70%),
+  radial-gradient(90% 55% at 45% 55%, rgba(199, 92, 56, .55), transparent 75%), #080403; }
+
+/* Site footer (components/RiseFooter). --rise goes 0 -> 1 as the footer scrolls up into view. */
+.glow-fallback-footer { background: radial-gradient(90% 60% at 60% 100%, rgba(243, 73, 73, .6), rgba(199, 92, 56, .35) 45%, transparent 75%), #080403; }
+.rise-footer { --rise: 1; }
+.rise-footer.is-armed { border-radius: calc((1 - var(--rise)) * 40px) calc((1 - var(--rise)) * 40px) 0 0; }
+.rise-footer.is-armed .rise-footer__body { transform: translate3d(0, calc((1 - var(--rise)) * 90px), 0); }
+.footer-wordmark { font-size: clamp(2.6rem, 11.5vw, 11rem); margin-top: .5rem; text-shadow: 0 0 40px rgba(243, 73, 73, .45); }
+/* Teleport: each piece beams in from a thin line, blurred and split into coral and terracotta, flickers once, then
+   settles sharp. Pieces wait hidden only once the script has armed the footer, so they never stay invisible. */
+.rise-footer.is-armed:not(.is-in) [data-phase] { opacity: 0; }
+.rise-footer.is-in [data-phase] { animation: phase-in 1.05s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 75ms + 120ms); }
+@keyframes phase-in {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(1.06, 1.8); clip-path: inset(49% -20% 49% -20%); filter: blur(10px) drop-shadow(-7px 0 0 rgba(243, 73, 73, .95)) drop-shadow(7px 0 0 rgba(199, 92, 56, .95)); }
+  30% { opacity: .8; transform: translate3d(0, 0, 0) scale(1.02, 1.08); clip-path: inset(0 -20% 0 -20%); filter: blur(4px) drop-shadow(-4px 0 0 rgba(243, 73, 73, .7)) drop-shadow(4px 0 0 rgba(199, 92, 56, .7)); }
+  45% { opacity: .35; }
+  65% { opacity: 1; transform: none; clip-path: inset(0 -20% 0 -20%); filter: blur(1px) drop-shadow(-1px 0 0 rgba(243, 73, 73, .35)) drop-shadow(1px 0 0 rgba(199, 92, 56, .35)); }
+  100% { opacity: 1; transform: none; clip-path: inset(0 -20% 0 -20%); filter: blur(0) drop-shadow(0 0 0 rgba(243, 73, 73, 0)) drop-shadow(0 0 0 rgba(199, 92, 56, 0)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none !important; }
@@ -137,6 +161,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   .speaker-cue { animation: none; filter: drop-shadow(0 0 6px rgba(124, 200, 242, .95)); }
   .reveal, .reveal[data-from] { opacity: 1; transform: none; filter: none; transition: none; }
   .hero-pattern { animation: none; }
+  .rise-footer [data-phase] { animation: none !important; opacity: 1 !important; }
 }
 
 @media print {

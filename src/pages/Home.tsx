@@ -16,6 +16,7 @@ import { saleEnded, useSaleLeft, shortLeft } from '../components/SaleTimer'
 import { dropPhase } from '../lib/dropSchedule'
 import { ProductImg } from '../components/ProductImg'
 import HeroBanner from '../components/HeroBanner'
+import { GlowField } from '../components/GlowField'
 
 const STEPS: { t: string; d: ReactNode }[] = [
   { t: 'Pick a tee', d: 'Shop a drop, or choose a regular or oversized blank.' },
@@ -60,10 +61,12 @@ export default function Home() {
       {/* Owner's banner from Admin > Website Control (only when switched on). */}
       <HeroBanner />
       <section className="relative overflow-hidden bg-black text-white">
+        {/* Glossy terracotta + coral silk, folding slowly on the black (components/GlowField, owner 20 Dec 2026). */}
+        <span aria-hidden className="glow-fallback-silk pointer-events-none absolute inset-0"><GlowField mode="silk" /></span>
         {/* The Smugglers Paradise monogram pattern, drifting slowly behind the hero (index.css .hero-pattern). */}
         <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><span className="hero-pattern" /></span>
         {/* Soft dark wash on the copy side so the headline always reads cleanly over the pattern. */}
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_25%_50%,rgba(0,0,0,.55),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="animate-rise">
             {/* Owner, 10 Dec 2026: keep the hero clean, just the tagline and two smaller buttons. */}
