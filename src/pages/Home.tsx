@@ -16,6 +16,7 @@ import { saleEnded, useSaleLeft, shortLeft } from '../components/SaleTimer'
 import { dropPhase } from '../lib/dropSchedule'
 import { ProductImg } from '../components/ProductImg'
 import HeroBanner from '../components/HeroBanner'
+import { GlowField } from '../components/GlowField'
 
 const STEPS: { t: string; d: ReactNode }[] = [
   { t: 'Pick a tee', d: 'Shop a drop, or choose a regular or oversized blank.' },
@@ -62,6 +63,9 @@ export default function Home() {
       <section className="relative overflow-hidden bg-black text-white">
         {/* The Smugglers Paradise monogram pattern, drifting slowly behind the hero (index.css .hero-pattern). */}
         <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><span className="hero-pattern" /></span>
+        {/* The red moving silk, seen only through the pattern's icons (owner, 20 Dec 2026): the canvas is masked by
+            the same tile, drifting in step with the pattern underneath. */}
+        <span aria-hidden className="hero-pattern-glow pointer-events-none absolute inset-0"><GlowField mode="silk" /></span>
         {/* Soft dark wash on the copy side so the headline always reads cleanly over the pattern. */}
         <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
