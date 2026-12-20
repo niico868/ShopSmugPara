@@ -7,7 +7,7 @@ import { useSettings } from '../lib/settings'
 import { DEMO } from '../lib/supabase'
 import { cx } from '../lib/format'
 import { CartDrawer } from './CartDrawer'
-import { RiseFooter, phase } from './RiseFooter'
+import { ArchWordmark, RiseFooter, depth, phase } from './RiseFooter'
 import { Pirogue } from './Pirogue'
 import { PointsBin, PointsFx } from './Points'
 import { syncPoints } from '../lib/points'
@@ -162,24 +162,24 @@ export default function Layout() {
       {/* Rises into place as you scroll down; pieces teleport in; the glow follows the mouse (components/RiseFooter). */}
       <RiseFooter className="mt-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-10 pt-14 sm:grid-cols-2 md:grid-cols-4">
-          <div>
+          <div {...depth(3)}>
             <div {...phase(0)} className="w-max"><Logo light /></div>
             <p {...phase(1)} className="mt-3 max-w-xs text-sm text-white/60">Streetwear for the bold, from Smuggler&rsquo;s Paradise in Trinidad and Tobago. Custom designs made to order, ready 5 work days after payment is made.</p>
             <p {...huntSpot('footer-tagline')} {...phase(2)} className="mt-4 w-max max-w-full font-pirate text-2xl text-white">{TAGLINE}</p>
           </div>
-          <div className="text-sm">
+          <div {...depth(5)} className="text-sm">
             <p {...phase(2)} className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Shop</p>
             <ul className="text-white/60">
               {links.filter((l) => l.to !== '/faq').map((l, i) => <li key={l.to} {...phase(3 + i)}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
             </ul>
           </div>
-          <div className="text-sm">
+          <div {...depth(7)} className="text-sm">
             <p {...phase(3)} className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Help</p>
             <ul className="text-white/60">
               {HELP_LINKS.map((l, i) => <li key={l.to} {...phase(4 + i)}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
             </ul>
           </div>
-          <div className="text-sm">
+          <div {...depth(9)} className="text-sm">
             <p {...phase(4)} className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Get in touch</p>
             <div {...phase(5)} className="w-max">
               <a {...huntSpot('footer-whatsapp')} href={WHATSAPP_CHAT} target="_blank" rel="noreferrer"
@@ -201,7 +201,7 @@ export default function Layout() {
           </div>
         </div>
         {/* The big name sits in the glow, like a signature at the bottom of the page. */}
-        <p aria-hidden {...phase(13)} className="footer-wordmark select-none whitespace-nowrap px-4 text-center font-pirate leading-[.9] text-white">Smugglers Paradise</p>
+        <div {...depth(-5)} className="px-4"><div {...phase(13)}><ArchWordmark /></div></div>
         <p {...phase(14)} className="relative py-5 text-center text-xs text-white/70">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
       </RiseFooter>
 
