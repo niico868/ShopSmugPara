@@ -130,20 +130,52 @@ const archPath = (p: number) => {
 }
 
 const WORD = 'Smugglers Paradise'
+// How much of the 1000-unit-wide drawing the name may take up. Leaves clear space on both sides so no letter is cut.
+const WORD_WIDTH = 780
 
-/** The big name at the bottom, set along an upward arch. Each letter lights up in turn as the footer lands. */
+/**
+ * The big name at the bottom, set along an upward arch. Each letter lights up in turn as the footer lands.
+ * Phone browsers (Safari on iPhone) ignore `textLength` and centring on curved text, which pushed the first "S" off
+ * the left edge. So once the font has loaded we measure the real width of the name, shrink it to fit WORD_WIDTH if
+ * needed, and place it in the middle of the arch ourselves.
+ */
 export function ArchWordmark() {
+  const textRef = useRef<SVGTextElement | null>(null)
+  const pathRef = useRef<SVGPathElement | null>(null)
+  const [fit, setFit] = useState({ size: 120, offset: 0, ready: false })
+
+  useEffect(() => {
+    let cancelled = false
+    const place = () => {
+      const text = textRef.current
+      const path = pathRef.current
+      if (cancelled || !text || !path) return
+      text.setAttribute('font-size', '100')
+      const width100 = text.getComputedTextLength()
+      if (!width100) return
+      const size = Math.min(130, (100 * WORD_WIDTH) / width100)
+      const pathLength = path.getTotalLength()
+      const width = (width100 * size) / 100
+      const offset = Math.max(0, ((pathLength - width) / 2 / pathLength) * 100)
+      text.setAttribute('font-size', String(size))
+      setFit({ size, offset, ready: true })
+    }
+    place()
+    document.fonts?.ready.then(place)
+    return () => { cancelled = true }
+  }, [])
+
   return (
     <svg viewBox="0 30 1000 170" aria-hidden className="footer-wordmark mx-auto block w-full max-w-[1400px] select-none overflow-visible">
       <defs>
-        <path id="footer-arch" data-arch d={archPath(1)} />
+        <path ref={pathRef} id="footer-arch" data-arch d={archPath(1)} />
         <linearGradient id="footer-ink" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
           <stop offset="1" stopColor="#FFDEC7" />
         </linearGradient>
       </defs>
-      <text className="font-pirate" fill="url(#footer-ink)" fontSize="150">
-        <textPath href="#footer-arch" startOffset="50%" textAnchor="middle" textLength="930" lengthAdjust="spacingAndGlyphs">
+      <text ref={textRef} className="font-pirate" fill="url(#footer-ink)" fontSize={fit.size} style={{ visibility: fit.ready ? 'visible' : 'hidden' }}>
+        <textPath href="#footer-arch" startOffset={`${fit.offset}%`}>
           {WORD.split('').map((c, i) => <tspan key={i} className="footer-letter" style={{ '--l': i } as CSSProperties}>{c}</tspan>)}
         </textPath>
       </text>
