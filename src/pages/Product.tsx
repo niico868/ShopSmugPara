@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, Clock, Landmark, Minus, Plus, RefreshCw, Ruler, Truck } from 'lucide-react'
 import { getProduct, listProducts } from '../lib/api'
@@ -198,19 +199,20 @@ export default function Product() {
 
           {p.description && (
             <div className="mt-8 border-t border-ink-800 pt-6">
-              <h2 className="mb-2 text-sm font-semibold uppercase tracking-widest">The story</h2>
+              <h2 className="mb-2 text-sm font-semibold uppercase tracking-widest">About this design</h2>
               <p className="whitespace-pre-line text-ink-200">{p.description}</p>
             </div>
           )}
         </div>
       </div>
       {/* Phones: the buy button stays in reach while the photos, sizes and story scroll (audit ticket 4). */}
-      {!closed && !buyVisible && (
+      {/* Portalled to <body>: the page sits inside an animated wrapper, which would pin a fixed bar to it instead of the screen. */}
+      {!closed && !buyVisible && createPortal(
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
           <Button size="lg" className={cx('w-full !px-4', added && '!bg-acid')} onClick={addToBag}>
             {added ? <><Check size={18} /> Added to bag</> : size ? <>Add to bag · {money(p.price * qty)}</> : <>Choose your size · {money(p.price)}</>}
           </Button>
-        </div>
+        </div>, document.body,
       )}
       {more.length > 0 && (
         <section className="mt-20">
