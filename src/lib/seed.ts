@@ -219,7 +219,7 @@ export const defaultSettings = (): Settings => ({
   price_at_max: 450,
   price_per_inch_after: 5,
   shipping_fee: 40,
-  free_shipping_over: 0,
+  free_shipping_over: 750,
   whatsapp: '',
   announcement: 'Printed to order in Trinidad and Tobago. Delivery TTD 40, free on orders over TTD 750.',
   community_url: '',
