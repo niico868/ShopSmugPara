@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { loadPush } from '../lib/push'
 import { createPortal } from 'react-dom'
 import { BellRing, Instagram, X } from 'lucide-react'
 import { INSTAGRAM } from '../lib/brand'
@@ -45,6 +46,7 @@ function turnOnAlerts(): Promise<boolean> {
         resolve(false)
       }
     })
+    loadPush()
   })
 }
 
