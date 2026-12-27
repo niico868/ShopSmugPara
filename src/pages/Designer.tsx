@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { track } from '../lib/analytics'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useAccount } from '../lib/auth'
 import { ArrowDown, ArrowUp, Check, Download, Info, Link2, Loader2, Minus, Plus, Redo2, RotateCcw, Save, Type, Undo2 } from 'lucide-react'
 import type { Area, Design, Layer, RosterRow } from '../lib/types'
 import { AREAS, CUSTOM_SIZES, areaScale, PRINT, TeeMockup, areaBounds, areaCentre, svgToPng, VIEW } from '../components/TeeMockup'
@@ -110,6 +111,8 @@ export default function Designer() {
   const { settings } = useSettings()
   const add = useCart((s) => s.add)
   const [params, setParams] = useSearchParams()
+  const nav = useNavigate()
+  const { account } = useAccount()
   const svgRef = useRef<SVGSVGElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -538,6 +541,12 @@ export default function Designer() {
 
   const save = async (share = false) => {
     if (!hasArt(design)) { toast.error('Add some text or artwork first.'); return null }
+    // Guests design freely; saving and sharing live in an account. The draft stays in this browser while they sign in.
+    if (!account) {
+      toast.info('Sign in to save or share your design. Your work stays right here.')
+      nav(`/signin?next=${encodeURIComponent('/design' + (params.toString() ? `?${params}` : ''))}`)
+      return null
+    }
     setBusy(true)
     try {
       const preview = await snapshot()

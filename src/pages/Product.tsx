@@ -20,8 +20,25 @@ import { ProductImg } from '../components/ProductImg'
 import { CautionTape, isArchivedDrop } from '../components/CautionTape'
 import { applyPageMeta } from '../lib/usePageMeta'
 import { CHARACTER_CATEGORY } from '../lib/character'
+import { cardLines } from '../lib/cardLines'
+import { WHATSAPP } from '../lib/brand'
 
-const GUIDE = [['S', '91', '71'], ['M', '97', '74'], ['L', '104', '76'], ['XL', '112', '79'], ['2XL', '120', '81'], ['3XL', '128', '84']]
+/**
+ * Size charts per fit, chest and length in cm (audit ticket 16). Each product shows only the sizes it sells.
+ * Oversized and cropped measurements come from the owner; until a fit has its own numbers, the page says so
+ * instead of showing the regular chart for it.
+ */
+type Fit = 'regular' | 'oversized' | 'cropped'
+const GUIDES: Record<Fit, string[][] | null> = {
+  regular: [['S', '91', '71'], ['M', '97', '74'], ['L', '104', '76'], ['XL', '112', '79'], ['2XL', '120', '81'], ['3XL', '128', '84']],
+  oversized: null,
+  cropped: null,
+}
+const FIT_NAME: Record<Fit, string> = { regular: 'Regular fit', oversized: 'Oversized fit', cropped: 'Cropped fit' }
+const fitOf = (p: P): Fit => {
+  const line = cardLines(p)[0]?.toLowerCase() ?? ''
+  return line.includes('crop') ? 'cropped' : line.includes('oversized') && !line.includes('regular or') ? 'oversized' : 'regular'
+}
 
 /** Shrinks the title with its column so the longest word (e.g. SOVEREIGNTY) fits on one line. The poster font runs about 0.9em per letter. */
 const titleSize = (name: string): CSSProperties => {
@@ -112,14 +129,14 @@ export default function Product() {
       <div className="grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
         <div>
           <div {...huntSpot('product-photo')} className="relative aspect-square border border-ink-800 bg-white">
-            <ProductImg src={photos[shot]} alt={p.name} className="block h-full w-full animate-rise object-contain p-4" key={photos[shot]} />
+            <ProductImg src={photos[shot]} alt={p.name} sizes="(min-width: 768px) 50vw, 100vw" className="block h-full w-full animate-rise object-contain p-4" key={photos[shot]} />
             {isArchivedDrop(p) && <CautionTape />}
           </div>
           {photos.length > 1 && (
             <div className="mt-3 flex flex-wrap gap-3">
               {photos.map((src, i) => (
                 <button key={src + i} onClick={() => setShot(i)} className={cx('h-20 w-20 border bg-white p-1 transition active:scale-95', i === shot ? 'border-black' : 'border-transparent hover:border-ink-600')} aria-label={`Photo ${i + 1}`}>
-                  <ProductImg src={src} alt={`${p.name}, photo ${i + 1}`} className="block h-full w-full object-contain" />
+                  <ProductImg src={src} alt={`${p.name}, photo ${i + 1}`} sizes="80px" loading="lazy" className="block h-full w-full object-contain" />
                 </button>
               ))}
             </div>
@@ -170,12 +187,15 @@ export default function Product() {
               ))}
             </div>
             {needSize && <p role="alert" className="mt-2 text-sm font-semibold text-acid">Pick your size first. The size guide shows each size’s measurements.</p>}
-            {guide && (
+            {guide && (GUIDES[fitOf(p)] ? (
               <table className="mt-4 w-full overflow-hidden rounded-xl text-sm">
+                <caption className="pb-2 text-left text-xs text-ink-400">{FIT_NAME[fitOf(p)]}, measured flat on the garment</caption>
                 <thead className="bg-ink-800 text-left text-ink-400"><tr><th className="p-2">Size</th><th className="p-2">Chest (cm)</th><th className="p-2">Length (cm)</th></tr></thead>
-                <tbody>{GUIDE.map((r) => <tr key={r[0]} className="border-t border-ink-800">{r.map((c, i) => <td key={i} className="p-2">{c}</td>)}</tr>)}</tbody>
+                <tbody>{GUIDES[fitOf(p)]!.filter((r) => p.sizes.includes(r[0])).map((r) => <tr key={r[0]} className="border-t border-ink-800">{r.map((c, i) => <td key={i} className="p-2">{c}</td>)}</tr>)}</tbody>
               </table>
-            )}
+            ) : (
+              <p className="mt-4 rounded-xl bg-ink-800 p-3 text-sm text-ink-200">{FIT_NAME[fitOf(p)]} measurements are on their way. Tell us your usual size on <a href={WHATSAPP} target="_blank" rel="noreferrer" className="underline">WhatsApp</a> and we&rsquo;ll match it before you order.</p>
+            ))}
           </div>
 
           <div ref={buyRef} className="mt-8 flex gap-3">
