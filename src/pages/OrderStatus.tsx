@@ -10,7 +10,7 @@ import { AREAS, TeeMockup } from '../components/TeeMockup'
 import { Dialog } from '../components/designer/Controls'
 import { AREA_ORDER } from '../lib/pricing'
 import { useSettings } from '../lib/settings'
-import { CUSTOM_NOTE, DEPOSIT_NOTE, colorName } from '../lib/constants'
+import { CUSTOM_NOTE, DEPOSIT_NOTE, colorName, BANK_NAME } from '../lib/constants'
 import { dateTime, money } from '../lib/format'
 import { WHATSAPP } from '../lib/brand'
 import { toast } from '../components/Toast'
@@ -40,7 +40,6 @@ export default function OrderStatus() {
 
 
   const custom = order.items.some((i) => i.kind === 'custom')
-  // Bank details only once the order is confirmed (any status after Pending).
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
       {isNew && (
@@ -71,11 +70,10 @@ export default function OrderStatus() {
       {order.payment_status === 'unpaid' && order.status !== 'cancelled' && (
         <Card className="mt-4 border-acid/40">
           <p className="text-sm font-semibold text-acid">{DEPOSIT_NOTE}</p>
-          {order.status === 'pending'
-            ? <p className="mt-2 text-sm text-ink-400">Bank details for payment appear here as soon as we confirm your order.</p>
-            : settings.payment_instructions && (
+          {/* Bank details show straight away, pending orders included (Gate 1 audit, 27 Dec 2026). */}
+          {settings.payment_instructions && (
               <div className="mt-3 rounded-xl bg-ink-800 p-3 text-sm">
-                <p className="font-semibold">Pay by bank transfer</p>
+                <p className="font-semibold">Pay by bank transfer to {BANK_NAME}</p>
                 <p className="mt-1 whitespace-pre-line text-ink-200">{settings.payment_instructions}</p>
               </div>
             )}

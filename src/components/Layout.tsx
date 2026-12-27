@@ -1,4 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { READY_TIME } from '../lib/constants'
+import { pageView } from '../lib/analytics'
 import { Suspense, useEffect, useState } from 'react'
 import { ArrowUp, Instagram, Mail, Menu, Phone, ShoppingBag, X, Sparkles, User } from 'lucide-react'
 import { useAccount } from '../lib/auth'
@@ -91,6 +93,7 @@ export default function Layout() {
   // Some pages swap the moving top bar for their own line (owner, 23 Nov 2026).
   const topLine = loc.pathname.startsWith('/character') ? 'Place your order. It only takes 5 minutes if your pictures are ready.' : settings.announcement || TAGLINE
   const count = cartCount(items)
+  useEffect(() => { pageView(loc.pathname) }, [loc.pathname])
   const { account, ready } = useAccount()
   useEffect(() => { if (ready) syncPoints(!!account) }, [ready, account?.id])
 
@@ -171,7 +174,7 @@ export default function Layout() {
                 <TreasureMap compact />
               </div>
             </div>
-            <p {...phase(1)} className="mt-3 max-w-xs text-sm text-white/60">Streetwear for the bold, from Smuggler&rsquo;s Paradise in Trinidad and Tobago. Custom designs made to order, ready 5 work days after payment is made.</p>
+            <p {...phase(1)} className="mt-3 max-w-xs text-sm text-white/60">Streetwear for the bold, from Smuggler&rsquo;s Paradise in Trinidad and Tobago. Custom designs made to order, {READY_TIME}.</p>
             <p {...huntSpot('footer-tagline')} {...phase(2)} className="mt-4 w-max max-w-full font-pirate text-2xl text-white">{TAGLINE}</p>
           </div>
           <div {...depth(5)} className="text-sm">

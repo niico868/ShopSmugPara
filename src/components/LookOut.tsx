@@ -97,7 +97,7 @@ export function LookOut({ open, onClose }: { open: boolean; onClose: () => void 
           <button type="button" onClick={onClose} aria-label="Close" className="-m-2 p-2 text-ink-400 hover:text-black"><X size={22} /></button>
         </div>
         <p className="mt-3 text-sm text-ink-400">
-          A new shipment lands every Wednesday at noon till Christmas Eve. Every run is limited, and when it&rsquo;s gone, it&rsquo;s gone.
+          Turn on alerts and you&rsquo;ll hear the moment the next drop lands.
         </p>
 
         <ol className="mt-6 space-y-6">
@@ -137,7 +137,7 @@ export function LookOut({ open, onClose }: { open: boolean; onClose: () => void 
             {canAskNow ? (
               <div className="mt-4">
                 {alerts === 'on' ? (
-                  <p className="inline-flex items-center gap-2 text-sm font-semibold text-acid-dark"><BellRing size={16} /> Alerts are on. You&rsquo;ll know when cargo lands.</p>
+                  <p className="inline-flex items-center gap-2 text-sm font-semibold text-acid-dark"><BellRing size={16} /> Alerts are on. You&rsquo;ll know when the next drop lands.</p>
                 ) : alerts === 'blocked' ? (
                   <p className="text-sm text-ink-400">Alerts are blocked for this site. Allow notifications for smugpara.com in your phone or browser settings, then come back.</p>
                 ) : alerts === 'unsupported' ? (
