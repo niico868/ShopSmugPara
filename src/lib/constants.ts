@@ -76,5 +76,11 @@ export const statusLabel = (s: OrderStatus, fulfillment?: 'delivery' | 'pickup')
 export const PAYMENT_METHODS = ['Full payment', '50% deposit now, balance before collection or delivery']
 /** Turnaround promise, used across the site. */
 export const DEPOSIT_NOTE = 'Every order needs a 50% deposit or full payment.'
+/** Where the shop banks: customers transfer here (owner fact). The account details live in Admin > Settings. */
+export const BANK_NAME = 'Republic Bank'
+/** Shown when a buyer picks "I will collect". */
+export const PICKUP_NOTE = 'We’ll message you on WhatsApp to arrange the pickup time and place.'
 /** Custom designs only (not shop drops like 11/11 FRTB). */
-export const CUSTOM_NOTE = 'Design work and printing only start once it is made, and any balance is due before collection or delivery. Ready 5 work days after payment is made.'
+/** Turnaround, the one wording used everywhere (owner fact: ready 2 to 5 work days after payment). */
+export const READY_TIME = 'ready 2 to 5 work days after payment'
+export const CUSTOM_NOTE = `Design work and printing only start once it is made, and any balance is due before collection or delivery. ${READY_TIME[0].toUpperCase()}${READY_TIME.slice(1)}.`

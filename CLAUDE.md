@@ -7,7 +7,7 @@ Read this first in every new chat so the owner doesn't have to explain the setup
 |---|---|---|
 | Code | GitHub `niico868/shopsmugpara`, branch `main` | Work on a branch and open a pull request. Merging to `main` deploys the live site. |
 | Live site | https://smugpara.com | `www.`, `http://` and the old `shop-smug-para.neikoliaugustine.workers.dev` all redirect here (`worker/index.ts`). |
-| Hosting | Cloudflare Workers, project `shop-smug-para` (`wrangler.jsonc`) | Workers Builds: build `npm run build`, deploy `npx wrangler deploy`. Build variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` live in Cloudflare. Each branch gets a preview at `https://<branch-with-dashes>-shop-smug-para.neikoliaugustine.workers.dev`. |
+| Hosting | Cloudflare Workers, project `shop-smug-para` (`wrangler.jsonc`) | Workers Builds: build `npm run build`, deploy `npx wrangler deploy`. Build variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` live in Cloudflare. Optional `VITE_GA_ID` (GA4 Measurement ID) switches on visitor tracking (`src/lib/analytics.ts`). Each branch gets a preview at `https://<branch-with-dashes>-shop-smug-para.neikoliaugustine.workers.dev`. |
 | Database, login, photos | Supabase project ref `lagtnvbimfbllcivwyxy` | Schema in `supabase/schema.sql`. Storage bucket `media`. Google sign-in is on. The Supabase connector in Claude may be signed in to a different account (on 23 Nov 2026 it only saw an empty project, "Neikoli Devs"), so check with `list_projects` before assuming you can query the live data. |
 | Admin app | `/admin` = SMUGPARA COMMAND (`src/pages/admin/command/`) | Dark app: Home, Orders, Products, Customers, More (Website Control, Drops, Analytics, Discounts, Notifications, Connection). Data via `command/data.ts` (orders + products from `lib/api.ts`). Older admin pages (order detail, settings, rewards…) are re-coloured with the `cmd-legacy` CSS. The store is NOT on Shopify. |
 | Demo mode | Local runs with no `VITE_SUPABASE_*` | Sample data from `src/lib/seed.ts`, admin PIN `smugpara`. Previews and screenshots use this. |
@@ -18,7 +18,8 @@ Read this first in every new chat so the owner doesn't have to explain the setup
 - Text that lives in the database (top banner `settings.announcement`, product names and descriptions) needs SQL; text in `src/` changes with the deploy.
 
 ### Shop facts (owner-confirmed)
-- Currency TTD. Delivery 40 TTD. Every order needs a deposit or full payment by bank transfer (no cash on collection). Ready 2 to 5 work days after payment.
+- Currency TTD. Delivery 40 TTD, free on orders over 750 TTD (`settings.free_shipping_over`). Every order needs a deposit or full payment by bank transfer to Republic Bank (no cash on collection); bank details show on the order page as soon as it is placed. Ready 2 to 5 work days after payment (`READY_TIME` in `src/lib/constants.ts`).
+- No entrance screen: the intro (`src/components/Intro.tsx`) was taken out on 27 Dec 2026 (audit ticket 1) so shared links open straight on the page.
 - Custom tee pricing by total print length: 350 up to 15in, 400 at 21in, 450 at 30in, straight line between, +5 per inch beyond, rounded to the nearest 5. Customer copy talks in print length per side (e.g. "full print 22in long"), never square inches.
 - Weekly drops ("cargo"): a new cargo lands every Wednesday at noon; each drop leaves the dock Wednesday 11:59pm; the run ends Christmas Eve (`src/lib/dropSchedule.ts`). Times are Trinidad time (UTC-4).
 - Archived drops (sale ended Nov to Dec 2026) get caution tape across their photos (`src/components/CautionTape.tsx`).

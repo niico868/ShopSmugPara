@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { track } from '../lib/analytics'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowUp, Check, Download, Info, Link2, Loader2, Minus, Plus, Redo2, RotateCcw, Save, Type, Undo2 } from 'lucide-react'
 import type { Area, Design, Layer, RosterRow } from '../lib/types'
@@ -513,9 +514,11 @@ export default function Designer() {
           const who = [r.name.trim(), r.number.trim()].filter(Boolean).join(' ')
           add({ ...base, id: uid(), name: `${title} · ${who}`, size: r.size, qty: 1, unit_price: customPrice(d, settings), design: { ...d, rules_accepted_at: rulesAt } })
         }
+        track('add_to_cart', { currency: 'TTD', items: [{ item_id: 'custom', item_name: title, quantity: players.length }] })
         toast.success(`${players.length} team tees are in the bag`)
       } else {
         add({ ...base, id: uid(), name: title, size, qty, unit_price: unit, design: { ...structuredClone(measured), rules_accepted_at: rulesAt } })
+        track('add_to_cart', { currency: 'TTD', value: unit * qty, items: [{ item_id: 'custom', item_name: title, price: unit, quantity: qty }] })
         toast.success('Your custom tee is in the bag')
       }
       setAdded(true)

@@ -9,13 +9,14 @@ import { usePoints } from '../lib/points'
 import { codeOff, type RewardCode } from '../lib/rewards'
 import { checkPromo, offerPromo, promoOff, type PromoCheck } from '../lib/promo'
 import { CheckoutRewards } from '../components/CheckoutRewards'
-import { CUSTOM_NOTE, DEPOSIT_NOTE, PAYMENT_METHODS, colorName } from '../lib/constants'
+import { BANK_NAME, CUSTOM_NOTE, PAYMENT_METHODS, PICKUP_NOTE, READY_TIME, colorName } from '../lib/constants'
 import { cx, money } from '../lib/format'
 import { Button, Card, Empty, Field, Input, Select, Textarea } from '../components/ui'
 import { ItemThumb } from '../components/ItemThumb'
 import { toast } from '../components/Toast'
 import { Tick, useProgress } from '../components/Feedback'
 import { nudge, sfx } from '../lib/feedback'
+import { gaItem, track } from '../lib/analytics'
 
 export default function Checkout() {
   const { items, clear } = useCart()
@@ -46,6 +47,10 @@ export default function Checkout() {
   const rules = usePoints((s) => s.rules)
   const refreshPoints = usePoints((s) => s.refresh)
   useEffect(() => { listProducts().then(setProducts).catch(() => {}) }, [])
+  // Once per visit to checkout, with what is in the bag at that moment.
+  useEffect(() => {
+    if (items.length) track('begin_checkout', { currency: 'TTD', value: cartSubtotal(items), items: items.map((i) => gaItem({ id: i.product_id ?? i.kind, name: i.name, price: i.unit_price, qty: i.qty, variant: `${i.color} · ${i.size}` })) })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useProgress(busy)
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value })
 
@@ -57,11 +62,16 @@ export default function Checkout() {
   const total = sub + shipping - credited - codeTaken - promoTaken
 
   // How far through the form they are, shown as steps above it.
+  // Payment only ticks once the two sections above it are filled in, so an empty form never reads as part-done.
+  const contactDone = !!(f.customer_name.trim() && /\S+@\S+\.\S+/.test(f.email) && f.phone.trim())
+  const deliveryDone = f.fulfillment === 'pickup' || !!f.address.trim()
   const steps = [
-    { name: 'Contact', done: !!(f.customer_name.trim() && /\S+@\S+\.\S+/.test(f.email) && f.phone.trim()) },
-    { name: 'Delivery', done: f.fulfillment === 'pickup' || !!f.address.trim() },
-    { name: 'Payment', done: !!f.payment_method },
+    { name: 'Contact', done: contactDone },
+    { name: 'Delivery', done: deliveryDone },
+    { name: 'Payment', done: contactDone && deliveryDone && !!f.payment_method },
   ]
+  const deposit = Math.ceil(total / 2)
+  const toFree = settings.free_shipping_over > 0 && f.fulfillment === 'delivery' ? settings.free_shipping_over - sub : 0
   const ready = steps.filter((s) => s.done).length
 
   if (!items.length) return <div className="mx-auto max-w-xl px-4 py-20"><Empty title="Your bag is empty"><Link to="/shop" className="text-acid">Go shopping</Link></Empty></div>
@@ -71,7 +81,9 @@ export default function Checkout() {
     if (f.fulfillment === 'delivery' && !f.address.trim()) { nudge(document.getElementById('checkout-address')); return toast.error('Please add a delivery address.') }
     setBusy(true)
     try {
+      const placed = items.map((i) => gaItem({ id: i.product_id ?? i.kind, name: i.name, price: i.unit_price, qty: i.qty, variant: `${i.color} · ${i.size}` }))
       const { code } = await placeOrder({ ...f, email: f.email.trim().toLowerCase(), items, use_credit: credit, reward_code: rewardCode?.code, promo_code: promoTaken ? promo?.code : undefined }, settings)
+      track('purchase', { transaction_id: code, currency: 'TTD', value: total, shipping, payment_type: f.payment_method, items: placed })
       sfx('success')
       clear()
       refreshPoints()
@@ -108,13 +120,15 @@ export default function Checkout() {
         <Card className="space-y-4">
           <h2 className="font-display text-lg font-bold">Delivery</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            {([['delivery', MapPin, 'Deliver to me', money(settings.shipping_fee)], ['pickup', Store, 'I will collect', 'Free']] as const).map(([v, Icon, t, d]) => (
+            {([['delivery', MapPin, 'Deliver to me', `${money(settings.shipping_fee)}${settings.free_shipping_over > 0 ? `, free over ${money(settings.free_shipping_over)}` : ''}`], ['pickup', Store, 'I will collect', 'Free']] as const).map(([v, Icon, t, d]) => (
               <button type="button" key={v} aria-pressed={f.fulfillment === v} onClick={() => { if (f.fulfillment !== v) sfx('select'); setF({ ...f, fulfillment: v }) }} className={cx('flex items-center gap-3 rounded-xl border p-4 text-left transition active:scale-[.98]', f.fulfillment === v ? 'border-acid bg-acid/10' : 'border-ink-700 hover:border-ink-400')}>
                 <Icon className={f.fulfillment === v ? 'text-acid' : 'text-ink-400'} />
                 <span><b className="block text-sm">{t}</b><span className="text-xs text-ink-400">{d}</span></span>
               </button>
             ))}
           </div>
+          {f.fulfillment === 'pickup' && <p className="text-sm text-ink-400">{PICKUP_NOTE}</p>}
+          {toFree > 0 && <p className="text-sm text-ink-400">Add {money(toFree)} more for free delivery.</p>}
           {f.fulfillment === 'delivery' && <Field label="Delivery address"><Textarea id="checkout-address" value={f.address} onChange={set('address')} autoComplete="street-address" /></Field>}
           <Field label="Notes (optional)"><Textarea value={f.notes} onChange={set('notes')} placeholder="Deadline, event date, special requests…" /></Field>
         </Card>
@@ -124,9 +138,11 @@ export default function Checkout() {
           <Field label="How would you like to pay?">
             <Select value={f.payment_method} onChange={set('payment_method')}>{PAYMENT_METHODS.map((m) => <option key={m}>{m}</option>)}</Select>
           </Field>
-          <div className="space-y-1.5 rounded-xl border border-acid/40 bg-acid/10 p-3 text-sm">
-            <p className="font-semibold">{DEPOSIT_NOTE}</p>
-            {items.some((i) => i.kind === 'custom') && <p className="text-ink-300">{CUSTOM_NOTE}</p>}
+          <div className="space-y-1.5 rounded-xl border border-ink-700 bg-white p-3 text-sm">
+            <p className="font-semibold">Pay by bank transfer to {BANK_NAME}.</p>
+            <p>{f.payment_method === PAYMENT_METHODS[0] ? <>Amount to pay now: <b>{money(total)}</b>.</> : <>Deposit to pay now: <b>{money(deposit)}</b>, balance of {money(total - deposit)} before {f.fulfillment === 'pickup' ? 'collection' : 'delivery'}.</>}</p>
+            <p className="text-ink-400">Our account details and your order code, to use as the payment reference, show on the next screen. We start once your payment reflects, and orders are {READY_TIME}.</p>
+            {items.some((i) => i.kind === 'custom') && <p className="text-ink-400">{CUSTOM_NOTE}</p>}
           </div>
         </Card>
       </div>

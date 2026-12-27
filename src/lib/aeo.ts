@@ -35,7 +35,7 @@ export const TLDR = [
   'It sells heavyweight tees in limited drops and prints custom designs made in its online design studio.',
   'Custom tees cost TTD 350 for one full print up to 15in long, TTD 400 for about 21in of print, and TTD 450 for a full front and full back (30in).',
   'Every order needs a deposit or full payment by bank transfer. Orders are ready 2 to 5 work days after payment.',
-  'Delivery anywhere in Trinidad and Tobago is TTD 40, or collect your order for free.',
+  'Delivery anywhere in Trinidad and Tobago is TTD 40, free on orders over TTD 750, or collect your order for free.',
 ]
 
 /** Short questions and answers, shown under the summary and sent as FAQPage data. Plain text, no links. */
@@ -44,7 +44,7 @@ export const KEY_QA: { q: string; a: string }[] = [
   { q: 'How much does a custom tee cost at Smug Para?', a: 'TTD 350 for one full print up to 15in long, TTD 400 at 21in of print (a full front and a medium back), and TTD 450 at 30in (a full front and a full back). Prices run in a straight line between those points, then add TTD 5 per extra inch, rounded to the nearest 5.' },
   { q: 'How do I pay for a Smug Para order?', a: 'Every order needs a deposit or full payment by bank transfer, using your order code as the reference. There is no cash on collection.' },
   { q: 'How long does a Smug Para order take?', a: 'Orders are ready 2 to 5 work days after your payment arrives. You can follow each step on smugpara.com/track.' },
-  { q: 'Does Smug Para deliver?', a: 'Yes. Delivery anywhere in Trinidad and Tobago costs TTD 40, or you can collect your order.' },
+  { q: 'Does Smug Para deliver?', a: 'Yes. Delivery anywhere in Trinidad and Tobago costs TTD 40, free on orders over TTD 750, or you can collect your order.' },
   { q: 'How do I contact Smug Para?', a: 'Message Smug Para on WhatsApp at wa.me/message/AOEKBZDXW2VOE1 or call 1-868-338-1386.' },
 ]
 

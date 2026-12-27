@@ -1,14 +1,16 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, Minus, Plus, Ruler, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowLeft, Check, Clock, Landmark, Minus, Plus, RefreshCw, Ruler, Truck } from 'lucide-react'
 import { getProduct, listProducts } from '../lib/api'
 import type { Product as P, ProductVariant } from '../lib/types'
 import { Button, Empty, PageLoader, Swatch } from '../components/ui'
 import { ProductCard } from '../components/ProductCard'
-import { colorName } from '../lib/constants'
+import { colorName, READY_TIME } from '../lib/constants'
+import { useSettings } from '../lib/settings'
+import { nudge } from '../lib/feedback'
+import { gaItem, track } from '../lib/analytics'
 import { cx, money, uid } from '../lib/format'
 import { useCart } from '../store/cart'
-import { toast } from '../components/Toast'
 import { huntSpot } from '../lib/contraband'
 import { sfx } from '../lib/feedback'
 import { Tick } from '../components/Feedback'
@@ -39,6 +41,19 @@ export default function Product() {
   const [guide, setGuide] = useState(false)
   const [shot, setShot] = useState(0)
   const [added, setAdded] = useState(false)
+  const [needSize, setNeedSize] = useState(false)
+  const { settings } = useSettings()
+  // The in-page Add to bag button; while it is off screen on a phone, a slim bar at the bottom carries it.
+  const buyRef = useRef<HTMLDivElement>(null)
+  const sizesRef = useRef<HTMLDivElement>(null)
+  const [buyVisible, setBuyVisible] = useState(true)
+  useEffect(() => {
+    const el = buyRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setBuyVisible(e.isIntersecting), { threshold: 0 })
+    io.observe(el)
+    return () => io.disconnect()
+  })
   useEffect(() => { if (!added) return; const t = setTimeout(() => setAdded(false), 1800); return () => clearTimeout(t) }, [added])
 
   useEffect(() => {
@@ -49,9 +64,12 @@ export default function Product() {
       if (x?.category === CHARACTER_CATEGORY) { nav('/character', { replace: true }); return }
       setP(x)
       if (x) {
-        setColor(x.colors[0]); setVariant(x.variants?.[0] ?? null); setSize(x.sizes.includes('M') ? 'M' : x.sizes[0])
+        setColor(x.colors[0]); setVariant(x.variants?.[0] ?? null)
+        // No size is picked for the buyer: exchanges are limited, so they choose it themselves (audit ticket 5).
+        setSize(x.sizes.length === 1 ? x.sizes[0] : ''); setNeedSize(false)
         // Same wording the Worker writes for a first visit, so the tab title is right after moving here from another page.
         const blurb = (x.description || '').replace(/\s+/g, ' ').trim()
+        track('view_item', { currency: 'TTD', value: x.price, items: [gaItem({ id: x.slug, name: x.name, price: x.price, category: x.category })] })
         applyPageMeta({ title: `${x.name} | Smug Para heavyweight tee`, description: `${blurb ? `${blurb} ` : ''}TTD ${x.price.toFixed(2)}. Heavyweight streetwear from Trinidad and Tobago.` }, `/shop/${x.slug}`)
       }
     }).catch(() => setP(null))
@@ -73,14 +91,22 @@ export default function Product() {
 
   const addToBag = () => {
     if (closed) return
+    if (!size) {
+      setNeedSize(true)
+      sizesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      nudge(sizesRef.current, false)
+      return
+    }
     const look = variant ? `${variant.style} · ${variant.color}` : color
     add({ id: uid(), kind: 'catalog', product_id: p.id, name: p.name, color: look, size, qty, unit_price: p.price, image_url: variant?.images[0] ?? p.image_url })
-    toast.success(`${p.name} added to your bag`)
+    track('add_to_cart', { currency: 'TTD', value: p.price * qty, items: [gaItem({ id: p.slug, name: p.name, price: p.price, qty, variant: `${look} · ${size}`, category: p.category })] })
+    // The bag opens by itself, so no toast on top of it (audit ticket 6).
+    sfx('success')
     setAdded(true)
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 md:py-10">
       <button onClick={() => nav(-1)} className="-mt-3 mb-3 inline-flex items-center gap-2 py-3 text-sm text-ink-400 hover:text-black"><ArrowLeft size={16} /> Back</button>
       <div className="grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
         <div>
@@ -102,7 +128,6 @@ export default function Product() {
           <p className="text-sm font-semibold uppercase tracking-widest text-acid">{p.category}</p>
           <h1 {...huntSpot('product-name')} className="mt-2 break-words font-poster leading-none [hyphens:none]" style={titleSize(p.name)}>{p.name}</h1>
           <p className="mt-3 text-2xl font-semibold">{money(p.price)}</p>
-          <p className="mt-5 whitespace-pre-line text-ink-200">{p.description}</p>
 
           {p.sale_ends_at && <SaleCountdown endsAt={p.sale_ends_at} className="mt-6" />}
 
@@ -133,16 +158,17 @@ export default function Product() {
           </div>}
           {!variant && p.colors.length === 1 && <p className="mt-6 text-sm font-semibold">Colour: <span className="text-ink-400">{colorName(color)}</span></p>}
 
-          <div className="mt-8">
+          <div className="mt-8" ref={sizesRef}>
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-semibold">Size</p>
+              <p className="text-sm font-semibold">Size{size ? <span className="font-normal text-ink-400">: {size}</span> : ''}</p>
               <button {...huntSpot('product-size-guide')} onClick={() => setGuide(!guide)} className="-my-3.5 inline-flex items-center gap-1 py-3.5 text-xs text-ink-400 hover:text-black"><Ruler size={14} /> Size guide</button>
             </div>
             <div className="flex flex-wrap gap-2">
               {p.sizes.map((s) => (
-                <button key={s} onClick={() => { if (s !== size) sfx('select'); setSize(s) }} aria-pressed={s === size} className={cx('h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold transition active:scale-95', s === size ? 'border-black bg-black text-white' : 'border-ink-700 hover:border-ink-400')}>{s}</button>
+                <button key={s} onClick={() => { if (s !== size) sfx('select'); setSize(s); setNeedSize(false) }} aria-pressed={s === size} className={cx('h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold transition active:scale-95', s === size ? 'border-black bg-black text-white' : 'border-ink-700 hover:border-ink-400')}>{s}</button>
               ))}
             </div>
+            {needSize && <p role="alert" className="mt-2 text-sm font-semibold text-acid">Pick your size first. The size guide shows each size’s measurements.</p>}
             {guide && (
               <table className="mt-4 w-full overflow-hidden rounded-xl text-sm">
                 <thead className="bg-ink-800 text-left text-ink-400"><tr><th className="p-2">Size</th><th className="p-2">Chest (cm)</th><th className="p-2">Length (cm)</th></tr></thead>
@@ -151,7 +177,7 @@ export default function Product() {
             )}
           </div>
 
-          <div className="mt-8 flex gap-3">
+          <div ref={buyRef} className="mt-8 flex gap-3">
             <div className="flex items-center rounded-full border border-ink-700">
               <button className="rounded-full p-3 transition active:scale-90 disabled:opacity-30" disabled={qty <= 1} onClick={() => { sfx('tap'); setQty(Math.max(1, qty - 1)) }} aria-label="Decrease"><Minus size={16} /></button>
               <Tick value={qty} className="w-8 text-center font-semibold" />
@@ -162,12 +188,30 @@ export default function Product() {
             </Button>
           </div>
 
-          <div className="mt-8 grid gap-3 text-sm text-ink-400 sm:grid-cols-2">
-            <p className="flex items-center gap-2"><Truck size={16} className="text-acid" /> Delivery or pickup</p>
-            <p className="flex items-center gap-2"><ShieldCheck size={16} className="text-acid" /> 50% deposit or full payment</p>
-          </div>
+          {/* What a buyer needs to know before paying, next to the button (audit ticket 14). */}
+          <ul className="mt-6 space-y-2 text-sm text-ink-400">
+            <li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-ink-400" /> Printed to order, {READY_TIME}.</li>
+            <li className="flex items-start gap-2"><Truck size={16} className="mt-0.5 shrink-0 text-ink-400" /> Delivery {money(settings.shipping_fee)}{settings.free_shipping_over > 0 ? `, free over ${money(settings.free_shipping_over)}` : ''}, or collect for free.</li>
+            <li className="flex items-start gap-2"><Landmark size={16} className="mt-0.5 shrink-0 text-ink-400" /> Pay by bank transfer: a 50% deposit or the full amount.</li>
+            <li className="flex items-start gap-2"><RefreshCw size={16} className="mt-0.5 shrink-0 text-ink-400" /> <span>Wrong size? Tell us within 48 hours for another size or store credit. <Link to="/returns" className="underline hover:text-black">Return policy</Link></span></li>
+          </ul>
+
+          {p.description && (
+            <div className="mt-8 border-t border-ink-800 pt-6">
+              <h2 className="mb-2 text-sm font-semibold uppercase tracking-widest">The story</h2>
+              <p className="whitespace-pre-line text-ink-200">{p.description}</p>
+            </div>
+          )}
         </div>
       </div>
+      {/* Phones: the buy button stays in reach while the photos, sizes and story scroll (audit ticket 4). */}
+      {!closed && !buyVisible && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+          <Button size="lg" className={cx('w-full !px-4', added && '!bg-acid')} onClick={addToBag}>
+            {added ? <><Check size={18} /> Added to bag</> : size ? <>Add to bag · {money(p.price * qty)}</> : <>Choose your size · {money(p.price)}</>}
+          </Button>
+        </div>
+      )}
       {more.length > 0 && (
         <section className="mt-20">
           <h2 className="mb-6 font-poster text-4xl">You might also like</h2>

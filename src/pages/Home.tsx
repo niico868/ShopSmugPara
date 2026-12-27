@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { READY_TIME } from '../lib/constants'
+import { money } from '../lib/format'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowRight, Brush, Instagram } from 'lucide-react'
 import { listProducts } from '../lib/api'
@@ -21,7 +23,7 @@ import { GlowField } from '../components/GlowField'
 const STEPS: { t: string; d: ReactNode }[] = [
   { t: 'Pick a tee', d: 'Shop a drop, or choose a regular or oversized blank.' },
   { t: 'Make it yours', d: 'Add text and artwork, front and back.' },
-  { t: 'We redesign and print', d: <>Your design is <em>elevated</em>, printed and ready 5 work days after payment is made.</> },
+  { t: 'We redesign and print', d: <>Your design is <em>elevated</em>, printed and {READY_TIME}.</> },
   { t: 'Track it live', d: 'Follow each step with your order code.' },
 ]
 
@@ -46,6 +48,7 @@ export default function Home() {
     return () => clearInterval(t)
   }, [])
   const community = settings.community_url || COMMUNITY
+  const fromPrice = products.filter((p) => !saleEnded(p)).reduce((m, p) => Math.min(m, p.price), Infinity)
 
   // This week's cargo: the limited drop still on sale.
   const cargo = products.find((p) => p.sale_ends_at && !saleEnded(p))
@@ -74,6 +77,10 @@ export default function Home() {
             <h1 {...huntSpot('home-headline')} className="font-pirate text-[13vw] leading-[.95] sm:text-7xl lg:text-8xl">
               Faith Rewards<br /><span className="text-acid">The Brave</span>
             </h1>
+            {/* The offer in one line, so a first-time visitor knows what is sold and how buying works (audit ticket 13). */}
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
+              Heavyweight tees printed to order in Trinidad and Tobago{Number.isFinite(fromPrice) ? `, from ${money(fromPrice)}` : ''}. Delivery {money(settings.shipping_fee)}, pay by bank transfer.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/shop"><Button className="!bg-white !text-black hover:!bg-acid hover:!text-white">Shop <ArrowRight size={16} /></Button></Link>
               <Link to="/design"><Button variant="outline" className="!border-white !text-white hover:!bg-white hover:!text-black"><Brush size={16} /> Design your own</Button></Link>
@@ -203,7 +210,7 @@ function CommunityInvite({ href }: { href: string }) {
             <p className="text-xs font-semibold uppercase tracking-[.3em] text-acid-light">The inner circle</p>
             <h2 className="mt-3 font-pirate text-4xl leading-none sm:text-5xl">Join Smuggler World</h2>
             <p className="mt-4 max-w-lg text-white/70">
-              Be first to know when each Wednesday cargo lands, get the drop details before everyone scrolls past them, and link up with the rest of the crew.
+              Be first to know when the next drop lands, get the details before everyone scrolls past them, and link up with the rest of the crew.
             </p>
           </div>
           <div className="md:justify-self-end">
