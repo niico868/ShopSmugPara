@@ -1,21 +1,24 @@
 // ---------------------------------------------------------------------------------------------------------------
-// Visitor tracking (audit ticket 10, 27 Dec 2026; Google Tag Manager added 28 Dec 2026).
+// Visitor tracking (audit ticket 10, 27 Dec 2026; Google Tag Manager and the owner's GA4 ID added 28 Dec 2026).
 //
-// Two ways it can run, never both:
-//   1. Google Tag Manager (on by default). index.html loads the owner's container GTM-PRCB8WFB (vite.config.ts) and this
-//      file pushes each step below into window.dataLayer in Google's GA4 shape. Tags inside Tag Manager (GA4, and later
-//      Meta Pixel or others) decide where the steps go, so nothing here needs to change to add a new tool.
-//   2. Plain GA4, only if Tag Manager is turned off (build variable VITE_GTM_ID=off) and VITE_GA_ID (G-XXXXXXXXXX) is set.
-// It never runs in the admin app.
+// Two tools, each with one job, so nothing is counted twice:
+//   - Google Analytics 4 (G-LRHY5JW50Q, the owner's). Loaded straight from this file, which sends GA4 the visits and the
+//     buying steps below. Build variable VITE_GA_ID swaps the ID; VITE_GA_ID=off turns it off.
+//     Page changes are counted by GA4 itself ("enhanced measurement", page changes based on browser history events),
+//     so this file never sends page_view by hand. Every event carries send_to, so it reaches this ID only, even if a
+//     GA4 tag is ever added inside Tag Manager.
+//   - Google Tag Manager (GTM-PRCB8WFB), in index.html via vite.config.ts. It gets the same steps in window.dataLayer
+//     (GA4's ecommerce shape) for other tools later, such as the Meta Pixel. Do NOT also add GA4 event tags for these
+//     steps inside Tag Manager, or GA4 counts them twice.
+// Neither runs when the visit starts in the admin app.
 //
-// The five buying steps it records (dataLayer event names = GA4 event names):
+// The five buying steps (same names in GA4 and dataLayer):
 //   view_item       a product page opens
 //   add_to_cart     something goes in the bag
 //   begin_checkout  the checkout page opens with items in the bag
 //   purchase        an order is placed (placed, not yet paid: payment is by bank transfer afterwards)
 //   whatsapp_click  a tap on any WhatsApp link (chat or the community group)
-// Plus virtual_page_view on every in-app page change (this is a single-page app). GA4 counts page changes by itself
-// (enhanced measurement), so Tag Manager only needs this event for tools that don't.
+// Plus virtual_page_view in dataLayer on every in-app page change, for Tag Manager tools that need it.
 // ---------------------------------------------------------------------------------------------------------------
 
 type Params = Record<string, unknown>
@@ -24,22 +27,27 @@ declare global {
 }
 declare const __GTM_ID__: string
 
+const DEFAULT_GA_ID = 'G-LRHY5JW50Q'
 const GTM_ID = typeof __GTM_ID__ === 'string' ? __GTM_ID__ : ''
-const GA_ID = GTM_ID ? '' : ((import.meta.env.VITE_GA_ID as string | undefined) ?? '').trim()
+const GA_ID = (() => {
+  const v = ((import.meta.env.VITE_GA_ID as string | undefined) ?? '').trim().replace(/^["']|["']$/g, '').trim()
+  if (/^(off|none|false|0)$/i.test(v)) return ''
+  return /^G-[A-Z0-9]+$/i.test(v) ? v.toUpperCase() : DEFAULT_GA_ID
+})()
 const isAdmin = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')
 let started = false
 
-/** Starts tracking once. With Tag Manager the tag itself is already in index.html; plain GA4 loads after the page. */
+/** Starts tracking once. Tag Manager is already in index.html; GA4 loads after the page so it never slows shopping. */
 export function initAnalytics() {
   if (started || (!GTM_ID && !GA_ID) || typeof window === 'undefined' || isAdmin()) return
   started = true
   window.dataLayer = window.dataLayer || []
 
-  if (!GTM_ID) {
+  if (GA_ID) {
     window.gtag = function gtag() { window.dataLayer!.push(arguments) } // eslint-disable-line prefer-rest-params
     window.gtag('js', new Date())
-    // Page views are sent by hand on each route change.
-    window.gtag('config', GA_ID, { send_page_view: false })
+    // Sends the first page view itself; later page changes are counted by GA4's enhanced measurement.
+    window.gtag('config', GA_ID)
     const load = () => {
       const s = document.createElement('script')
       s.async = true
@@ -69,15 +77,13 @@ export function track(event: string, params: Params = {}) {
     const hasShop = Array.isArray(shop.items)
     if (hasShop) window.dataLayer!.push({ ecommerce: null })
     window.dataLayer!.push({ event, ...rest, ...(hasShop ? { ecommerce: shop } : shop) })
-    return
   }
-  window.gtag?.('event', event, params)
+  if (GA_ID && event !== 'virtual_page_view') window.gtag?.('event', event, { ...params, send_to: GA_ID })
 }
 
+/** In-app page change: for Tag Manager only (GA4 counts page changes itself). */
 export function pageView(path: string) {
-  const p = { page_path: path, page_location: window.location.href, page_title: document.title }
-  if (GTM_ID) track('virtual_page_view', p)
-  else track('page_view', p)
+  track('virtual_page_view', { page_path: path, page_location: window.location.href, page_title: document.title })
 }
 
 /** GA4's item shape for one product or bag line. */

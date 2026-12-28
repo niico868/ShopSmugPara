@@ -134,7 +134,7 @@ export function Connection() {
 
       <Panel id="analytics" className="scroll-mt-24 space-y-2 p-4 text-sm text-cmd-ivory/85">
         <SectionTitle>Not connected yet</SectionTitle>
-        <Row title="Visits & conversion rate" body="Google Tag Manager (GTM-PRCB8WFB) is on every shop page and receives the buying steps (product views, add to bag, checkout, orders, WhatsApp taps). Add your GA4 tag inside Tag Manager to see them in Google Analytics; Command doesn't show those numbers yet." />
+        <Row title="Visits & conversion rate" body="Google Tag Manager (GTM-PRCB8WFB) is on every shop page and receives the buying steps (product views, add to bag, checkout, orders, WhatsApp taps). Google Analytics (G-LRHY5JW50Q) gets the visits and the same steps straight from the site; see them at analytics.google.com. Command doesn't show those numbers yet." />
         <Row title="Email / SMS sending" body="No sending service is connected, so messages open in your own WhatsApp or email. A service like Resend (free tier) would let Command send order emails itself." />
         <Row title="Stock counts" body="Tees are printed to order, so sizes are on or off rather than counted. Say if you want stock tracking for ready-made pieces." />
         <Row title="Phone push alerts" body="Alerts show while Command is open. Push to your phone when it's closed needs a push service set up." />
