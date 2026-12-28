@@ -4,15 +4,16 @@ import { ArrowRight, Brush, Instagram } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import { CHARACTER_CATEGORY } from '../lib/character'
 import type { Product } from '../lib/types'
-import { cx, money } from '../lib/format'
+import { cx } from '../lib/format'
 import { useSettings } from '../lib/settings'
 import { huntSpot } from '../lib/contraband'
 import { useReveal } from '../lib/reveal'
 import { sfx } from '../lib/feedback'
 import { COMMUNITY, CORE_MESSAGE, INSTAGRAM, TIKTOK, brandMark } from '../lib/brand'
 import { TikTokIcon } from '../components/icons'
-import { saleEnded } from '../components/SaleTimer'
 import { PhoneGrid } from '../components/phone/PhoneGrid'
+import { PhoneHeroStrip } from '../components/phone/PhoneHeroStrip'
+import { stripFrom } from '../lib/phoneStrip'
 import HeroBanner from '../components/HeroBanner'
 import { CODES, CommunityInvite, STEPS } from './Home'
 
@@ -35,7 +36,7 @@ export default function PhoneHome() {
   const list = products ?? []
   const cats = useMemo(() => ['All', ...new Set(list.map((p) => p.category))], [list])
   const shown = cat === 'All' ? list : list.filter((p) => p.category === cat)
-  const fromPrice = list.filter((p) => !saleEnded(p)).reduce((m, p) => Math.min(m, p.price), Infinity)
+  const strip = useMemo(() => stripFrom(settings.phone_strip), [settings.phone_strip])
   const community = settings.community_url || COMMUNITY
   // "Our story" in the phone menu links here as /#story; go there once the grid above it has its height.
   const { hash } = useLocation()
@@ -48,17 +49,11 @@ export default function PhoneHome() {
   return (
     <>
       <HeroBanner />
-      <section className="px-4 pt-5">
-        <div className="flex items-end justify-between gap-3">
-          <h1 {...huntSpot('home-arrivals')} className="font-poster text-3xl uppercase leading-none">The shop</h1>
-          <Link to="/shop" className="-my-3 py-3 text-[11px] font-semibold uppercase tracking-[.2em] text-ink-400">Search</Link>
-        </div>
-        {/* The offer in one line, so a first-time visitor knows what is sold and how buying works (audit ticket 13). */}
-        <p className="mt-2 text-[13px] leading-snug text-ink-400">
-          Heavyweight tees printed to order in Trinidad and Tobago{Number.isFinite(fromPrice) ? `, from ${money(fromPrice)}` : ''}. Delivery {money(settings.shipping_fee)}, pay by bank transfer.
-        </p>
+      {/* Three photos in place of the old heading and offer line (owner, 28 Dec 2026). */}
+      <PhoneHeroStrip strip={strip} products={products} />
+      <section className="px-4 pt-4">
         {cats.length > 2 && (
-          <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4">
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
             {cats.map((c) => (
               <button key={c} onClick={() => { if (c !== cat) sfx('select'); setCat(c) }} aria-pressed={c === cat}
                 className={cx('h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-semibold uppercase tracking-wider transition active:scale-95', c === cat ? 'bg-black text-white' : 'bg-ink-800 text-ink-200')}>{c}</button>
