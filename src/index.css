@@ -221,3 +221,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 .cmd-legacy .hover\:bg-black:hover { background-color: #E8DFD0 !important; color: #090909 !important; }
 .cmd-legacy .font-poster { color: #E8DFD0; }
 .cmd-legacy input, .cmd-legacy select, .cmd-legacy textarea { color: #E8DFD0 !important; background-color: #111 !important; }
+
+/* Phone layout (owner, 28 Dec 2026): swipe rows (card photos, category chips, brand codes) scroll without a bar. */
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

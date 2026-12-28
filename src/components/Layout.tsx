@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { READY_TIME } from '../lib/constants'
 import { pageView } from '../lib/analytics'
 import { Suspense, useEffect, useState } from 'react'
-import { ArrowUp, Instagram, Mail, Menu, Phone, ShoppingBag, X, Sparkles, User } from 'lucide-react'
+import { ArrowRight, ArrowUp, Instagram, Mail, Menu, Phone, ShoppingBag, X, Sparkles, User } from 'lucide-react'
 import { useAccount } from '../lib/auth'
 import { useCart, cartCount } from '../store/cart'
 import { useSettings } from '../lib/settings'
@@ -31,6 +31,16 @@ const HELP_LINKS = [
 // Footer links are 44px tall on phones (a comfortable tap), and tighten up from tablet size.
 const FOOT_LINK = 'block w-max py-1.5 hover:text-white md:py-1'
 const FOOT_CONTACT = 'flex w-max items-center gap-2 py-2 text-white/60 hover:text-white md:py-1.5'
+
+/** The phone menu: every part of the site, each with a short line on what it is. */
+const PHONE_MENU = [
+  { to: '/shop', label: 'Shop', note: 'Every design, ready to add to your bag' },
+  { to: '/design', label: 'Customs', note: 'Design your own tee, front and back' },
+  { to: '/character', label: 'SPxGTA', note: 'Character Tees: get yourself drawn on a tee' },
+  { to: '/#story', label: 'Our story', note: 'The brand codes and who we are' },
+  { to: '/track', label: 'Track my order', note: 'Follow each step with your order code' },
+  { to: '/faq', label: 'FAQ', note: 'Delivery, payment, sizes and returns' },
+]
 
 const links = [
   { to: '/shop', label: 'Shop' },
@@ -148,10 +158,30 @@ export default function Layout() {
           </div>
         </div>
         {menu && (
-          <nav className="border-t border-ink-800 px-4 py-3 md:hidden">
-            {links.map((l) => (
-              <NavLink key={l.to} to={l.to} className={cx('block rounded-xl px-3 py-3 font-medium hover:bg-ink-800', beacon && l.to === '/design' && 'beacon')}>{l.label}</NavLink>
-            ))}
+          // Phones: every section of the site in one menu, each with a line on what it is (owner, 28 Dec 2026).
+          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-800 bg-white px-4 pb-6 pt-2 md:hidden">
+            <ul>
+              {PHONE_MENU.map((l) => (
+                <li key={l.to} className="border-b border-ink-800">
+                  <NavLink to={l.to} onClick={() => setMenu(false)} className={({ isActive }) => cx('flex items-center justify-between gap-3 px-1 py-3.5', isActive && l.to !== '/#story' && 'text-acid', beacon && l.to === '/design' && 'beacon')}>
+                    <span>
+                      <span className="block font-poster text-xl uppercase leading-none tracking-wide">{l.label}</span>
+                      <span className="mt-1 block text-xs text-ink-400">{l.note}</span>
+                    </span>
+                    <ArrowRight size={16} className="shrink-0 text-ink-400" />
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5 grid gap-2">
+              <Link to={account ? '/account' : '/signin'} onClick={() => setMenu(false)} className="flex h-12 items-center justify-center gap-2 rounded-full border border-black text-sm font-semibold">
+                <User size={16} /> {account ? 'My account' : 'Sign in'}
+              </Link>
+              <a href={WHATSAPP_CHAT} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-bold text-black">
+                <WhatsAppIcon size={18} /> Chat on WhatsApp
+              </a>
+              <a href={settings.community_url || COMMUNITY} target="_blank" rel="noreferrer" className="py-2 text-center text-xs font-semibold uppercase tracking-[.18em] text-ink-400">Join the {COMMUNITY_NAME}</a>
+            </div>
           </nav>
         )}
       </header>

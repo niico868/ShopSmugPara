@@ -19,15 +19,17 @@ import { dropPhase } from '../lib/dropSchedule'
 import { ProductImg } from '../components/ProductImg'
 import HeroBanner from '../components/HeroBanner'
 import { GlowField } from '../components/GlowField'
+import { usePhone } from '../lib/usePhone'
+import PhoneHome from './PhoneHome'
 
-const STEPS: { t: string; d: ReactNode }[] = [
+export const STEPS: { t: string; d: ReactNode }[] = [
   { t: 'Pick a tee', d: 'Shop a drop, or choose a regular or oversized blank.' },
   { t: 'Make it yours', d: 'Add text and artwork, front and back.' },
   { t: 'We redesign and print', d: <>Your design is <em>elevated</em>, printed and {READY_TIME}.</> },
   { t: 'Track it live', d: 'Follow each step with your order code.' },
 ]
 
-const CODES = [
+export const CODES = [
   { t: 'Sovereignty', d: 'No handouts. No masters. No outside control.\nWe answer to who we rely on.' },
   { t: 'Risk', d: 'No Risk No Reward.\nRisk is the tax on freedom. We pay it willingly. Every time.' },
   { t: 'Purpose', d: 'Every move answers to something.\nOurs isn\u2019t random.' },
@@ -35,7 +37,12 @@ const CODES = [
 
 const FOLLOW = 'inline-flex items-center gap-2 border border-black px-6 py-3 text-xs font-semibold uppercase tracking-[.2em] transition hover:bg-black hover:text-white'
 
+/** Phones get the simpler, product-first home (owner, 28 Dec 2026); tablets and computers keep the full one. */
 export default function Home() {
+  return usePhone() ? <PhoneHome /> : <DesktopHome />
+}
+
+function DesktopHome() {
   const { settings } = useSettings()
   const [products, setProducts] = useState<Product[]>([])
   useEffect(() => { listProducts().then((all) => setProducts(all.filter((p) => p.category !== CHARACTER_CATEGORY))).catch(() => {}) }, [])
@@ -200,7 +207,7 @@ export default function Home() {
  * The community invite. Belonging first (the crew), then a reason to join now (first word on each
  * Wednesday cargo), then the cost of saying yes kept tiny (free, one tap, leave anytime).
  */
-function CommunityInvite({ href }: { href: string }) {
+export function CommunityInvite({ href }: { href: string }) {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-20">
       <div className="relative overflow-hidden bg-black px-6 py-10 text-white sm:px-12 sm:py-14">
