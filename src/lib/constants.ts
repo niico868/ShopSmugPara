@@ -79,7 +79,8 @@ export const DEPOSIT_NOTE = 'Every order needs a 50% deposit or full payment.'
 /** Where the shop banks: customers transfer here (owner fact). The account details live in Admin > Settings. */
 export const BANK_NAME = 'Republic Bank'
 /** Shown when a buyer picks "I will collect". */
-export const PICKUP_NOTE = 'We’ll message you on WhatsApp to arrange the pickup time and place.'
+// Pickup (audit ticket 17, owner 28 Dec 2026): the area is public; the exact address goes only to paid customers.
+export const PICKUP_NOTE = 'Collect from the Smug Para production facility in Trincity. We share the exact address once your order is paid, and arrange the time with you on WhatsApp.'
 /** Custom designs only (not shop drops like 11/11 FRTB). */
 /** Turnaround, the one wording used everywhere (owner fact: ready 2 to 5 work days after payment). */
 export const READY_TIME = 'ready 2 to 5 work days after payment'

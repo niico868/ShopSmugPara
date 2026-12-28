@@ -32,10 +32,13 @@ import { WHATSAPP } from '../lib/brand'
  * instead of showing the regular chart for it.
  */
 type Fit = 'regular' | 'oversized' | 'cropped'
-const GUIDES: Record<Fit, string[][] | null> = {
-  regular: [['S', '91', '71'], ['M', '97', '74'], ['L', '104', '76'], ['XL', '112', '79'], ['2XL', '120', '81'], ['3XL', '128', '84']],
-  oversized: null,
-  cropped: null,
+// Chest width and length in inches, measured with the tee laid flat (audit ticket 16, owner 28 Dec 2026).
+// Regular: the Shaka Wear chart the design studio already uses. Oversized: Shaka Wear's 7.5 oz Garment Dye Drop
+// Shoulder (SHGDD) chart, shakawear.com/pages/size-chart-garment-dye-drop-shoulder. Cropped: owner's own numbers.
+const GUIDES: Record<Fit, Record<string, [string, string]>> = {
+  regular: { S: ['18', '28'], M: ['20', '29'], L: ['22', '30'], XL: ['24', '31'], '2XL': ['26', '32'], '3XL': ['28', '33'] },
+  oversized: { XS: ['20 3/4', '25 3/4'], S: ['22 3/4', '26 3/4'], M: ['24 3/4', '27 1/4'], L: ['26 1/2', '29 1/4'], XL: ['28', '31 1/4'], '2XL': ['30', '31 1/4'] },
+  cropped: { XL: ['24', '22'] },
 }
 const FIT_NAME: Record<Fit, string> = { regular: 'Regular fit', oversized: 'Oversized fit', cropped: 'Cropped fit' }
 const fitOf = (p: P): Fit => {
@@ -191,15 +194,23 @@ export default function Product() {
               ))}
             </div>
             {needSize && <p role="alert" className="mt-2 text-sm font-semibold text-acid">Pick your size first. The size guide shows each size’s measurements.</p>}
-            {guide && (GUIDES[fitOf(p)] ? (
-              <table className="mt-4 w-full overflow-hidden rounded-xl text-sm">
-                <caption className="pb-2 text-left text-xs text-ink-400">{FIT_NAME[fitOf(p)]}, measured flat on the garment</caption>
-                <thead className="bg-ink-800 text-left text-ink-400"><tr><th className="p-2">Size</th><th className="p-2">Chest (cm)</th><th className="p-2">Length (cm)</th></tr></thead>
-                <tbody>{GUIDES[fitOf(p)]!.filter((r) => p.sizes.includes(r[0])).map((r) => <tr key={r[0]} className="border-t border-ink-800">{r.map((c, i) => <td key={i} className="p-2">{c}</td>)}</tr>)}</tbody>
-              </table>
-            ) : (
-              <p className="mt-4 rounded-xl bg-ink-800 p-3 text-sm text-ink-200">{FIT_NAME[fitOf(p)]} measurements are on their way. Tell us your usual size on <a href={WHATSAPP} target="_blank" rel="noreferrer" className="underline">WhatsApp</a> and we&rsquo;ll match it before you order.</p>
-            ))}
+            {guide && (() => {
+              const chart = GUIDES[fitOf(p)]
+              const known = p.sizes.filter((sz) => chart[sz])
+              const missing = p.sizes.filter((sz) => !chart[sz])
+              return <>
+                {known.length > 0 && (
+                  <table className="mt-4 w-full overflow-hidden rounded-xl text-sm">
+                    <caption className="pb-2 text-left text-xs text-ink-400">{FIT_NAME[fitOf(p)]}, in inches, measured with the tee laid flat</caption>
+                    <thead className="bg-ink-800 text-left text-ink-400"><tr><th className="p-2">Size</th><th className="p-2">Chest width</th><th className="p-2">Length</th></tr></thead>
+                    <tbody>{known.map((sz) => <tr key={sz} className="border-t border-ink-800"><td className="p-2">{sz}</td><td className="p-2">{chart[sz][0]}</td><td className="p-2">{chart[sz][1]}</td></tr>)}</tbody>
+                  </table>
+                )}
+                {missing.length > 0 && (
+                  <p className="mt-4 rounded-xl bg-ink-800 p-3 text-sm text-ink-200">{known.length ? `Measurements for ${missing.join(', ')} are on their way.` : `${FIT_NAME[fitOf(p)]} measurements are on their way.`} Tell us your usual size on <a href={WHATSAPP} target="_blank" rel="noreferrer" className="underline">WhatsApp</a> and we&rsquo;ll match it before you order.</p>
+                )}
+              </>
+            })()}
           </div>
 
           <div ref={buyRef} className="mt-8 flex gap-3">
@@ -216,7 +227,7 @@ export default function Product() {
           {/* What a buyer needs to know before paying, next to the button (audit ticket 14). */}
           <ul className="mt-6 space-y-2 text-sm text-ink-400">
             <li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-ink-400" /> Printed to order, {READY_TIME}.</li>
-            <li className="flex items-start gap-2"><Truck size={16} className="mt-0.5 shrink-0 text-ink-400" /> Delivery {money(settings.shipping_fee)}{settings.free_shipping_over > 0 ? `, free over ${money(settings.free_shipping_over)}` : ''}, or collect for free.</li>
+            <li className="flex items-start gap-2"><Truck size={16} className="mt-0.5 shrink-0 text-ink-400" /> Delivery {money(settings.shipping_fee)}{settings.free_shipping_over > 0 ? `, free over ${money(settings.free_shipping_over)}` : ''}, or collect free in Trincity.</li>
             <li className="flex items-start gap-2"><Landmark size={16} className="mt-0.5 shrink-0 text-ink-400" /> Pay by bank transfer: a 50% deposit or the full amount.</li>
             <li className="flex items-start gap-2"><RefreshCw size={16} className="mt-0.5 shrink-0 text-ink-400" /> <span>Wrong size? Tell us within 48 hours for another size or store credit. <Link to="/returns" className="underline hover:text-black">Return policy</Link></span></li>
           </ul>
