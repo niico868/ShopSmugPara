@@ -24,7 +24,7 @@ Read this first in every new chat so the owner doesn't have to explain the setup
 - Weekly drops ("cargo"): a new cargo lands every Wednesday at noon; each drop leaves the dock Wednesday 11:59pm; the run ends Christmas Eve (`src/lib/dropSchedule.ts`). Times are Trinidad time (UTC-4).
 - Archived drops (sale ended Nov to Dec 2026) get caution tape across their photos (`src/components/CautionTape.tsx`).
 - Phone layout (under 768px wide, `src/lib/usePhone.ts`): home opens straight on a 2-column product grid (`src/pages/PhoneHome.tsx`, `src/components/phone/`), each card with an Add button that opens a size sheet; lighter story below; the phone menu lists every section. Tablets and computers keep the full site. A card shows the design photo, plus a swipe to a model (worn) photo when one of the product's photos has "model" in its file name (`src/lib/modelPhoto.ts`), e.g. `/products/<slug>-model.jpg`.
-- Character Tees (nav label "SPxGTA", page `/character`): hoodies are switched off with `HOODIES_ON` in `src/lib/character.ts` (owner plans to re-add them). Apart from the nav label the owner chose, page copy never says GTA, "game" or Vice City.
+- Main Character Tees (nav label "Main Character", page `/character`, was SPxGTA until 28 Dec 2026): hoodies are switched off with `HOODIES_ON` in `src/lib/character.ts` (owner plans to re-add them). No GTA branding anywhere: never say GTA, Grand Theft, "game", Vice City or fan art. Mockups live in `public/products/main-character/`.
 - Contacts: WhatsApp https://wa.me/message/AOEKBZDXW2VOE1, phone 1-868-338-1386, community group https://chat.whatsapp.com/JtNEjq0gi4WHlFLU5mePNP. Tagline "Faith Rewards The Brave".
 
 ### How the owner likes to work

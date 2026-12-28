@@ -1,7 +1,8 @@
-// Character Tees: customers send photos and we draw them in Grand Theft inspired art, Smuggler World version.
+// Main Character Tees: customers send photos and we draw them into Smuggler World as an illustrated cover tee.
 // Two versions: a Solo portrait (just you, or you + 1 as a Duo) and a Team collage (3+ people).
 // Prices live on the products (supabase/2026-11-21-character-tees.sql); this file holds the rules and the brief.
-// Wording rule: never say GTA, "game" or Vice City. Say Grand Theft, world and Smug City.
+// Wording rule (owner, 28 Dec 2026): no GTA branding anywhere. Never say GTA, Grand Theft, "game", Vice City or
+// fan art. The art is Smug Para's own illustrated style: say Smuggler World, cover and main character.
 
 export type Mode = 'solo' | 'team'
 export type CharacterKind = 'solo' | 'duo' | 'team'
@@ -24,10 +25,10 @@ export const HOODIES_ON = false
 /** Duo (Me + 1) is off until the couple design is ready (owner, 23 Nov 2026). Flip to true to bring it back. */
 export const DUO_ON = false
 
-/** The owner's SPxGTA mockups (public/products/spxgta), shown instead of the database pictures. Both designs share the same back. */
+/** The owner's mockups (public/products/main-character), shown instead of the database pictures. Both designs share the same back. */
 type Tone = 'black' | 'white'
-const SPX = '/products/spxgta/'
-export const SPXGTA_PHOTOS: Record<Mode, Record<Tone, { front: string; back: string }>> = {
+const SPX = '/products/main-character/'
+export const COVER_PHOTOS: Record<Mode, Record<Tone, { front: string; back: string }>> = {
   solo: {
     black: { front: `${SPX}solo-black-front.jpg`, back: `${SPX}black-back.jpg` },
     white: { front: `${SPX}solo-white-front.jpg`, back: `${SPX}white-back.jpg` },
@@ -44,32 +45,39 @@ export const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL']
 
 export const ENVIRONMENTS = [
   { id: 'north-coast', label: 'North Coast bay', hint: 'Golden bay, turquoise water, green hills' },
-  { id: 'smugcity', label: 'Smug City sunset', hint: 'Pastel sunset over the Smug City waterfront' },
+  // The id stays 'smugcity' so older briefs still read; the scene itself is now the Port of Spain waterfront.
+  { id: 'smugcity', label: 'Port of Spain sunset', hint: 'Pastel sunset over the Port of Spain waterfront' },
   { id: 'custom', label: 'Custom environment', hint: 'Describe your own scene' },
 ] as const
 export type EnvironmentId = (typeof ENVIRONMENTS)[number]['id']
 
 /** One intro for the whole page: solo, duo and team all start from the same heading. */
-export const PAGE_INTRO = `Send your photos and get drawn in Grand Theft inspired art, Smuggler World version, printed on heavyweight tees${HOODIES_ON ? ' and hoodies' : ''}. Just you${DUO_ON ? ', you and a partner,' : ''} or your whole team in one collage.`
+export const PAGE_INTRO = `Send a selfie. We draw you into Smuggler World as a full illustrated cover, printed big on a heavyweight tee${HOODIES_ON ? ' or hoodie' : ''}. Just you${DUO_ON ? ', you and a partner,' : ''} or your whole crew in one collage.`
+
+/** Why it is safe to order: shown as three short lines under the intro, before the customer picks how to order. */
+export const PROOF_POINTS = ['Proof on WhatsApp in 48 hours', 'Two free tweaks. Nothing prints until you approve', 'Made in Trinidad and Tobago'] as const
+
+/** The moments people order these for: gives a crew a reason to order now. */
+export const OCCASIONS = ['Birthdays', 'Crew trips', 'Sports teams', 'Carnival sections', 'Graduations', 'Hike clubs'] as const
 
 /** The copy and artwork for each version of the page. */
 export const MODE_COPY: Record<Mode, { label: string; eyebrow: string; title: string; intro: string; steps: [string, string][] }> = {
   solo: {
     label: 'Solo portrait',
-    eyebrow: 'Smug City Character Tees',
-    title: 'Put yourself\nin the world',
-    intro: `Send a selfie and get yourself drawn in Grand Theft inspired art, Smuggler World version, printed on heavyweight tees${HOODIES_ON ? ' and hoodies' : ''}.`,
+    eyebrow: 'Main Character Tees',
+    title: 'Be the main\ncharacter',
+    intro: `Send a selfie and we draw you into Smuggler World, printed big on a heavyweight tee${HOODIES_ON ? ' or hoodie' : ''}.`,
     steps: [
       ['Send your photo.', 'One clear close-up: face the camera, daylight, no sunglasses, no filters.'],
-      ['We draw you.', 'Proof on WhatsApp within 48 hours of payment. Two free tweaks.'],
-      ['Approve and wear it.', `Printed on a heavyweight tee${HOODIES_ON ? ' or hoodie' : ''}, delivered or ready for pickup.`],
+      ['We draw you in.', 'Proof on WhatsApp within 48 hours of payment. Two free tweaks.'],
+      ['Approve, then we print.', `Printed on a heavyweight tee${HOODIES_ON ? ' or hoodie' : ''}, delivered or ready for pickup.`],
     ],
   },
   team: {
     label: 'Team collage',
-    eyebrow: 'Team Collage Tees',
+    eyebrow: 'Crew Cover Tees',
     title: 'Your crew. One cover.',
-    intro: 'Send team member photos. We make your vision come to life in Grand Theft art-style, Smuggler World version, within 48 hours.',
+    intro: 'Send everyone\'s photo. We put the whole crew on one illustrated cover, Smuggler World style, with a proof in 48 hours.',
     steps: [
       ['Break down your collage.', 'How many people, each alias and what they are doing in their panel.'],
       ['Send team member photos.', 'All in one go: a front close-up for each person, side face and full body optional.'],
@@ -119,11 +127,12 @@ export interface CharacterBrief {
 export const CONSENTS = {
   consent_people: 'I am the person in these photos, or I have permission from every person shown.',
   consent_age: 'Everyone shown is 18 or older, or I am their parent or guardian.',
-  consent_fan_art: 'I understand this is original fan-inspired artwork by Smug Para, not official artwork and not endorsed by any studio or publisher.',
+  // Field name kept so older briefs still read; it now records that the customer is fine with Smug Para's own art style.
+  consent_fan_art: 'I understand Smug Para draws the artwork in its own illustrated style and sends a proof before printing.',
 } as const
 export const ADS_CONSENT = 'Smug Para can show the finished design in ads and posts. (Optional)'
 /** The one tick box on the review screen: it covers all three CONSENTS above (owner, Nov 2026). */
-export const CONSENT_ALL = 'Everyone in these photos is 18+ (or I am their guardian) and agreed to be drawn. I understand this is original fan-inspired art by Smug Para, not official or endorsed by any studio.'
+export const CONSENT_ALL = 'Everyone in these photos is 18+ (or I am their guardian) and agreed to be drawn by Smug Para.'
 
 /** What every Character Tee price includes, shown with the price the whole way through the order. */
 export const PRICE_INCLUDES = 'Design, quality tee and print included'
