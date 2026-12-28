@@ -19,6 +19,9 @@ import { SaleCountdown, useSaleLeft } from '../components/SaleTimer'
 import { ProductImg } from '../components/ProductImg'
 import { CautionTape, isArchivedDrop } from '../components/CautionTape'
 import { applyPageMeta } from '../lib/usePageMeta'
+import { usePhone } from '../lib/usePhone'
+import { PhoneGrid } from '../components/phone/PhoneGrid'
+import { ProductPhoneGallery } from '../components/phone/ProductPhoneGallery'
 import { CHARACTER_CATEGORY } from '../lib/character'
 
 const GUIDE = [['S', '91', '71'], ['M', '97', '74'], ['L', '104', '76'], ['XL', '112', '79'], ['2XL', '120', '81'], ['3XL', '128', '84']]
@@ -44,6 +47,8 @@ export default function Product() {
   const [added, setAdded] = useState(false)
   const [needSize, setNeedSize] = useState(false)
   const { settings } = useSettings()
+  // Phones get the simpler, photo-first layout (owner, 28 Dec 2026); tablets and computers are unchanged.
+  const phone = usePhone()
   // The in-page Add to bag button; while it is off screen on a phone, a slim bar at the bottom carries it.
   const buyRef = useRef<HTMLDivElement>(null)
   const sizesRef = useRef<HTMLDivElement>(null)
@@ -107,9 +112,10 @@ export default function Product() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 md:py-10">
-      <button onClick={() => nav(-1)} className="-mt-3 mb-3 inline-flex items-center gap-2 py-3 text-sm text-ink-400 hover:text-black"><ArrowLeft size={16} /> Back</button>
-      <div className="grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-4 md:py-10">
+      <button onClick={() => nav(-1)} className="-mt-3 mb-1 inline-flex items-center gap-2 py-3 text-sm md:mb-3 text-ink-400 hover:text-black"><ArrowLeft size={16} /> Back</button>
+      <div className="grid gap-6 md:grid-cols-2 md:gap-10 [&>*]:min-w-0">
+        {phone ? <ProductPhoneGallery photos={photos} name={p.name} archived={isArchivedDrop(p)} /> : (
         <div>
           <div {...huntSpot('product-photo')} className="relative aspect-square border border-ink-800 bg-white">
             <ProductImg src={photos[shot]} alt={p.name} className="block h-full w-full animate-rise object-contain p-4" key={photos[shot]} />
@@ -125,6 +131,7 @@ export default function Product() {
             </div>
           )}
         </div>
+        )}
         <div className="[container-type:inline-size]">
           <p className="text-sm font-semibold uppercase tracking-widest text-acid">{p.category}</p>
           <h1 {...huntSpot('product-name')} className="mt-2 break-words font-poster leading-none [hyphens:none]" style={titleSize(p.name)}>{p.name}</h1>
@@ -164,9 +171,9 @@ export default function Product() {
               <p className="text-sm font-semibold">Size{size ? <span className="font-normal text-ink-400">: {size}</span> : ''}</p>
               <button {...huntSpot('product-size-guide')} onClick={() => setGuide(!guide)} className="-my-3.5 inline-flex items-center gap-1 py-3.5 text-xs text-ink-400 hover:text-black"><Ruler size={14} /> Size guide</button>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 max-md:grid max-md:grid-cols-4">
               {p.sizes.map((s) => (
-                <button key={s} onClick={() => { if (s !== size) sfx('select'); setSize(s); setNeedSize(false) }} aria-pressed={s === size} className={cx('h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold transition active:scale-95', s === size ? 'border-black bg-black text-white' : 'border-ink-700 hover:border-ink-400')}>{s}</button>
+                <button key={s} onClick={() => { if (s !== size) sfx('select'); setSize(s); setNeedSize(false) }} aria-pressed={s === size} className={cx('h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold transition active:scale-95 max-md:h-12', s === size ? 'border-black bg-black text-white' : 'border-ink-700 hover:border-ink-400')}>{s}</button>
               ))}
             </div>
             {needSize && <p role="alert" className="mt-2 text-sm font-semibold text-acid">Pick your size first. The size guide shows each size’s measurements.</p>}
@@ -215,9 +222,10 @@ export default function Product() {
         </div>, document.body,
       )}
       {more.length > 0 && (
-        <section className="mt-20">
-          <h2 className="mb-6 font-poster text-4xl">You might also like</h2>
-          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">{more.map((x) => <ProductCard key={x.id} product={x} />)}</div>
+        <section className="mt-14 md:mt-20">
+          <h2 className="mb-4 font-poster text-3xl md:mb-6 md:text-4xl">You might also like</h2>
+          {/* Phones: the same cards as the phone shop, each with its own Add button. */}
+          {phone ? <PhoneGrid products={more} /> : <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">{more.map((x) => <ProductCard key={x.id} product={x} />)}</div>}
         </section>
       )}
     </div>
