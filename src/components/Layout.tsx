@@ -93,6 +93,10 @@ function DesignTip({ onClose, align }: { onClose: () => void; align: 'center' | 
 
 export default function Layout() {
   const { items, setOpen } = useCart()
+  const bagOpen = useCart((st) => st.open)
+  // The top line stops while a pointer rests on it, and a tap pauses or restarts it (audit ticket 24).
+  const [hover, setHover] = useState(false)
+  const [held, setHeld] = useState(false)
   const { settings } = useSettings()
   const [menu, setMenu] = useState(false)
   const loc = useLocation()
@@ -110,8 +114,10 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="overflow-hidden bg-black py-2 text-[11px] font-semibold uppercase tracking-[.25em] text-white">
-        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
+      <div className="cursor-default overflow-hidden bg-black py-2 text-[11px] font-semibold uppercase tracking-[.25em] text-white"
+        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onClick={() => setHeld((h) => !h)}
+        title={held ? 'Tap to start the banner again' : 'Tap to pause the banner'}>
+        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap" style={{ animationPlayState: hover || held ? 'paused' : 'running' }}>
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="flex items-center gap-2"><Sparkles size={12} className="text-acid-light" />{i % 2 ? BRAND_LINE : topLine}</span>
           ))}
@@ -189,7 +195,8 @@ export default function Layout() {
 
       <TopProgress />
       <main key={loc.pathname} className="relative flex-1 animate-page"><Suspense fallback={<RouteProgress />}><Outlet /></Suspense></main>
-      <Pirogue />
+      {/* The boat stays off the pages where people are choosing and paying, and away from the open bag (audit ticket 19). */}
+      {!bagOpen && !/^\/(shop|checkout|order)(\/|$)/.test(loc.pathname) && <Pirogue />}
       <PointsFx />
       <HuntCoin />
 

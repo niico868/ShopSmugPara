@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, Clock, Landmark, Minus, Plus, RefreshCw, Ruler, Truck } from 'lucide-react'
@@ -44,10 +44,6 @@ const fitOf = (p: P): Fit => {
 }
 
 /** Shrinks the title with its column so the longest word (e.g. SOVEREIGNTY) fits on one line. The poster font runs about 0.9em per letter. */
-const titleSize = (name: string): CSSProperties => {
-  const longest = Math.max(4, ...name.split(/\s+/).map((w) => w.length))
-  return { fontSize: `min(3.75rem, ${(100 / longest).toFixed(2)}cqi)` }
-}
 
 export default function Product() {
   const { slug = '' } = useParams()
@@ -151,7 +147,8 @@ export default function Product() {
         )}
         <div className="[container-type:inline-size]">
           <p className="text-sm font-semibold uppercase tracking-widest text-acid">{p.category}</p>
-          <h1 {...huntSpot('product-name')} className="mt-2 break-words font-poster leading-none [hyphens:none]" style={titleSize(p.name)}>{p.name}</h1>
+          {/* The name in the clean sans, so it fits on two lines on a phone; Akira stays for one heading a page (audit ticket 21). */}
+          <h1 {...huntSpot('product-name')} className="mt-2 break-words text-[28px] font-bold leading-[1.1] tracking-tight md:text-4xl">{p.name}</h1>
           <p className="mt-3 text-2xl font-semibold">{money(p.price)}</p>
 
           {p.sale_ends_at && <SaleCountdown endsAt={p.sale_ends_at} className="mt-6" />}
