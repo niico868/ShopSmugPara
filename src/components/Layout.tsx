@@ -248,8 +248,7 @@ export default function Layout() {
           </div>
         </div>
         {/* The big name sits in the glow, like a signature at the bottom of the page. */}
-        {/* Phones: clear space above the arched name, so its letters never sit on the contact links (audit ticket 18). */}
-        <div {...depth(-5)} className="px-4 pt-14 md:pt-0"><div {...phase(13)}><ArchWordmark /></div></div>
+        <div {...depth(-5)} className="px-4"><div {...phase(13)}><ArchWordmark /></div></div>
         <p {...phase(14)} className="relative pb-4 pt-2 text-center text-xs text-white/70 md:py-5">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
       </RiseFooter>
 
