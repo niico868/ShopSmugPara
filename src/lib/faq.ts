@@ -609,7 +609,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
         {
           id: 'pirogue-missing',
           q: 'I haven’t seen the boat. Where is it?',
-          a: ['It sets off at irregular times, usually every minute or two and sometimes three or four, so give it a moment. It crosses over whatever page you’re on.'],
+          a: ['It sets off at irregular times, usually every minute or two and sometimes three or four, so give it a moment. It crosses over most pages, but not the shop, product pages or checkout, and not while your bag is open, so it never gets in the way of an order.'],
           tags: 'cant find not showing missing boat',
         },
       ],
