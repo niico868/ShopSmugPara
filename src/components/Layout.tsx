@@ -159,7 +159,7 @@ export default function Layout() {
         </div>
         {menu && (
           // Phones: every section of the site in one menu, each with a line on what it is (owner, 28 Dec 2026).
-          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-800 px-4 pb-6 pt-2 md:hidden">
+          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-800 bg-white px-4 pb-6 pt-2 md:hidden">
             <ul>
               {PHONE_MENU.map((l) => (
                 <li key={l.to} className="border-b border-ink-800">
