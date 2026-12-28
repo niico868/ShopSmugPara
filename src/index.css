@@ -158,6 +158,17 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
    settles sharp. Pieces wait hidden only once the script has armed the footer, so they never stay invisible. */
 .rise-footer.is-armed:not(.is-in) [data-phase] { opacity: 0; }
 .rise-footer.is-in [data-phase] { animation: phase-in 1.05s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 75ms + 120ms); }
+.rise-footer.is-settled [data-phase] { animation: none; }
+/* Fit to the screen on computers (lib/useFooterFit sets --fit-h and --wm-h): the footer fills the space under the
+   header, the columns sit on top of the wordmark (the spacer takes any spare room above them), and the wordmark takes
+   the height that's left. */
+@media (min-width: 768px) {
+  .footer-fit { display: flex; flex-direction: column; min-height: var(--fit-h, auto); }
+  .footer-fit__space { flex: 1 1 auto; }
+  /* The columns now sit lower, over the bright part of the glow: a soft dark halo keeps the coral words readable. */
+  .footer-fit [data-fit-cols] { text-shadow: 0 1px 14px rgba(8, 4, 3, .55); }
+  .footer-fit .footer-wordmark { height: var(--wm-h, auto); width: calc(var(--wm-h, 238px) / .17); max-width: 100%; }
+}
 @keyframes phase-in {
   0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(1.06, 1.8); clip-path: inset(49% -20% 49% -20%); filter: blur(10px) drop-shadow(-7px 0 0 rgba(243, 73, 73, .95)) drop-shadow(7px 0 0 rgba(199, 92, 56, .95)); }
   30% { opacity: .8; transform: translate3d(0, 0, 0) scale(1.02, 1.08); clip-path: inset(0 -20% 0 -20%); filter: blur(4px) drop-shadow(-4px 0 0 rgba(243, 73, 73, .7)) drop-shadow(4px 0 0 rgba(199, 92, 56, .7)); }

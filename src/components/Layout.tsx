@@ -20,6 +20,7 @@ import { SoundToggle } from './Intro'
 import { TikTokIcon, WhatsAppIcon } from './icons'
 import { BRAND_LINE, COMMUNITY, COMMUNITY_NAME, EMAIL, EMAIL_HREF, INSTAGRAM, PHONE, PHONE_HREF, TAGLINE, TIKTOK, WHATSAPP_CHAT } from '../lib/brand'
 import { usePageMeta } from '../lib/usePageMeta'
+import { useFooterFit } from '../lib/useFooterFit'
 import { RouteProgress, SfxToggle, Tick, TopProgress } from './Feedback'
 
 const HELP_LINKS = [
@@ -202,58 +203,90 @@ export default function Layout() {
 
       {/* Rises into place as you scroll down; pieces teleport in; the glow follows the mouse (components/RiseFooter). */}
       <RiseFooter className="mt-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 pb-4 pt-10 md:grid-cols-4 md:gap-8 md:pb-10 md:pt-14">
-          <div {...depth(3)} className="col-span-2 md:col-span-1">
-            {/* Phones: the sound switch and the treasure map sit as two icons to the right of the logo. */}
-            <div className="flex items-center justify-between gap-3">
-              <div {...phase(0)} className="w-max"><Logo light /></div>
-              <div {...phase(1)} className="flex items-center gap-2 md:hidden">
-                <SfxToggle compact className="grid h-11 !w-11 place-items-center rounded-full text-white/80 ring-1 ring-white/20 hover:text-white" />
-                <TreasureMap compact />
-              </div>
-            </div>
-            <p {...phase(1)} className="mt-3 max-w-xs text-sm text-white/60">Streetwear for the bold, from Smuggler&rsquo;s Paradise in Trinidad and Tobago. Custom designs made to order, {READY_TIME}.</p>
-            <p {...huntSpot('footer-tagline')} {...phase(2)} className="mt-4 w-max max-w-full font-pirate text-2xl text-white">{TAGLINE}</p>
-          </div>
-          <div {...depth(5)} className="text-sm">
-            <p {...phase(2)} className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Shop</p>
-            <ul className="text-white/60">
-              {links.filter((l) => l.to !== '/faq').map((l, i) => <li key={l.to} {...phase(3 + i)}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
-            </ul>
-          </div>
-          <div {...depth(7)} className="text-sm">
-            <p {...phase(3)} className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Help</p>
-            <ul className="text-white/60">
-              {HELP_LINKS.map((l, i) => <li key={l.to} {...phase(4 + i)}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
-            </ul>
-          </div>
-          <div {...depth(9)} className="col-span-2 text-sm md:col-span-1">
-            <p {...phase(4)} className="mb-2 hidden text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:block">Get in touch</p>
-            <div {...phase(5)} className="w-max">
-              <a {...huntSpot('footer-whatsapp')} href={WHATSAPP_CHAT} target="_blank" rel="noreferrer"
-                className="mb-1 inline-flex items-center gap-2 rounded-full bg-[#25D366] md:my-2 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-white">
-                <WhatsAppIcon size={18} /> Chat on WhatsApp
-              </a>
-            </div>
-            <a {...phase(6)} className={FOOT_CONTACT} href={PHONE_HREF}><Phone size={16} /> {PHONE}</a>
-            <a {...phase(7)} className={cx(FOOT_CONTACT, 'max-w-full break-all')} href={EMAIL_HREF}><Mail size={16} className="shrink-0" /> {EMAIL}</a>
-            <a {...huntSpot('footer-instagram')} {...phase(8)} className={FOOT_CONTACT} href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram @smugglerparadise</a>
-            <a {...phase(9)} className={FOOT_CONTACT} href={TIKTOK} target="_blank" rel="noreferrer"><TikTokIcon size={16} /> TikTok @smugglerparadise</a>
-            <a {...phase(10)} href={settings.community_url || COMMUNITY} target="_blank" rel="noreferrer"
-              className="mt-1 flex w-max max-w-full items-center gap-2 py-2 font-semibold text-white underline md:mt-3 md:text-acid-light decoration-2 underline-offset-4 hover:text-white">
-              <WhatsAppIcon size={16} /> Join the {COMMUNITY_NAME} &rarr;
-            </a>
-            <div {...phase(11)} className="max-md:hidden"><SfxToggle className="mt-3 text-white/60 hover:text-white" /></div>
-            {/* The daily Contraband hunt lives here, so it's on every page without crowding the homepage hero. */}
-            <div {...phase(12)} className="max-md:hidden"><TreasureMap className="mt-5" /></div>
-          </div>
-        </div>
-        {/* The big name sits in the glow, like a signature at the bottom of the page. */}
-        <div {...depth(-5)} className="px-4"><div {...phase(13)}><ArchWordmark /></div></div>
-        <p {...phase(14)} className="relative pb-4 pt-2 text-center text-xs text-white/70 md:py-5">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
+        <FooterBody />
       </RiseFooter>
 
       <CartDrawer />
+    </div>
+  )
+}
+
+/**
+ * What's inside the footer. On computers it fits the screen (lib/useFooterFit): the columns sit on top of the big
+ * wordmark and drop into the free space above it, the wordmark takes whatever height is left, and on short windows
+ * the "Get in touch" column hands Instagram, TikTok, the sound switch and the treasure map to the Shop and Help
+ * columns, gliding them across. `data-flip` names every piece that glides; `data-move` is the column a piece moves to.
+ * Phones keep the stacked footer.
+ */
+function FooterBody() {
+  const { settings } = useSettings()
+  const { ref, compact } = useFooterFit()
+
+  // The pieces that change column. In the "Get in touch" column normally; under Shop (1) or Help (2) when compact.
+  const moving = [
+    { key: 'instagram', to: 1, first: true, node: <a {...huntSpot('footer-instagram')} {...phase(8)} className={FOOT_CONTACT} href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram @smugglerparadise</a> },
+    { key: 'tiktok', to: 1, node: <a {...phase(9)} className={FOOT_CONTACT} href={TIKTOK} target="_blank" rel="noreferrer"><TikTokIcon size={16} /> TikTok @smugglerparadise</a> },
+    { key: 'sound', to: 2, first: true, hide: true, node: <div {...phase(11)}><SfxToggle className={cx('text-white/60 hover:text-white', !compact && 'mt-3')} /></div> },
+    // The daily Contraband hunt lives here, so it's on every page without crowding the homepage hero.
+    { key: 'treasure', to: 2, hide: true, node: <div {...phase(12)}><TreasureMap className="mt-5" /></div> },
+  ]
+  const piece = (m: (typeof moving)[number], here: boolean) => (
+    <div key={m.key} data-flip={m.key} data-move={m.to} data-move-first={m.first ? '' : undefined}
+      className={cx('flow-root', m.hide && 'max-md:hidden', here && m.first && 'pt-3')}>{m.node}</div>
+  )
+  const movedTo = (col: number) => compact ? moving.filter((m) => m.to === col).map((m) => piece(m, true)) : null
+
+  return (
+    <div ref={ref} className="footer-fit">
+      <div aria-hidden className="footer-fit__space" />
+      <div data-fit-cols className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 pb-4 pt-10 md:grid-cols-4 md:items-end md:gap-8 md:pb-[clamp(1.25rem,4.5vh,3rem)] md:pt-[clamp(1.25rem,5vh,3.5rem)]">
+        <div data-fit-col {...depth(3)} className="col-span-2 md:col-span-1">
+          {/* Phones: the sound switch and the treasure map sit as two icons to the right of the logo. */}
+          <div className="flex items-center justify-between gap-3">
+            <div {...phase(0)} data-flip="logo" className="w-max"><Logo light /></div>
+            <div {...phase(1)} className="flex items-center gap-2 md:hidden">
+              <SfxToggle compact className="grid h-11 !w-11 place-items-center rounded-full text-white/80 ring-1 ring-white/20 hover:text-white" />
+              <TreasureMap compact />
+            </div>
+          </div>
+          <p {...phase(1)} data-flip="blurb" className="mt-3 max-w-xs text-sm text-white/60">Streetwear for the bold, from Smuggler&rsquo;s Paradise in Trinidad and Tobago. Custom designs made to order, {READY_TIME}.</p>
+          <p {...huntSpot('footer-tagline')} {...phase(2)} data-flip="tagline" className="mt-4 w-max max-w-full font-pirate text-2xl text-white">{TAGLINE}</p>
+        </div>
+        <div data-fit-col {...depth(5)} className="text-sm">
+          <p {...phase(2)} data-flip="shop" className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Shop</p>
+          <ul className="text-white/60">
+            {links.filter((l) => l.to !== '/faq').map((l, i) => <li key={l.to} {...phase(3 + i)} data-flip={`shop-${l.to}`}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
+          </ul>
+          {movedTo(1)}
+        </div>
+        <div data-fit-col {...depth(7)} className="text-sm">
+          <p {...phase(3)} data-flip="help" className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Help</p>
+          <ul className="text-white/60">
+            {HELP_LINKS.map((l, i) => <li key={l.to} {...phase(4 + i)} data-flip={`help-${l.to}`}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
+          </ul>
+          {movedTo(2)}
+        </div>
+        <div data-fit-col {...depth(9)} className="col-span-2 text-sm md:col-span-1">
+          <p {...phase(4)} data-flip="touch" className="mb-2 hidden text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:block">Get in touch</p>
+          <div {...phase(5)} data-flip="whatsapp" className="w-max">
+            <a {...huntSpot('footer-whatsapp')} href={WHATSAPP_CHAT} target="_blank" rel="noreferrer"
+              className="mb-1 inline-flex items-center gap-2 rounded-full bg-[#25D366] md:my-2 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-white">
+              <WhatsAppIcon size={18} /> Chat on WhatsApp
+            </a>
+          </div>
+          <a {...phase(6)} data-flip="phone" className={FOOT_CONTACT} href={PHONE_HREF}><Phone size={16} /> {PHONE}</a>
+          <a {...phase(7)} data-flip="email" className={cx(FOOT_CONTACT, 'max-w-full break-all')} href={EMAIL_HREF}><Mail size={16} className="shrink-0" /> {EMAIL}</a>
+          {!compact && moving.slice(0, 2).map((m) => piece(m, false))}
+          <a {...phase(10)} data-flip="community" href={settings.community_url || COMMUNITY} target="_blank" rel="noreferrer"
+            className="mt-1 flex w-max max-w-full items-center gap-2 py-2 font-semibold text-white underline md:mt-3 md:text-acid-light decoration-2 underline-offset-4 hover:text-white">
+            <WhatsAppIcon size={16} /> Join the {COMMUNITY_NAME} &rarr;
+          </a>
+          {!compact && moving.slice(2).map((m) => piece(m, false))}
+        </div>
+      </div>
+      {/* The big name sits in the glow, like a signature at the bottom of the page. */}
+      <div data-fit-word {...depth(-5)} className="px-4"><div {...phase(13)}><ArchWordmark /></div></div>
+      <p data-fit-foot {...phase(14)} className="relative pb-4 pt-2 text-center text-xs text-white/70 md:py-[clamp(.75rem,2.2vh,1.25rem)]">© {new Date().getFullYear()} {settings.store_name}. All rights reserved.{DEMO && ' · Demo mode: data stays in this browser'}</p>
     </div>
   )
 }

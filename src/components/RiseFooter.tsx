@@ -18,6 +18,15 @@ export function RiseFooter({ children, className }: { children: ReactNode; class
   const power = useRef(0)
   const [armed, setArmed] = useState(false)
   const [landed, setLanded] = useState(false)
+  const [settled, setSettled] = useState(false)
+
+  // Once every piece has teleported in, switch the entrance off, so a piece that moves to another column on a short
+  // window (lib/useFooterFit) glides there instead of beaming in again.
+  useEffect(() => {
+    if (!landed) return
+    const t = window.setTimeout(() => setSettled(true), 2800)
+    return () => window.clearTimeout(t)
+  }, [landed])
 
   useEffect(() => {
     const el = ref.current
@@ -93,22 +102,25 @@ export function RiseFooter({ children, className }: { children: ReactNode; class
       wake()
     }
     const onLeave = () => { target.on = false; wake() }
+    const onRelayout = () => { rects = null }
 
     measure()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+    window.addEventListener('footer:relayout', onRelayout)
     el.addEventListener('pointermove', onMove, { passive: true })
     el.addEventListener('pointerdown', onMove, { passive: true })
     el.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(scrollRaf); cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll)
+      window.removeEventListener('footer:relayout', onRelayout)
       el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerdown', onMove); el.removeEventListener('pointerleave', onLeave)
     }
   }, [])
 
   return (
-    <footer ref={ref} className={cx('rise-footer relative isolate overflow-hidden bg-black text-white', armed && 'is-armed', landed && 'is-in', className)}>
+    <footer ref={ref} className={cx('rise-footer relative isolate overflow-hidden bg-black text-white', armed && 'is-armed', landed && 'is-in', settled && 'is-settled', className)}>
       <div aria-hidden className="glow-fallback-footer pointer-events-none absolute inset-0 -z-10">
         <GlowField mode="footer" pointerTarget={ref} powerRef={power} />
       </div>
