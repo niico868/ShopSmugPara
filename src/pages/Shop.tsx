@@ -9,11 +9,14 @@ import { huntSpot } from '../lib/contraband'
 import { sfx } from '../lib/feedback'
 
 import { CHARACTER_CATEGORY } from '../lib/character'
+import { usePhone } from '../lib/usePhone'
+import { PhoneGrid } from '../components/phone/PhoneGrid'
 export default function Shop() {
   const [products, setProducts] = useState<Product[] | null>(null)
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('All')
   const [sort, setSort] = useState('new')
+  const phone = usePhone()
   // Character Tees sell on their own page (/character), where customers add their photos.
   useEffect(() => { listProducts().then((all) => setProducts(all.filter((p) => p.category !== CHARACTER_CATEGORY))).catch(() => setProducts([])) }, [])
 
@@ -27,8 +30,8 @@ export default function Shop() {
   }, [products, q, cat, sort])
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12">
-      <h1 {...huntSpot('shop-title')} className="w-max max-w-full font-poster text-6xl">The shop</h1>
+    <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 md:py-12">
+      <h1 {...huntSpot('shop-title')} className="w-max max-w-full font-poster text-4xl md:text-6xl">The shop</h1>
       <p className="mt-2 text-ink-400">{products?.length ?? 0} designs, printed to order.</p>
       <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center">
         <div {...huntSpot('shop-search')} className="relative flex-1">
@@ -47,10 +50,10 @@ export default function Shop() {
           <option value="name">Name</option>
         </Select>
       </div>
-      <div className="mt-10">
+      <div className="mt-6 md:mt-10">
         {!products ? <PageLoader /> : shown.length === 0 ? <Empty title="No designs match">Try another search or category.</Empty> : (
-          // Grouped by tee colour (owner, 2 Dec 2026); the sort applies inside each colour.
-          <ColourGroups products={shown} />
+          // Phones: one simple grid with Add buttons (owner, 28 Dec 2026). Computers: grouped by tee colour (owner, 2 Dec 2026); the sort applies inside each colour.
+          phone ? <PhoneGrid products={shown} /> : <ColourGroups products={shown} />
         )}
       </div>
     </div>
