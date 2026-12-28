@@ -155,9 +155,9 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
       items: [
         {
           id: 'design-signin',
-          q: 'Why do I need to sign in to design?',
+          q: 'Do I need to sign in to design?',
           a: [
-            'Signing in keeps your work safe: saved designs, share links and proofs all live in your account, so you can pick up on any device. It takes a few seconds with Google or an emailed sign-in link, and there’s no password. See [Account and sign-in](#cat-account).',
+            'No. Anyone can design a tee and add it to the bag. Sign in only to save a design or make a share link, so you can pick up on any device. It takes a few seconds with Google or an emailed sign-in link, and there’s no password. See [Account and sign-in](#cat-account).',
           ],
           tags: 'login log in account required',
         },

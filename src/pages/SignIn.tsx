@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { Mail } from 'lucide-react'
 import { AUTH_ERROR, signInWithEmail, signInWithGoogle, useAccount } from '../lib/auth'
 import { DEMO } from '../lib/supabase'
@@ -45,10 +45,15 @@ export default function SignIn() {
         </>
       ) : (
         <>
-          <p className="text-xs font-semibold uppercase tracking-[.3em] text-acid">Design studio</p>
-          <h1 className="mt-2 font-poster text-4xl uppercase leading-none">Sign in to design</h1>
-          <p className="mt-3 text-sm text-ink-200">Pick a regular or oversized tee, add your artwork and text front and back, and see it on the tee as you build. We review it, send you a proof, then print it.</p>
-          <p className="mt-3 text-sm text-ink-400">Your designs and orders are saved to your account. No password needed.</p>
+          {next.startsWith('/design') ? <>
+            <p className="text-xs font-semibold uppercase tracking-[.3em] text-acid">Design studio</p>
+            <h1 className="mt-2 font-poster text-4xl uppercase leading-none">Sign in to save your design</h1>
+            <p className="mt-3 text-sm text-ink-200">Saved designs and share links live in your account, so you can pick up on any device. Your design stays in this browser while you sign in.</p>
+            <p className="mt-3 text-sm text-ink-400">No password needed. You don&rsquo;t need an account to order: <Link to={next} className="underline">go back to the studio</Link>.</p>
+          </> : <>
+            <h1 className="font-poster text-4xl uppercase leading-none">Sign in</h1>
+            <p className="mt-3 text-sm text-ink-400">Your saved designs, orders and rewards live in your account. No password needed.</p>
+          </>}
         </>
       )}
       {AUTH_ERROR && <p role="alert" className="mt-4 rounded-lg border border-flame/40 bg-flame/10 p-3 text-sm text-flame">Sign-in didn't finish: {AUTH_ERROR}</p>}

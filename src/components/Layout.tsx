@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { READY_TIME } from '../lib/constants'
 import { pageView } from '../lib/analytics'
+import { maybeLoadPush } from '../lib/push'
 import { Suspense, useEffect, useState } from 'react'
 import { ArrowRight, ArrowUp, Instagram, Mail, Menu, Phone, ShoppingBag, X, Sparkles, User } from 'lucide-react'
 import { useAccount } from '../lib/auth'
@@ -103,7 +104,7 @@ export default function Layout() {
   // Some pages swap the moving top bar for their own line (owner, 23 Nov 2026).
   const topLine = loc.pathname.startsWith('/character') ? 'Place your order. It only takes 5 minutes if your pictures are ready.' : settings.announcement || TAGLINE
   const count = cartCount(items)
-  useEffect(() => { pageView(loc.pathname) }, [loc.pathname])
+  useEffect(() => { pageView(loc.pathname); maybeLoadPush(loc.pathname, useCart.getState().open) }, [loc.pathname])
   const { account, ready } = useAccount()
   useEffect(() => { if (ready) syncPoints(!!account) }, [ready, account?.id])
 

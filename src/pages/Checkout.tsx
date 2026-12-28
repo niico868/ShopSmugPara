@@ -20,6 +20,7 @@ import { CheckoutPhoneBar } from '../components/phone/CheckoutPhoneBar'
 import { usePhone } from '../lib/usePhone'
 import { nudge, sfx } from '../lib/feedback'
 import { gaItem, track } from '../lib/analytics'
+import { markOrdered } from '../lib/push'
 
 export default function Checkout() {
   const { items, clear } = useCart()
@@ -91,6 +92,7 @@ export default function Checkout() {
     try {
       const placed = items.map((i) => gaItem({ id: i.product_id ?? i.kind, name: i.name, price: i.unit_price, qty: i.qty, variant: `${i.color} · ${i.size}` }))
       const { code } = await placeOrder({ ...f, email: f.email.trim().toLowerCase(), items, use_credit: credit, reward_code: rewardCode?.code, promo_code: promoTaken ? promo?.code : undefined }, settings)
+      markOrdered()
       track('purchase', { transaction_id: code, currency: 'TTD', value: total, shipping, payment_type: f.payment_method, items: placed })
       sfx('success')
       clear()
