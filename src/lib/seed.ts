@@ -193,7 +193,7 @@ export const seedProducts = (): Product[] => [
       { id: "white", style: "Regular tee", color: "White / blue print", swatch: "#FFFFFF", print: "#4F7FC0", images: ["/products/dead-run-white-back.jpg", "/products/dead-run-white-front.jpg"] },
     ],
   },
-  // Character Tees (sold on /character only; supabase/2026-11-21-character-tees.sql adds them live).
+  // Main Character Tees (sold on /character only; supabase/2026-11-21-character-tees.sql adds them live).
   ...([
     ['character-solo', 'Character Tee', 350, '/products/character-solo.jpg'],
     ['character-solo-hoodie', 'Character Hoodie', 450, '/products/character-solo.jpg'],
@@ -203,7 +203,7 @@ export const seedProducts = (): Product[] => [
     ['character-team-hoodie', 'Team Character Hoodie', 400, '/products/character-team.jpg'],
     ['character-team-6', 'Team Character Tee (6+)', 280, '/products/character-team.jpg'],
   ] as const).map(([slug, name, price, image]) => ({
-    ...p(slug, name, price, 'Character', slug.endsWith('hoodie') ? ['#111111'] : ['#111111', '#FFFFFF'], image, 'Grand Theft inspired art, Smuggler World version.'),
+    ...p(slug, name, price, 'Character', slug.endsWith('hoodie') ? ['#111111'] : ['#111111', '#FFFFFF'], image, 'You, drawn into Smuggler World as an illustrated cover.'),
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
   })),
 ]

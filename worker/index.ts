@@ -265,6 +265,10 @@ export default {
       // 301 for page visits; 308 keeps the method and body for anything else (e.g. a POST from an old open tab).
       return Response.redirect(`${HOME}${url.pathname}${url.search}`, req.method === 'GET' || req.method === 'HEAD' ? 301 : 308)
     }
+    // The Main Character mockups moved from /products/spxgta/ (28 Dec 2026). Bags saved before then still point there.
+    if (url.pathname.startsWith('/products/spxgta/')) {
+      return Response.redirect(`${url.origin}/products/main-character/${url.pathname.slice('/products/spxgta/'.length)}`, 301)
+    }
     if (url.pathname === '/api/ai-art') {
       return req.method === 'POST' ? aiArt(req, env, url.origin) : json({ error: 'Use POST.' }, 405)
     }

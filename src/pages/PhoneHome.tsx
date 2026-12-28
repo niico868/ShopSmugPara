@@ -111,10 +111,10 @@ export default function PhoneHome() {
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold"><Brush size={16} /> Design your own <ArrowRight size={14} /></span>
           </Link>
           <Link to="/character" className="block bg-black p-6 text-white active:scale-[.99]">
-            <p className="text-[11px] font-semibold uppercase tracking-[.3em] text-acid-light">SPxGTA</p>
-            <p className="mt-2 font-poster text-2xl uppercase leading-none">Put yourself in the world</p>
-            <p className="mt-2 text-sm text-white/60">Send a selfie and we draw you as a Smug City character, printed on a heavyweight tee.</p>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">See Character Tees <ArrowRight size={14} /></span>
+            <p className="text-[11px] font-semibold uppercase tracking-[.3em] text-acid-light">Main Character</p>
+            <p className="mt-2 font-poster text-2xl uppercase leading-none">Be the main character</p>
+            <p className="mt-2 text-sm text-white/60">Send a selfie. We draw you into Smuggler World, printed big on a heavyweight tee. Proof in 48 hours.</p>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">Get drawn in <ArrowRight size={14} /></span>
           </Link>
         </div>
       </Rise>

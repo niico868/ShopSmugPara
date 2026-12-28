@@ -38,7 +38,7 @@ const FOOT_CONTACT = 'flex w-max items-center gap-2 py-2 text-white/60 hover:tex
 const PHONE_MENU = [
   { to: '/shop', label: 'Shop', note: 'Every design, ready to add to your bag' },
   { to: '/design', label: 'Customs', note: 'Design your own tee, front and back' },
-  { to: '/character', label: 'SPxGTA', note: 'Character Tees: get yourself drawn on a tee' },
+  { to: '/character', label: 'Main Character', note: 'Get drawn into Smuggler World on a tee' },
   { to: '/#story', label: 'Our story', note: 'The brand codes and who we are' },
   { to: '/track', label: 'Track my order', note: 'Follow each step with your order code' },
   { to: '/faq', label: 'FAQ', note: 'Delivery, payment, sizes and returns' },
@@ -46,7 +46,7 @@ const PHONE_MENU = [
 
 const links = [
   { to: '/shop', label: 'Shop' },
-  { to: '/character', label: 'SPxGTA' },
+  { to: '/character', label: 'Main Character' },
   { to: '/design', label: 'Customs' },
   { to: '/track', label: 'Track' },
   { to: '/faq', label: 'FAQ' },
@@ -196,8 +196,8 @@ export default function Layout() {
 
       <TopProgress />
       <main key={loc.pathname} className="relative flex-1 animate-page"><Suspense fallback={<RouteProgress />}><Outlet /></Suspense></main>
-      {/* The boat stays off the pages where people are choosing and paying, and away from the open bag (audit ticket 19). */}
-      {!bagOpen && !/^\/(shop|checkout|order)(\/|$)/.test(loc.pathname) && <Pirogue />}
+      {/* The boat stays off the pages where people are choosing and paying (Main Character included: it sat over the text), and away from the open bag (audit ticket 19). */}
+      {!bagOpen && !/^\/(shop|checkout|order|character)(\/|$)/.test(loc.pathname) && <Pirogue />}
       <PointsFx />
       <HuntCoin />
 

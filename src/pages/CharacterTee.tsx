@@ -14,7 +14,7 @@ import { useCart } from '../store/cart'
 import { toast } from '../components/Toast'
 import { sfx } from '../lib/feedback'
 import {
-  CONSENT_ALL, CREW_LINE, DUO_ON, ENVIRONMENTS, GARMENTS, PAGE_INTRO, PHOTO_SLOTS, PRICE_INCLUDES, SPXGTA_PHOTOS, HOODIE_EXTRA, MODE_COPY, SIZES,
+  CONSENT_ALL, CREW_LINE, DUO_ON, ENVIRONMENTS, GARMENTS, OCCASIONS, PAGE_INTRO, PROOF_POINTS, PHOTO_SLOTS, PRICE_INCLUDES, COVER_PHOTOS, HOODIE_EXTRA, MODE_COPY, SIZES,
   TEAM_BIG_PEOPLE, TEAM_BIG_SLUG, TEAM_MAX_PEOPLE, TEAM_MIN_PEOPLE,
   blankPerson, characterSlug, personGaps, shrinkPhoto,
   type CharacterBrief, type CharacterKind, type EnvironmentId, type Garment, type Mode, type Person, type PhotoSlot,
@@ -74,7 +74,7 @@ export default function CharacterTee() {
     .map((slug) => products?.[slug]).find((p) => p?.image_url)
   const pictureFor = (p: Product | undefined) => (p && color === '#FFFFFF' && garment === 'tee' && p.images?.[0]) || p?.image_url || ''
   const tone = color === '#FFFFFF' ? 'white' : 'black'
-  const heroImage = garment === 'tee' ? SPXGTA_PHOTOS[mode][tone][side] : pictureFor(hero)
+  const heroImage = garment === 'tee' ? COVER_PHOTOS[mode][tone][side] : pictureFor(hero)
   const copy = MODE_COPY[mode]
   const unit = product?.price ?? 0
   const total = unit * crew.length
@@ -168,7 +168,7 @@ export default function CharacterTee() {
     for (const p of crew) bySize.set(p.size, (bySize.get(p.size) ?? 0) + 1)
     let first = true
     for (const [size, qty] of bySize) {
-      const line: OrderItem = { id: uid(), kind: 'catalog', product_id: product.id, name: product.name, color, size, qty, unit_price: product.price, image_url: garment === 'tee' ? SPXGTA_PHOTOS[mode][tone].front : pictureFor(product), brief: first ? brief : null }
+      const line: OrderItem = { id: uid(), kind: 'catalog', product_id: product.id, name: product.name, color, size, qty, unit_price: product.price, image_url: garment === 'tee' ? COVER_PHOTOS[mode][tone].front : pictureFor(product), brief: first ? brief : null }
       add(line); first = false
     }
     navigate('/checkout')
@@ -204,6 +204,12 @@ export default function CharacterTee() {
               <p className="text-sm font-semibold uppercase tracking-widest text-acid">{MODE_COPY.solo.eyebrow}</p>
               <h1 className="mt-2 whitespace-pre-line font-poster text-2xl uppercase leading-tight tracking-wide sm:text-3xl">{MODE_COPY.solo.title}</h1>
               <p className="mt-4 text-ink-200">{PAGE_INTRO}</p>
+              {/* Why it is safe to order, then the moments people order for: before the "how" choice, so it shows on the first screen. */}
+              <ul className="mt-5 space-y-1.5 text-sm">
+                {PROOF_POINTS.map((t) => <li key={t} className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-acid" /> {t}</li>)}
+              </ul>
+              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[.25em] text-ink-400">Made for</p>
+              <p className="mt-1.5 text-sm text-ink-200">{OCCASIONS.join(' · ')}</p>
             </>
           )}
 
@@ -433,7 +439,7 @@ export default function CharacterTee() {
             </div>
           </div>
           </>}
-          <p className="mt-6 hidden text-xs text-ink-400 md:block">{PRICE_INCLUDES}. Original fan-inspired artwork, not official or endorsed by any studio.</p>
+          <p className="mt-6 hidden text-xs text-ink-400 md:block">{PRICE_INCLUDES}. You see the proof before anything is printed.</p>
         </div>
       </div>
     </div>

@@ -79,7 +79,7 @@ export function CharacterBriefs({ briefs, code, onChange }: { briefs: StoredBrie
                   </li>
                 ))}
               </ol>
-              <p className="text-xs text-ink-400">Consent ticked {dateTime(b.created_at)}: permission from everyone shown, all 18+ or guardian OK, understands it is fan-inspired art.</p>
+              <p className="text-xs text-ink-400">Consent ticked {dateTime(b.created_at)}: permission from everyone shown, all 18+ or guardian OK, agreed to be drawn by Smug Para.</p>
               <p className={b.ads_ok ? 'flex items-center gap-1.5 text-xs font-semibold text-acid-dark' : 'flex items-center gap-1.5 text-xs text-ink-400'}>
                 <Megaphone size={13} /> {b.ads_ok ? 'OK to use in ads and posts' : 'Not for ads: keep this design private'}
               </p>
