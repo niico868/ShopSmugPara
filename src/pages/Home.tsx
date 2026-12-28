@@ -6,7 +6,8 @@ import { ArrowRight, Brush, Instagram } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import { CHARACTER_CATEGORY } from '../lib/character'
 import type { Product } from '../lib/types'
-import { ColourGroups } from '../components/ColourGroups'
+import { ProductCard } from '../components/ProductCard'
+import { byColour } from '../lib/teeColour'
 import { TeeMockup } from '../components/TeeMockup'
 import { Button } from '../components/ui'
 import { useSettings } from '../lib/settings'
@@ -70,14 +71,16 @@ function DesktopHome() {
     <>
       {/* Owner's banner from Admin > Website Control (only when switched on). */}
       <HeroBanner />
-      <section className="relative overflow-hidden bg-black text-white">
+      {/* White-led hero (audit ticket 22): the monogram pattern and red silk stay, drawn faintly on white; black is kept
+          for the brand codes band below. */}
+      <section className="hero--light relative overflow-hidden bg-white text-black">
         {/* The Smugglers Paradise monogram pattern, drifting slowly behind the hero (index.css .hero-pattern). */}
         <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><span className="hero-pattern" /></span>
         {/* The red moving silk, seen only through the pattern's icons (owner, 20 Dec 2026): the canvas is masked by
             the same tile, drifting in step with the pattern underneath. */}
         <span aria-hidden className="hero-pattern-glow pointer-events-none absolute inset-0"><GlowField mode="silk" /></span>
-        {/* Soft dark wash on the copy side so the headline always reads cleanly over the pattern. */}
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
+        {/* Soft white wash on the copy side so the headline always reads cleanly over the pattern. */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(255,255,255,.85),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="animate-rise">
             {/* Owner, 10 Dec 2026: keep the hero clean, just the tagline and two smaller buttons. */}
@@ -85,17 +88,17 @@ function DesktopHome() {
               Faith Rewards<br /><span className="text-acid">The Brave</span>
             </h1>
             {/* The offer in one line, so a first-time visitor knows what is sold and how buying works (audit ticket 13). */}
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-200 sm:text-base">
               Heavyweight tees printed to order in Trinidad and Tobago{Number.isFinite(fromPrice) ? `, from ${money(fromPrice)}` : ''}. Delivery {money(settings.shipping_fee)}, pay by bank transfer.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/shop"><Button className="!bg-white !text-black hover:!bg-acid hover:!text-white">Shop <ArrowRight size={16} /></Button></Link>
-              <Link to="/design"><Button variant="outline" className="!border-white !text-white hover:!bg-white hover:!text-black"><Brush size={16} /> Design your own</Button></Link>
+              <Link to="/shop"><Button className="!bg-black !text-white hover:!bg-acid">Shop <ArrowRight size={16} /></Button></Link>
+              <Link to="/design"><Button variant="outline" className="!border-black !text-black hover:!bg-black hover:!text-white"><Brush size={16} /> Design your own</Button></Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
             {drop && frames.length > 1 ? (
-              <Link {...huntSpot('home-drop')} to={`/shop/${drop.slug}`} className="group block bg-white p-2 text-black transition hover:-translate-y-1 sm:p-3">
+              <Link {...huntSpot('home-drop')} to={`/shop/${drop.slug}`} className="group block border border-black/10 bg-white p-2 text-black transition hover:-translate-y-1 sm:p-3">
                 <XrayScan frames={frames} />
                 <span className="mt-2 flex items-baseline justify-between gap-3 border-t border-black px-1 pt-3 sm:mt-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[.15em] text-acid sm:tracking-[.25em]">
@@ -126,8 +129,10 @@ function DesktopHome() {
           <Link to="/shop" className="-my-3.5 shrink-0 py-3.5 text-xs font-semibold uppercase tracking-[.2em] hover:text-acid">View all</Link>
         </div>
         {shown.length ? (
-          // Grouped by tee colour, like the shop (owner, 2 Dec 2026).
-          <ColourGroups products={shown} compact />
+          // One continuous grid, tees of a colour together and closed drops last (audit ticket 20).
+          <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+            {[...byColour(shown).flatMap((g) => g.items)].sort((a, b) => Number(saleEnded(a)) - Number(saleEnded(b))).map((p, i) => <ProductCard key={p.id} product={p} delay={i} />)}
+          </div>
         ) : (
           <p className="py-10 text-center text-sm text-ink-400">New pieces are on the way.</p>
         )}

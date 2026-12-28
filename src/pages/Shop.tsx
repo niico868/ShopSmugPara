@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpDown, Search, X } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import type { Product } from '../lib/types'
-import { ColourGroups } from '../components/ColourGroups'
+import { ProductCard } from '../components/ProductCard'
+import { saleEnded } from '../components/SaleTimer'
+import { byColour } from '../lib/teeColour'
 import { Empty, PageLoader, Select, inputCls } from '../components/ui'
 import { cx } from '../lib/format'
 import { huntSpot } from '../lib/contraband'
@@ -35,7 +37,10 @@ export default function Shop() {
     if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price)
     if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price)
     if (sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name))
-    return list
+    // Newest keeps the tees of one colour together (black, then white...), as the grouped shop did (owner, 2 Dec 2026).
+    if (sort === 'new') list = byColour(list).flatMap((g) => g.items)
+    // Closed drops go after everything that can still be bought (audit ticket 20).
+    return [...list.filter((p) => !saleEnded(p)), ...list.filter((p) => saleEnded(p))]
   }, [products, q, cat, sort])
 
   const total = products?.length ?? 0
@@ -119,8 +124,10 @@ export default function Shop() {
       </div>
       <div className="mt-6 md:mt-10">
         {!products ? <PageLoader /> : shown.length === 0 ? <Empty title="No designs match">Try another search or category.</Empty> : (
-          // Phones: one simple grid with Add buttons (owner, 28 Dec 2026). Computers: grouped by tee colour (owner, 2 Dec 2026); the sort applies inside each colour.
-          phone ? <PhoneGrid products={shown} /> : <ColourGroups products={shown} />
+          // Computers: one continuous grid, so a colour with a single tee no longer leaves a row with one card (audit ticket 20).
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {shown.map((p, i) => <ProductCard key={p.id} product={p} delay={i} />)}
+          </div>
         )}
       </div>
     </div>
