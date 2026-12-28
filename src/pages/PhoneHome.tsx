@@ -5,7 +5,6 @@ import { listProducts } from '../lib/api'
 import { CHARACTER_CATEGORY } from '../lib/character'
 import type { Product } from '../lib/types'
 import { cx, money } from '../lib/format'
-import { READY_TIME } from '../lib/constants'
 import { useSettings } from '../lib/settings'
 import { huntSpot } from '../lib/contraband'
 import { useReveal } from '../lib/reveal'
@@ -131,7 +130,6 @@ export default function PhoneHome() {
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-xs text-ink-400">Every piece is printed for you, {READY_TIME}.</p>
       </Rise>
 
       <CommunityInvite href={community} />

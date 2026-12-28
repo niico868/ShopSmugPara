@@ -38,7 +38,7 @@ export function PhoneCard({ product, onAdd, eager }: { product: Product; onAdd: 
     if (el) setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)))
   }
   return (
-    <article className="flex flex-col">
+    <article className="flex h-full flex-col">
       <div className="relative">
         <Link to={`/shop/${product.slug}`} aria-label={product.name} className="block border border-ink-800 bg-white">
           <div ref={strip} onScroll={photos.length > 1 ? onScroll : undefined} className={cx('flex', photos.length > 1 && 'no-scrollbar snap-x snap-mandatory overflow-x-auto overscroll-x-contain')}>
@@ -57,7 +57,7 @@ export function PhoneCard({ product, onAdd, eager }: { product: Product; onAdd: 
           </span>
         )}
       </div>
-      <Link to={`/shop/${product.slug}`} className="mt-2 block min-h-[3.25rem]">
+      <Link to={`/shop/${product.slug}`} className="mt-2 block flex-1">
         <p className="text-[13px] font-semibold uppercase leading-tight tracking-wide [overflow-wrap:anywhere]">{product.name}</p>
         {lines[0] && <p className="mt-0.5 text-[11px] leading-4 text-ink-400">{lines[0]}</p>}
         <p className="mt-0.5 text-sm font-semibold">{money(product.price)}</p>
