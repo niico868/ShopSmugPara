@@ -7,8 +7,9 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
  * - The footer is exactly as tall as the space under the sticky header (`--fit-h`).
  * - The big "Smugglers Paradise" wordmark takes the height that's left (`--wm-h`): full size when there's room,
  *   smaller on short windows, never below a readable floor.
- * - The text columns sit on top of the wordmark (CSS aligns them to the bottom), so on tall windows they drop down
- *   into the free space above it, keeping a healthy gap; on short windows they're pushed up as far as needed.
+ * - The row of text columns sits on top of the wordmark (a spacer above takes any spare room), so on tall windows it
+ *   drops into the free space above it, keeping a healthy gap; on short windows it's pushed up as far as needed. The
+ *   column titles stay level along the row's top (owner, 28 Dec 2026); shorter columns leave their room below.
  * - On short windows the "Get in touch" column (the tallest) hands some of its links to the Shop and Help columns
  *   (`compact`), and every piece glides to its new place (a FLIP animation, slow and eased).
  * Phones (under 768px) keep their own stacked footer: nothing here applies there.
