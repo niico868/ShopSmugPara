@@ -212,8 +212,8 @@ export default function Layout() {
 }
 
 /**
- * What's inside the footer. On computers it fits the screen (lib/useFooterFit): the columns sit on top of the big
- * wordmark and drop into the free space above it, the wordmark takes whatever height is left, and on short windows
+ * What's inside the footer. On computers it fits the screen (lib/useFooterFit): the row of columns sits on top of the
+ * big wordmark and drops into the free space above it, titles level along its top, the wordmark takes whatever height is left, and on short windows
  * the "Get in touch" column hands Instagram, TikTok, the sound switch and the treasure map to the Shop and Help
  * columns, gliding them across. `data-flip` names every piece that glides; `data-move` is the column a piece moves to.
  * Phones keep the stacked footer.
@@ -239,7 +239,9 @@ function FooterBody() {
   return (
     <div ref={ref} className="footer-fit">
       <div aria-hidden className="footer-fit__space" />
-      <div data-fit-cols className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 pb-4 pt-10 md:grid-cols-4 md:items-end md:gap-8 md:pb-[clamp(1.25rem,4.5vh,3rem)] md:pt-[clamp(1.25rem,5vh,3.5rem)]">
+      {/* Column titles sit level along the top, centred on the logo's height (owner, 28 Dec 2026); the shorter columns
+          leave their spare room below. */}
+      <div data-fit-cols className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 pb-4 pt-10 md:grid-cols-4 md:items-start md:gap-8 md:pb-[clamp(1.25rem,4.5vh,3rem)] md:pt-[clamp(1.25rem,5vh,3.5rem)]">
         <div data-fit-col {...depth(3)} className="col-span-2 md:col-span-1">
           {/* Phones: the sound switch and the treasure map sit as two icons to the right of the logo. */}
           <div className="flex items-center justify-between gap-3">
@@ -253,21 +255,21 @@ function FooterBody() {
           <p {...huntSpot('footer-tagline')} {...phase(2)} data-flip="tagline" className="mt-4 w-max max-w-full font-pirate text-2xl text-white">{TAGLINE}</p>
         </div>
         <div data-fit-col {...depth(5)} className="text-sm">
-          <p {...phase(2)} data-flip="shop" className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Shop</p>
+          <p {...phase(2)} data-flip="shop" className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2 md:flex md:h-10 md:items-center">Shop</p>
           <ul className="text-white/60">
             {links.filter((l) => l.to !== '/faq').map((l, i) => <li key={l.to} {...phase(3 + i)} data-flip={`shop-${l.to}`}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
           </ul>
           {movedTo(1)}
         </div>
         <div data-fit-col {...depth(7)} className="text-sm">
-          <p {...phase(3)} data-flip="help" className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2">Help</p>
+          <p {...phase(3)} data-flip="help" className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:mb-2 md:flex md:h-10 md:items-center">Help</p>
           <ul className="text-white/60">
             {HELP_LINKS.map((l, i) => <li key={l.to} {...phase(4 + i)} data-flip={`help-${l.to}`}><Link className={FOOT_LINK} to={l.to}>{l.label}</Link></li>)}
           </ul>
           {movedTo(2)}
         </div>
         <div data-fit-col {...depth(9)} className="col-span-2 text-sm md:col-span-1">
-          <p {...phase(4)} data-flip="touch" className="mb-2 hidden text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:block">Get in touch</p>
+          <p {...phase(4)} data-flip="touch" className="mb-2 hidden text-xs font-semibold uppercase tracking-[.2em] text-acid-light md:flex md:h-10 md:items-center">Get in touch</p>
           <div {...phase(5)} data-flip="whatsapp" className="w-max">
             <a {...huntSpot('footer-whatsapp')} href={WHATSAPP_CHAT} target="_blank" rel="noreferrer"
               className="mb-1 inline-flex items-center gap-2 rounded-full bg-[#25D366] md:my-2 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-white">
