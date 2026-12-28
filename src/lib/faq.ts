@@ -305,7 +305,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
         {
           id: 'pricing-delivery',
           q: 'How much is delivery?',
-          a: ['Delivery is **' + money(s.shipping_fee) + '** an order' + freeOver(s) + '. Collecting your order is free.'],
+          a: ['Delivery is **' + money(s.shipping_fee) + '** an order' + freeOver(s) + '. Collecting your order from our production facility in Trincity is free; we share the exact address once your order is paid.'],
           tags: 'shipping delivery fee cost pickup collect',
         },
       ],
@@ -330,7 +330,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
           a: [
             [
               '**Contact**: your name, email and phone or WhatsApp number. We use the email to look up your order.',
-              '**Delivery**: have it delivered (' + money(s.shipping_fee) + freeOver(s) + ') with your address, or collect it for free.',
+              '**Delivery**: have it delivered (' + money(s.shipping_fee) + freeOver(s) + ') with your address, or collect it for free from our production facility in Trincity (we share the exact address once your order is paid).',
               '**Notes** (optional): deadlines, event dates or special requests.',
               '**Payment**: pay in full, or a 50% deposit with the balance before collection or delivery.',
             ],
