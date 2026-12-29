@@ -1,0 +1,59 @@
+[
+ {
+  "file": "00_start.png",
+  "label": "start",
+  "tap": null,
+  "scrollY": 0
+ },
+ {
+  "file": "01_blank.png",
+  "label": "blank",
+  "tap": null,
+  "scrollY": 60
+ },
+ {
+  "file": "02_pre-pack-frtb.png",
+  "label": "pre-pack-frtb",
+  "tap": {
+   "x": 308.15625,
+   "y": 425.703125
+  },
+  "scrollY": 834
+ },
+ {
+  "file": "03_post-pack-frtb.png",
+  "label": "post-pack-frtb",
+  "tap": null,
+  "scrollY": 1862
+ },
+ {
+  "file": "04_added.png",
+  "label": "added",
+  "tap": null,
+  "scrollY": 60
+ },
+ {
+  "file": "05_tee-cream.png",
+  "label": "tee-cream",
+  "tap": null,
+  "scrollY": 60
+ },
+ {
+  "file": "06_tee-white.png",
+  "label": "tee-white",
+  "tap": null,
+  "scrollY": 60
+ },
+ {
+  "file": "07_tee-charcoal.png",
+  "label": "tee-charcoal",
+  "tap": null,
+  "scrollY": 60
+ },
+ {
+  "file": "08_tee-black.png",
+  "label": "tee-black",
+  "tap": null,
+  "scrollY": 60
+ }
+]
