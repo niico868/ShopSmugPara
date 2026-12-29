@@ -151,8 +151,8 @@ const bend = (a: SVGPathElement, p: number) => {
 }
 
 const WORD = 'Smugglers Paradise'
-/** How much of the 1000-wide box the word spans, and the size it is set at. */
-const SPAN = 930
+/** How much of the 1000-wide box the word spans (about 78%, a little smaller with clear space each side: owner, 25 Dec 2026), and the size it is set at. */
+const SPAN = 780
 const SIZE = 150
 /** The word's natural length at SIZE in the brand font, so the first paint is right before it's measured. */
 const NATURAL = 1117
