@@ -6,10 +6,12 @@ import { SettingsProvider } from './lib/settings'
 import { AccountProvider } from './lib/auth'
 import { Toaster } from './components/Toast'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { Intro } from './components/Intro'
 import { SUPABASE_ERROR } from './lib/supabase'
 import './index.css'
 import { loadEditorFonts, prefetchEditorFonts } from './lib/fonts'
+import { initAnalytics } from './lib/analytics'
+
+initAnalytics()
 
 // T-shirt editor fonts: fetch them in the background after load, and right away when someone
 // points at, taps or tabs to any link into the designer.
@@ -39,7 +41,6 @@ if (SUPABASE_ERROR) {
           </ErrorBoundary>
         </AccountProvider>
         <Toaster />
-        <Intro />
       </SettingsProvider>
     </BrowserRouter>
   </StrictMode>,

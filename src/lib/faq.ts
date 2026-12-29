@@ -2,6 +2,10 @@ import type { Settings } from './types'
 import type { RewardRules } from './rewards'
 import { fmtPts } from './rewards'
 import { PRINT_SIZES, priceGuide } from './pricing'
+import { READY_TIME } from './constants'
+
+/** ", free on orders over TTD 750" when the free-delivery threshold is on. */
+const freeOverWith = (s: Settings, money: (n: number) => string) => (s.free_shipping_over > 0 ? `, free on orders over ${money(s.free_shipping_over)}` : '')
 
 // The FAQ: every page of the site, the rewards, the pirogue and the hidden treasure, explained.
 // Numbers come from the live settings and reward rules, so answers stay right when they change.
@@ -29,6 +33,7 @@ export interface FaqCategory {
 }
 
 export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => string): FaqCategory[] {
+  const freeOver = (x: Settings) => freeOverWith(x, money)
   const p = fmtPts
   return [
     {
@@ -136,7 +141,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
           id: 'shop-prices',
           q: 'How much are the tees?',
           a: [
-            'Each tee’s price is on its product page and in the shop. Custom tees from the design studio start at **' + money(s.custom_base_price) + '**; see [Pricing for custom tees](#cat-pricing). Delivery is ' + money(s.shipping_fee) + ', and collecting is free.',
+            'Each tee’s price is on its product page and in the shop. Custom tees from the design studio start at **' + money(s.custom_base_price) + '**; see [Pricing for custom tees](#cat-pricing). Delivery is ' + money(s.shipping_fee) + freeOver(s) + ', and collecting is free.',
           ],
           tags: 'price cost ttd how much',
         },
@@ -150,9 +155,9 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
       items: [
         {
           id: 'design-signin',
-          q: 'Why do I need to sign in to design?',
+          q: 'Do I need to sign in to design?',
           a: [
-            'Signing in keeps your work safe: saved designs, share links and proofs all live in your account, so you can pick up on any device. It takes a few seconds with Google or an emailed sign-in link, and there’s no password. See [Account and sign-in](#cat-account).',
+            'No. Anyone can design a tee and add it to the bag. Sign in only to save a design or make a share link, so you can pick up on any device. It takes a few seconds with Google or an emailed sign-in link, and there’s no password. See [Account and sign-in](#cat-account).',
           ],
           tags: 'login log in account required',
         },
@@ -300,7 +305,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
         {
           id: 'pricing-delivery',
           q: 'How much is delivery?',
-          a: ['Delivery is **' + money(s.shipping_fee) + '** an order. Collecting your order is free.'],
+          a: ['Delivery is **' + money(s.shipping_fee) + '** an order' + freeOver(s) + '. Collecting your order from our production facility in Trincity is free; we share the exact address once your order is paid.'],
           tags: 'shipping delivery fee cost pickup collect',
         },
       ],
@@ -325,7 +330,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
           a: [
             [
               '**Contact**: your name, email and phone or WhatsApp number. We use the email to look up your order.',
-              '**Delivery**: have it delivered (' + money(s.shipping_fee) + ') with your address, or collect it for free.',
+              '**Delivery**: have it delivered (' + money(s.shipping_fee) + freeOver(s) + ') with your address, or collect it for free from our production facility in Trincity (we share the exact address once your order is paid).',
               '**Notes** (optional): deadlines, event dates or special requests.',
               '**Payment**: pay in full, or a 50% deposit with the balance before collection or delivery.',
             ],
@@ -349,7 +354,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
         {
           id: 'turnaround',
           q: 'How long until my order is ready?',
-          a: ['Custom designs are printed to order and are **ready 5 work days after payment is made**. Need it for a date? Put it in the notes at checkout, or WhatsApp us before ordering.'],
+          a: ['Orders are printed to order and are **' + READY_TIME + '**. Need it for a date? Put it in the notes at checkout, or WhatsApp us before ordering.'],
           tags: 'how long time turnaround ready days delivery date when production',
         },
         {
@@ -604,7 +609,7 @@ export function buildFaq(s: Settings, r: RewardRules, money: (n: number) => stri
         {
           id: 'pirogue-missing',
           q: 'I haven’t seen the boat. Where is it?',
-          a: ['It sets off at irregular times, usually every minute or two and sometimes three or four, so give it a moment. It crosses over whatever page you’re on.'],
+          a: ['It sets off at irregular times, usually every minute or two and sometimes three or four, so give it a moment. It crosses over most pages, but not the shop, product pages or checkout, and not while your bag is open, so it never gets in the way of an order.'],
           tags: 'cant find not showing missing boat',
         },
       ],

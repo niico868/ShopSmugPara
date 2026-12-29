@@ -110,9 +110,10 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 
 /* Product photos appear as they scroll in, travelling the way the page moves (components/Reveal). The card's white
    stays put and only the garment fades through it, so it seems to appear out of the white. */
-.reveal { opacity: 0; transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1), filter .9s cubic-bezier(.16, 1, .3, 1); will-change: opacity, transform; }
-.reveal[data-from='below'] { transform: translate3d(0, 38px, 0) scale(.96); filter: blur(6px); }
-.reveal[data-from='above'] { transform: translate3d(0, -38px, 0) scale(.96); filter: blur(6px); }
+/* No blur on the way in (audit ticket 15): a soft fade and a short glide, so photos read as loaded, not loading. */
+.reveal { opacity: 0; transition: opacity .6s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); will-change: opacity, transform; }
+.reveal[data-from='below'] { transform: translate3d(0, 24px, 0); }
+.reveal[data-from='above'] { transform: translate3d(0, -24px, 0); }
 .reveal.is-in { opacity: 1; transform: none; filter: none; }
 
 /* Homepage hero: the Smugglers Paradise monogram pattern drifting slowly behind everything. The tile is white on
@@ -130,6 +131,12 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 .hero-glass { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 30px 80px -30px rgba(0, 0, 0, .8); transition: box-shadow .4s ease; }
 /* No transform or backdrop filter on the panel: either would cut the photo off from what's behind it and bring the white square back. */
 .hero-glass:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 30px 90px -20px rgba(124, 200, 242, .35); }
+/* White-led hero (audit ticket 22): the white monogram tile is inverted to a faint grey, the red silk shows softly
+   through it, and the tee panel is plain white with a hairline, so the photo sits on white like the shop. */
+.hero--light .hero-pattern { filter: invert(1); opacity: .07; }
+.hero--light .hero-pattern-glow { opacity: .35; }
+.hero--light .hero-glass { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 30px 70px -40px rgba(0, 0, 0, .35); }
+.hero--light .hero-glass:hover { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14), 0 30px 80px -36px rgba(243, 73, 73, .35); }
 
 /* Site footer (components/RiseFooter). --rise goes 0 -> 1 as the footer scrolls up into view. */
 .glow-fallback-footer { background: radial-gradient(90% 60% at 60% 100%, rgba(243, 73, 73, .6), rgba(199, 92, 56, .35) 45%, transparent 75%), #080403; }
@@ -151,6 +158,17 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
    settles sharp. Pieces wait hidden only once the script has armed the footer, so they never stay invisible. */
 .rise-footer.is-armed:not(.is-in) [data-phase] { opacity: 0; }
 .rise-footer.is-in [data-phase] { animation: phase-in 1.05s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 75ms + 120ms); }
+.rise-footer.is-settled [data-phase] { animation: none; }
+/* Fit to the screen on computers (lib/useFooterFit sets --fit-h and --wm-h): the footer fills the space under the
+   header, the columns sit on top of the wordmark (the spacer takes any spare room above them), and the wordmark takes
+   the height that's left. */
+@media (min-width: 768px) {
+  .footer-fit { display: flex; flex-direction: column; min-height: var(--fit-h, auto); }
+  .footer-fit__space { flex: 1 1 auto; }
+  /* The columns now sit lower, over the bright part of the glow: a soft dark halo keeps the coral words readable. */
+  .footer-fit [data-fit-cols] { text-shadow: 0 1px 14px rgba(8, 4, 3, .55); }
+  .footer-fit .footer-wordmark { height: var(--wm-h, auto); width: calc(var(--wm-h, 238px) / .17); max-width: 100%; }
+}
 @keyframes phase-in {
   0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(1.06, 1.8); clip-path: inset(49% -20% 49% -20%); filter: blur(10px) drop-shadow(-7px 0 0 rgba(243, 73, 73, .95)) drop-shadow(7px 0 0 rgba(199, 92, 56, .95)); }
   30% { opacity: .8; transform: translate3d(0, 0, 0) scale(1.02, 1.08); clip-path: inset(0 -20% 0 -20%); filter: blur(4px) drop-shadow(-4px 0 0 rgba(243, 73, 73, .7)) drop-shadow(4px 0 0 rgba(199, 92, 56, .7)); }
@@ -158,6 +176,14 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   65% { opacity: 1; transform: none; clip-path: inset(0 -20% 0 -20%); filter: blur(1px) drop-shadow(-1px 0 0 rgba(243, 73, 73, .35)) drop-shadow(1px 0 0 rgba(199, 92, 56, .35)); }
   100% { opacity: 1; transform: none; clip-path: inset(0 -20% 0 -20%); filter: blur(0) drop-shadow(0 0 0 rgba(243, 73, 73, 0)) drop-shadow(0 0 0 rgba(199, 92, 56, 0)); }
 }
+
+/* Phone home photo strip (components/phone/PhoneHeroStrip): about a quarter of the screen tall, never cramped or
+   towering. Tiles fade up one after another (--i), and each photo settles from a slight zoom: slow and eased. */
+.phone-strip { height: clamp(184px, 26svh, 236px); }
+.phone-strip__tile { animation: strip-in .8s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 120ms + 80ms); }
+.phone-strip__photo { animation: strip-settle 1.6s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 120ms + 80ms); }
+@keyframes strip-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+@keyframes strip-settle { from { scale: 1.06; } }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none !important; }
@@ -171,6 +197,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   .reveal, .reveal[data-from] { opacity: 1; transform: none; filter: none; transition: none; }
   .hero-pattern, .hero-pattern-glow { animation: none; }
   .rise-footer [data-phase], .rise-footer .footer-letter { animation: none !important; opacity: 1 !important; }
+  .phone-strip__tile, .phone-strip__photo { animation: none; }
 }
 
 @media print {
@@ -221,3 +248,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 .cmd-legacy .hover\:bg-black:hover { background-color: #E8DFD0 !important; color: #090909 !important; }
 .cmd-legacy .font-poster { color: #E8DFD0; }
 .cmd-legacy input, .cmd-legacy select, .cmd-legacy textarea { color: #E8DFD0 !important; background-color: #111 !important; }
+
+/* Phone layout (owner, 28 Dec 2026): swipe rows (card photos, category chips, brand codes) scroll without a bar. */
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

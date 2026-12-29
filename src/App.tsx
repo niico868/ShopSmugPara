@@ -67,7 +67,8 @@ export default function App() {
           <Route path="shop" element={<Shop />} />
           <Route path="shop/:slug" element={<Product />} />
           <Route path="character" element={<CharacterTee />} />
-          <Route path="design" element={<RequireAccount><Designer /></RequireAccount>} />
+          {/* Open to guests: sign-in is asked for only when saving or sharing a design (audit ticket 11). */}
+          <Route path="design" element={<Designer />} />
           <Route path="signin" element={<SignIn />} />
           <Route path="account" element={<RequireAccount><Account /></RequireAccount>} />
           <Route path="d/:id" element={<SharedDesign />} />

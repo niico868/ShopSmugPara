@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { READY_TIME } from '../lib/constants'
 import { Link, NavLink } from 'react-router-dom'
 import { Mail, Phone } from 'lucide-react'
 import { WhatsAppIcon } from '../components/icons'
@@ -31,7 +32,7 @@ const DOCS: Record<PolicyId, Doc> = {
         h: 'Payment',
         body: <>
           <p>Every order needs a 50% deposit or full payment by bank transfer (or at a Paywise outlet), using your order code as the reference. We don&rsquo;t take cash on collection. Any balance is due before you collect or we deliver.</p>
-          <p>Custom designs are ready 5 work days after payment is made. These are estimates, not guarantees, and big drops or busy periods can add time. We&rsquo;ll keep your order status up to date on the <Link to="/track">Track order</Link> page.</p>
+          <p>Orders are {READY_TIME}. These are estimates, not guarantees, and big drops or busy periods can add time. We&rsquo;ll keep your order status up to date on the <Link to="/track">Track order</Link> page.</p>
         </>,
       },
       {
@@ -88,7 +89,7 @@ const DOCS: Record<PolicyId, Doc> = {
       {
         h: 'Who we share it with',
         body: <>
-          <p>Only the services that run the site for us: Supabase (database and sign-in), Cloudflare (hosting and AI art), Google (if you sign in with Google), OneSignal (drop alerts) and WhatsApp (when you message us). A delivery rider gets your name, phone and address to bring your order. We don&rsquo;t sell or rent your details to anyone.</p>
+          <p>Only the services that run the site for us: Supabase (database and sign-in), Cloudflare (hosting and AI art), Google (if you sign in with Google), OneSignal (drop alerts), Google Analytics (counts visits and the steps to an order, without your name or contact details) and WhatsApp (when you message us). A delivery rider gets your name, phone and address to bring your order. We don&rsquo;t sell or rent your details to anyone.</p>
           <p>If you share a design link, anyone with that link can see the design.</p>
         </>,
       },

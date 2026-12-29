@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { cx } from '../lib/format'
 import { CheckCircle2, AlertTriangle, Info, X } from 'lucide-react'
 import { sfx } from '../lib/feedback'
+import { useCart } from '../store/cart'
 
 type Kind = 'success' | 'error' | 'info'
 interface T { id: number; kind: Kind; text: string }
@@ -26,8 +27,10 @@ const icons = { success: CheckCircle2, error: AlertTriangle, info: Info }
 
 export function Toaster() {
   const { list, drop } = useToasts()
+  // While the bag is open its Checkout button sits at the bottom, so messages move to the top (audit ticket 6).
+  const bagOpen = useCart((s) => s.open)
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[100] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2">
+    <div className={cx('pointer-events-none fixed right-4 z-[100] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2', bagOpen ? 'top-4' : 'bottom-4')}>
       {list.map((t) => {
         const Icon = icons[t.kind]
         return (

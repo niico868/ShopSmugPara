@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { track } from '../lib/analytics'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useAccount } from '../lib/auth'
 import { ArrowDown, ArrowUp, Check, Download, Info, Link2, Loader2, Minus, Plus, Redo2, RotateCcw, Save, Type, Undo2 } from 'lucide-react'
 import type { Area, Design, Layer, RosterRow } from '../lib/types'
 import { AREAS, CUSTOM_SIZES, areaScale, PRINT, TeeMockup, areaBounds, areaCentre, svgToPng, VIEW } from '../components/TeeMockup'
@@ -109,6 +111,8 @@ export default function Designer() {
   const { settings } = useSettings()
   const add = useCart((s) => s.add)
   const [params, setParams] = useSearchParams()
+  const nav = useNavigate()
+  const { account } = useAccount()
   const svgRef = useRef<SVGSVGElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -513,9 +517,11 @@ export default function Designer() {
           const who = [r.name.trim(), r.number.trim()].filter(Boolean).join(' ')
           add({ ...base, id: uid(), name: `${title} · ${who}`, size: r.size, qty: 1, unit_price: customPrice(d, settings), design: { ...d, rules_accepted_at: rulesAt } })
         }
+        track('add_to_cart', { currency: 'TTD', items: [{ item_id: 'custom', item_name: title, quantity: players.length }] })
         toast.success(`${players.length} team tees are in the bag`)
       } else {
         add({ ...base, id: uid(), name: title, size, qty, unit_price: unit, design: { ...structuredClone(measured), rules_accepted_at: rulesAt } })
+        track('add_to_cart', { currency: 'TTD', value: unit * qty, items: [{ item_id: 'custom', item_name: title, price: unit, quantity: qty }] })
         toast.success('Your custom tee is in the bag')
       }
       setAdded(true)
@@ -535,6 +541,12 @@ export default function Designer() {
 
   const save = async (share = false) => {
     if (!hasArt(design)) { toast.error('Add some text or artwork first.'); return null }
+    // Guests design freely; saving and sharing live in an account. The draft stays in this browser while they sign in.
+    if (!account) {
+      toast.info('Sign in to save or share your design. Your work stays right here.')
+      nav(`/signin?next=${encodeURIComponent('/design' + (params.toString() ? `?${params}` : ''))}`)
+      return null
+    }
     setBusy(true)
     try {
       const preview = await snapshot()

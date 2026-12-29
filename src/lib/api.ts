@@ -44,7 +44,8 @@ export async function getSettings(): Promise<Settings> {
 
 export async function saveSettings(s: Settings) {
   // The hero banner is saved on its own (lib/siteContent.ts), so this works before its columns exist.
-  const { hero_enabled, hero_headline, hero_sub, hero_cta_label, hero_cta_link, hero_image, hero_image_mobile, hero_align, ...rest } = s
+  // The phone photo strip is saved on its own too (lib/phoneStrip).
+  const { hero_enabled, hero_headline, hero_sub, hero_cta_label, hero_cta_link, hero_image, hero_image_mobile, hero_align, phone_strip, ...rest } = s
   if (DEMO) return write(K.settings, rest)
   must(await supabase!.from('settings').upsert({ id: 1, ...rest }))
 }

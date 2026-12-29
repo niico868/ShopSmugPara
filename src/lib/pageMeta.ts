@@ -41,8 +41,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     noindex: true,
   },
   '/character': {
-    title: 'Character Tees: put yourself in the world | Smug Para',
-    description: 'Send a selfie or your whole team and get drawn in Grand Theft inspired art, Smuggler World version, on heavyweight tees. Made in Trinidad and Tobago.',
+    title: 'Main Character Tees: get drawn into Smuggler World | Smug Para',
+    description: 'Send a selfie or your whole crew. We draw you into Smuggler World as an illustrated cover tee, with a proof on WhatsApp in 48 hours. Made in Trinidad and Tobago.',
   },
   '/track': {
     title: 'Track your order | Smug Para',

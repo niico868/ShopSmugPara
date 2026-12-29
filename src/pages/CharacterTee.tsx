@@ -14,7 +14,7 @@ import { useCart } from '../store/cart'
 import { toast } from '../components/Toast'
 import { sfx } from '../lib/feedback'
 import {
-  CONSENT_ALL, CREW_LINE, DUO_ON, ENVIRONMENTS, GARMENTS, PAGE_INTRO, PHOTO_SLOTS, PRICE_INCLUDES, SPXGTA_PHOTOS, HOODIE_EXTRA, MODE_COPY, SIZES,
+  CONSENT_ALL, CREW_LINE, DUO_ON, ENVIRONMENTS, GARMENTS, OCCASIONS, PAGE_INTRO, PROOF_POINTS, PHOTO_SLOTS, PRICE_INCLUDES, COVER_PHOTOS, HOODIE_EXTRA, MODE_COPY, SIZES,
   TEAM_BIG_PEOPLE, TEAM_BIG_SLUG, TEAM_MAX_PEOPLE, TEAM_MIN_PEOPLE,
   blankPerson, characterSlug, personGaps, shrinkPhoto,
   type CharacterBrief, type CharacterKind, type EnvironmentId, type Garment, type Mode, type Person, type PhotoSlot,
@@ -31,6 +31,26 @@ const people = (n: number) => Array.from({ length: n }, () => blankPerson(uid())
 type Who = 'solo' | 'duo' | 'team' | 'squad'
 /** Before step 1 the customer picks how to order (owner, 2 Dec 2026): online keeps the steps, WhatsApp is a short form. */
 type How = 'online' | 'whatsapp'
+
+/**
+ * Phones: true while the footer, or the element in `cards`, is on screen. The pinned bottom bar then slides away,
+ * so it never sits over the footer's "Smugglers Paradise" name or doubles the order cards already in view.
+ */
+function useBarAside(cards: HTMLElement | null) {
+  const [seen, setSeen] = useState<Set<Element>>(new Set())
+  useEffect(() => {
+    const els = [document.querySelector('footer'), cards].filter(Boolean) as Element[]
+    if (!els.length || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver((entries) => setSeen((prev) => {
+      const next = new Set(prev)
+      for (const e of entries) { if (e.isIntersecting) next.add(e.target); else next.delete(e.target) }
+      return next
+    }))
+    els.forEach((el) => io.observe(el))
+    return () => { io.disconnect(); setSeen(new Set()) }
+  }, [cards])
+  return seen.size > 0
+}
 
 export default function CharacterTee() {
   const add = useCart((s) => s.add)
@@ -52,6 +72,8 @@ export default function CharacterTee() {
   const [busy, setBusy] = useState<Record<string, boolean>>({})
   const [tried, setTried] = useState(false)
   const top = useRef<HTMLDivElement>(null)
+  const [howCards, setHowCards] = useState<HTMLDivElement | null>(null)
+  const barAside = useBarAside(howCards)
 
   useEffect(() => {
     applyPageMeta(PAGE_META['/character'], '/character')
@@ -74,7 +96,7 @@ export default function CharacterTee() {
     .map((slug) => products?.[slug]).find((p) => p?.image_url)
   const pictureFor = (p: Product | undefined) => (p && color === '#FFFFFF' && garment === 'tee' && p.images?.[0]) || p?.image_url || ''
   const tone = color === '#FFFFFF' ? 'white' : 'black'
-  const heroImage = garment === 'tee' ? SPXGTA_PHOTOS[mode][tone][side] : pictureFor(hero)
+  const heroImage = garment === 'tee' ? COVER_PHOTOS[mode][tone][side] : pictureFor(hero)
   const copy = MODE_COPY[mode]
   const unit = product?.price ?? 0
   const total = unit * crew.length
@@ -168,7 +190,7 @@ export default function CharacterTee() {
     for (const p of crew) bySize.set(p.size, (bySize.get(p.size) ?? 0) + 1)
     let first = true
     for (const [size, qty] of bySize) {
-      const line: OrderItem = { id: uid(), kind: 'catalog', product_id: product.id, name: product.name, color, size, qty, unit_price: product.price, image_url: garment === 'tee' ? SPXGTA_PHOTOS[mode][tone].front : pictureFor(product), brief: first ? brief : null }
+      const line: OrderItem = { id: uid(), kind: 'catalog', product_id: product.id, name: product.name, color, size, qty, unit_price: product.price, image_url: garment === 'tee' ? COVER_PHOTOS[mode][tone].front : pictureFor(product), brief: first ? brief : null }
       add(line); first = false
     }
     navigate('/checkout')
@@ -204,12 +226,18 @@ export default function CharacterTee() {
               <p className="text-sm font-semibold uppercase tracking-widest text-acid">{MODE_COPY.solo.eyebrow}</p>
               <h1 className="mt-2 whitespace-pre-line font-poster text-2xl uppercase leading-tight tracking-wide sm:text-3xl">{MODE_COPY.solo.title}</h1>
               <p className="mt-4 text-ink-200">{PAGE_INTRO}</p>
+              {/* Why it is safe to order, then the moments people order for: before the "how" choice, so it shows on the first screen. */}
+              <ul className="mt-5 space-y-1.5 text-sm">
+                {PROOF_POINTS.map((t) => <li key={t} className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-acid" /> {t}</li>)}
+              </ul>
+              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[.25em] text-ink-400">Made for</p>
+              <p className="mt-1.5 text-sm text-ink-200">{OCCASIONS.join(' · ')}</p>
             </>
           )}
 
           {/* How to order: online (the steps below) or WhatsApp (a short form and a chat) */}
           {how === null && (
-            <div className="mt-8 animate-rise">
+            <div ref={setHowCards} className="mt-8 animate-rise">
               <h2 className="font-poster text-xl uppercase tracking-wide">How do you want to order?</h2>
               <div className="mt-4 grid gap-3">
                 <HowCard onClick={() => { sfx('select'); setHow('online'); go(0) }} icon={<MonitorSmartphone size={22} />} iconCls="bg-black text-white"
@@ -222,7 +250,7 @@ export default function CharacterTee() {
           )}
             {/* Phones: the same two choices pinned to the bottom, so they show before the scroll. Portalled to body because the page wrapper keeps a transform. */}
             {how === null && createPortal(
-            <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-ink-800 bg-white/95 p-3 backdrop-blur md:hidden">
+            <div className={cx('fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-ink-800 bg-white/95 p-3 backdrop-blur transition duration-500 ease-out md:hidden', barAside && 'pointer-events-none translate-y-full opacity-0')}>
               <Button size="lg" className="min-w-0 flex-1 !px-3" onClick={() => { sfx('select'); setHow('online'); go(0) }}>Set up online</Button>
               <button onClick={() => { sfx('select'); setHow('whatsapp'); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
                 className={cx('flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 py-3.5 text-base font-semibold active:scale-[.96]', WA_GREEN)}><WhatsAppIcon size={18} /> WhatsApp</button>
@@ -419,7 +447,7 @@ export default function CharacterTee() {
           )}
 
           {/* Price + one clear button: inline on big screens, pinned to the bottom on phones. */}
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-800 bg-white/95 p-3 backdrop-blur md:static md:mt-8 md:border-0 md:bg-transparent md:p-0">
+          <div className={cx('fixed inset-x-0 bottom-0 z-30 border-t border-ink-800 bg-white/95 p-3 backdrop-blur transition duration-500 ease-out md:static md:mt-8 md:border-0 md:bg-transparent md:p-0', barAside && 'max-md:pointer-events-none max-md:translate-y-full max-md:opacity-0')}>
             {tried && need && <p className="mx-auto mb-2 max-w-6xl text-center text-xs font-semibold text-acid md:text-left" role="alert">{need}</p>}
             <div className="mx-auto flex max-w-6xl items-center gap-3">
               <div className="shrink-0">
@@ -433,7 +461,7 @@ export default function CharacterTee() {
             </div>
           </div>
           </>}
-          <p className="mt-6 hidden text-xs text-ink-400 md:block">{PRICE_INCLUDES}. Original fan-inspired artwork, not official or endorsed by any studio.</p>
+          <p className="mt-6 hidden text-xs text-ink-400 md:block">{PRICE_INCLUDES}. You see the proof before anything is printed.</p>
         </div>
       </div>
     </div>

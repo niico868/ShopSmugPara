@@ -202,6 +202,8 @@ export interface Settings {
   hero_image?: string
   hero_image_mobile?: string
   hero_align?: 'left' | 'center'
+  /** Phone home photo strip (lib/phoneStrip, supabase/2026-12-28-phone-strip.sql). Missing until that SQL has run. */
+  phone_strip?: unknown
 }
 
 export interface CheckoutInput {

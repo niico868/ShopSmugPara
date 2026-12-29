@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom'
+import { READY_TIME } from '../lib/constants'
+import { money } from '../lib/format'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowRight, Brush, Instagram } from 'lucide-react'
 import { listProducts } from '../lib/api'
 import { CHARACTER_CATEGORY } from '../lib/character'
 import type { Product } from '../lib/types'
-import { ColourGroups } from '../components/ColourGroups'
+import { ProductCard } from '../components/ProductCard'
+import { byColour } from '../lib/teeColour'
 import { TeeMockup } from '../components/TeeMockup'
 import { Button } from '../components/ui'
 import { useSettings } from '../lib/settings'
@@ -17,15 +20,17 @@ import { dropPhase } from '../lib/dropSchedule'
 import { ProductImg } from '../components/ProductImg'
 import HeroBanner from '../components/HeroBanner'
 import { GlowField } from '../components/GlowField'
+import { usePhone } from '../lib/usePhone'
+import PhoneHome from './PhoneHome'
 
-const STEPS: { t: string; d: ReactNode }[] = [
+export const STEPS: { t: string; d: ReactNode }[] = [
   { t: 'Pick a tee', d: 'Shop a drop, or choose a regular or oversized blank.' },
   { t: 'Make it yours', d: 'Add text and artwork, front and back.' },
-  { t: 'We redesign and print', d: <>Your design is <em>elevated</em>, printed and ready 5 work days after payment is made.</> },
+  { t: 'We redesign and print', d: <>Your design is <em>elevated</em>, printed and {READY_TIME}.</> },
   { t: 'Track it live', d: 'Follow each step with your order code.' },
 ]
 
-const CODES = [
+export const CODES = [
   { t: 'Sovereignty', d: 'No handouts. No masters. No outside control.\nWe answer to who we rely on.' },
   { t: 'Risk', d: 'No Risk No Reward.\nRisk is the tax on freedom. We pay it willingly. Every time.' },
   { t: 'Purpose', d: 'Every move answers to something.\nOurs isn\u2019t random.' },
@@ -33,7 +38,12 @@ const CODES = [
 
 const FOLLOW = 'inline-flex items-center gap-2 border border-black px-6 py-3 text-xs font-semibold uppercase tracking-[.2em] transition hover:bg-black hover:text-white'
 
+/** Phones get the simpler, product-first home (owner, 28 Dec 2026); tablets and computers keep the full one. */
 export default function Home() {
+  return usePhone() ? <PhoneHome /> : <DesktopHome />
+}
+
+function DesktopHome() {
   const { settings } = useSettings()
   const [products, setProducts] = useState<Product[]>([])
   useEffect(() => { listProducts().then((all) => setProducts(all.filter((p) => p.category !== CHARACTER_CATEGORY))).catch(() => {}) }, [])
@@ -46,6 +56,7 @@ export default function Home() {
     return () => clearInterval(t)
   }, [])
   const community = settings.community_url || COMMUNITY
+  const fromPrice = products.filter((p) => !saleEnded(p)).reduce((m, p) => Math.min(m, p.price), Infinity)
 
   // This week's cargo: the limited drop still on sale.
   const cargo = products.find((p) => p.sale_ends_at && !saleEnded(p))
@@ -60,28 +71,34 @@ export default function Home() {
     <>
       {/* Owner's banner from Admin > Website Control (only when switched on). */}
       <HeroBanner />
-      <section className="relative overflow-hidden bg-black text-white">
+      {/* White-led hero (audit ticket 22): the monogram pattern and red silk stay, drawn faintly on white; black is kept
+          for the brand codes band below. */}
+      <section className="hero--light relative overflow-hidden bg-white text-black">
         {/* The Smugglers Paradise monogram pattern, drifting slowly behind the hero (index.css .hero-pattern). */}
         <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><span className="hero-pattern" /></span>
         {/* The red moving silk, seen only through the pattern's icons (owner, 20 Dec 2026): the canvas is masked by
             the same tile, drifting in step with the pattern underneath. */}
         <span aria-hidden className="hero-pattern-glow pointer-events-none absolute inset-0"><GlowField mode="silk" /></span>
-        {/* Soft dark wash on the copy side so the headline always reads cleanly over the pattern. */}
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(0,0,0,.7),transparent_75%)]" />
+        {/* Soft white wash on the copy side so the headline always reads cleanly over the pattern. */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_50%,rgba(255,255,255,.85),transparent_75%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="animate-rise">
             {/* Owner, 10 Dec 2026: keep the hero clean, just the tagline and two smaller buttons. */}
             <h1 {...huntSpot('home-headline')} className="font-pirate text-[13vw] leading-[.95] sm:text-7xl lg:text-8xl">
               Faith Rewards<br /><span className="text-acid">The Brave</span>
             </h1>
+            {/* The offer in one line, so a first-time visitor knows what is sold and how buying works (audit ticket 13). */}
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-200 sm:text-base">
+              Heavyweight tees printed to order in Trinidad and Tobago{Number.isFinite(fromPrice) ? `, from ${money(fromPrice)}` : ''}. Delivery {money(settings.shipping_fee)}, pay by bank transfer.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/shop"><Button className="!bg-white !text-black hover:!bg-acid hover:!text-white">Shop <ArrowRight size={16} /></Button></Link>
-              <Link to="/design"><Button variant="outline" className="!border-white !text-white hover:!bg-white hover:!text-black"><Brush size={16} /> Design your own</Button></Link>
+              <Link to="/shop"><Button className="!bg-black !text-white hover:!bg-acid">Shop <ArrowRight size={16} /></Button></Link>
+              <Link to="/design"><Button variant="outline" className="!border-black !text-black hover:!bg-black hover:!text-white"><Brush size={16} /> Design your own</Button></Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
             {drop && frames.length > 1 ? (
-              <Link {...huntSpot('home-drop')} to={`/shop/${drop.slug}`} className="group block bg-white p-2 text-black transition hover:-translate-y-1 sm:p-3">
+              <Link {...huntSpot('home-drop')} to={`/shop/${drop.slug}`} className="group block border border-black/10 bg-white p-2 text-black transition hover:-translate-y-1 sm:p-3">
                 <XrayScan frames={frames} />
                 <span className="mt-2 flex items-baseline justify-between gap-3 border-t border-black px-1 pt-3 sm:mt-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[.15em] text-acid sm:tracking-[.25em]">
@@ -112,8 +129,10 @@ export default function Home() {
           <Link to="/shop" className="-my-3.5 shrink-0 py-3.5 text-xs font-semibold uppercase tracking-[.2em] hover:text-acid">View all</Link>
         </div>
         {shown.length ? (
-          // Grouped by tee colour, like the shop (owner, 2 Dec 2026).
-          <ColourGroups products={shown} compact />
+          // One continuous grid, tees of a colour together and closed drops last (audit ticket 20).
+          <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+            {[...byColour(shown).flatMap((g) => g.items)].sort((a, b) => Number(saleEnded(a)) - Number(saleEnded(b))).map((p, i) => <ProductCard key={p.id} product={p} delay={i} />)}
+          </div>
         ) : (
           <p className="py-10 text-center text-sm text-ink-400">New pieces are on the way.</p>
         )}
@@ -193,7 +212,7 @@ export default function Home() {
  * The community invite. Belonging first (the crew), then a reason to join now (first word on each
  * Wednesday cargo), then the cost of saying yes kept tiny (free, one tap, leave anytime).
  */
-function CommunityInvite({ href }: { href: string }) {
+export function CommunityInvite({ href }: { href: string }) {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-20">
       <div className="relative overflow-hidden bg-black px-6 py-10 text-white sm:px-12 sm:py-14">
@@ -203,7 +222,7 @@ function CommunityInvite({ href }: { href: string }) {
             <p className="text-xs font-semibold uppercase tracking-[.3em] text-acid-light">The inner circle</p>
             <h2 className="mt-3 font-pirate text-4xl leading-none sm:text-5xl">Join Smuggler World</h2>
             <p className="mt-4 max-w-lg text-white/70">
-              Be first to know when each Wednesday cargo lands, get the drop details before everyone scrolls past them, and link up with the rest of the crew.
+              Be first to know when the next drop lands, get the details before everyone scrolls past them, and link up with the rest of the crew.
             </p>
           </div>
           <div className="md:justify-self-end">
