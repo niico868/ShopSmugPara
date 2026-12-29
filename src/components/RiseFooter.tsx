@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { GlowField } from './GlowField'
 import { cx } from '../lib/format'
 
@@ -34,7 +34,7 @@ export function RiseFooter({ children, className }: { children: ReactNode; class
     const arches = () => el.querySelectorAll<SVGPathElement>('[data-arch]')
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       power.current = 1
-      arches().forEach((a) => a.setAttribute('d', archPath(1)))
+      arches().forEach((a) => bend(a, 1))
       return
     }
     setArmed(true)
@@ -49,7 +49,7 @@ export function RiseFooter({ children, className }: { children: ReactNode; class
       const p = Math.min(1, Math.max(0, (vh - r.top) / (Math.min(r.height, vh) * 0.85)))
       power.current = p
       el.style.setProperty('--rise', p.toFixed(3))
-      arches().forEach((a) => a.setAttribute('d', archPath(p)))
+      arches().forEach((a) => bend(a, p))
       if (p > 0.18) setLanded(true)
       rects = null
     }
@@ -136,29 +136,82 @@ export const phase = (i: number) => ({ 'data-phase': '', style: { '--i': i } as 
 export const depth = (d: number) => ({ 'data-depth': '', style: { '--d': d } as CSSProperties })
 
 // The wordmark's baseline: flat-ish while the footer is still coming up, a gentle upward arch once it's in place.
-const archPath = (p: number) => {
+// `sx` is the wordmark's horizontal squeeze (see ArchWordmark): the arch is drawn that much wider so that, once the
+// whole word is squeezed, it lands back on the same curve.
+const archPath = (p: number, sx = 1) => {
   const lift = 6 + 24 * p
-  return `M 20 185 Q 500 ${185 - lift * 2} 980 185`
+  const x = (n: number) => +(n / sx).toFixed(2)
+  return `M ${x(20)} 185 Q ${x(500)} ${185 - lift * 2} ${x(980)} 185`
+}
+
+/** Sets an arch path to the footer's rise `p`, keeping the wordmark's squeeze. */
+const bend = (a: SVGPathElement, p: number) => {
+  a.dataset.p = String(p)
+  a.setAttribute('d', archPath(p, Number(a.dataset.sx) || 1))
 }
 
 const WORD = 'Smugglers Paradise'
+/** How much of the 1000-wide box the word spans, and the size it is set at. */
+const SPAN = 930
+const SIZE = 150
+/** The word's natural length at SIZE in the brand font, so the first paint is right before it's measured. */
+const NATURAL = 1117
 
-/** The big name at the bottom, set along an upward arch. Each letter lights up in turn as the footer lands. */
+/**
+ * The big name at the bottom, set along an upward arch. Each letter lights up in turn as the footer lands.
+ *
+ * The word is fitted by measuring it, not with SVG's textLength: Safari on iPhone ignores textLength, so the word ran
+ * past both ends of the arch and showed cropped and off-centre (owner, iPhone 12 mini, 28 Dec 2026). Now the word is
+ * set at its natural width, the whole drawing is squeezed sideways to SPAN, and it starts exactly where it centres
+ * on the arch, so every browser draws the whole name, centred, at every screen width.
+ */
 export function ArchWordmark() {
+  const probe = useRef<SVGTextElement>(null)
+  const arch = useRef<SVGPathElement>(null)
+  const [fit, setFit] = useState({ sx: SPAN / NATURAL, start: 18 })
+
+  useLayoutEffect(() => {
+    let gone = false
+    const run = () => {
+      const t = probe.current, a = arch.current
+      if (gone || !t || !a) return
+      const natural = t.getComputedTextLength()
+      if (!natural) return
+      const sx = SPAN / natural
+      a.dataset.sx = String(sx)
+      bend(a, Number(a.dataset.p ?? 1))
+      // Centre along the finished arch (the rise only changes its length by a pixel or two).
+      const full = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      full.setAttribute('d', archPath(1, sx))
+      const start = Math.max(0, (full.getTotalLength() - natural) / 2)
+      setFit((f) => (Math.abs(f.sx - sx) < 1e-4 && Math.abs(f.start - start) < 0.1 ? f : { sx, start }))
+    }
+    run()
+    const fonts = document.fonts
+    fonts?.ready.then(run).catch(() => {})
+    fonts?.addEventListener?.('loadingdone', run)
+    window.addEventListener('resize', run)
+    return () => { gone = true; fonts?.removeEventListener?.('loadingdone', run); window.removeEventListener('resize', run) }
+  }, [])
+
   return (
     <svg viewBox="0 30 1000 170" aria-hidden className="footer-wordmark mx-auto block w-full max-w-[1400px] select-none overflow-visible">
       <defs>
-        <path id="footer-arch" data-arch d={archPath(1)} />
+        <path id="footer-arch" ref={arch} data-arch data-sx={fit.sx} d={archPath(1, fit.sx)} />
         <linearGradient id="footer-ink" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
           <stop offset="1" stopColor="#FFDEC7" />
         </linearGradient>
       </defs>
-      <text className="font-pirate" fill="url(#footer-ink)" fontSize="150">
-        <textPath href="#footer-arch" startOffset="50%" textAnchor="middle" textLength="930" lengthAdjust="spacingAndGlyphs">
-          {WORD.split('').map((c, i) => <tspan key={i} className="footer-letter" style={{ '--l': i } as CSSProperties}>{c}</tspan>)}
-        </textPath>
-      </text>
+      {/* Measures the word at its natural width; never shown. */}
+      <text ref={probe} className="font-pirate" fontSize={SIZE} visibility="hidden" x="0" y="0">{WORD}</text>
+      <g transform={`scale(${fit.sx.toFixed(5)} 1)`}>
+        <text className="font-pirate" fill="url(#footer-ink)" fontSize={SIZE}>
+          <textPath href="#footer-arch" startOffset={fit.start.toFixed(2)}>
+            {WORD.split('').map((c, i) => <tspan key={i} className="footer-letter" style={{ '--l': i } as CSSProperties}>{c}</tspan>)}
+          </textPath>
+        </text>
+      </g>
     </svg>
   )
 }

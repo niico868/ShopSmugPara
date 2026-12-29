@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ExternalLink, ImagePlus, Monitor, Smartphone, Star } from 'lucide-react'
 import { getSettings, saveProduct, saveSettings, uploadMedia } from '../../../lib/api'
-import { blankHero, loadHero, saveHero, type HeroBanner } from '../../../lib/siteContent'
+import { blankHero, loadHero, loadPhoneStrip, saveHero, savePhoneStrip, type HeroBanner } from '../../../lib/siteContent'
+import { DEFAULT_STRIP, STRIP_KEYS, STRIP_NAMES, resolveStrip, type PhoneStrip, type StripKey } from '../../../lib/phoneStrip'
+import { PhoneHeroStrip } from '../../../components/phone/PhoneHeroStrip'
 import { HeroBannerView } from '../../../components/HeroBanner'
 import type { Settings } from '../../../lib/types'
 import { cx, money } from '../../../lib/format'
@@ -14,6 +16,7 @@ import { Btn, Confirm, Field, In, NotConnected, PageHero, Panel, Pill, Sel, Skel
 import { ProductThumb } from './ItemThumb'
 
 const SQL_LINK = 'https://github.com/niico868/ShopSmugPara/blob/main/supabase/2026-12-08-hero-banner.sql'
+const STRIP_SQL_LINK = 'https://github.com/niico868/ShopSmugPara/blob/main/supabase/2026-12-28-phone-strip.sql'
 const SQL_EDITOR = 'https://supabase.com/dashboard/project/lagtnvbimfbllcivwyxy/sql/new'
 
 export default function Website() {
@@ -26,6 +29,7 @@ export default function Website() {
       </PageHero>
       <Announcement />
       <Hero />
+      <PhoneStripPanel />
       <Featured />
       <Panel className="p-4 sm:p-5">
         <h2 className="font-display text-lg font-bold">Header, footer & social links</h2>
@@ -158,6 +162,111 @@ function Hero() {
       </div>
       <Confirm open={ask} onClose={() => setAsk(false)} busy={busy} onConfirm={publish} confirmLabel="Publish to smugpara.com" title="Publish the hero banner?"
         body={h?.hero_enabled ? 'It goes live on the smugpara.com home page straight away.' : 'The banner is switched off, so customers won\'t see it. Your text and photos are saved for later.'} />
+    </Panel>
+  )
+}
+
+// ---------------------------------------------------------------------------
+const SOON = '__soon'
+const STRIP_HINTS: Record<StripKey, string> = {
+  featured: 'Pick for me uses your first starred product.',
+  model: 'Shows the product\'s model photo (a photo with "model" in its file name), or upload one here.',
+  latest: 'The newest kind of piece. Not live yet? Choose Coming soon, then pick it here once its page is up.',
+}
+
+/** The three photos at the top of the phone home page (lib/phoneStrip). */
+function PhoneStripPanel() {
+  const { products } = useCommand()
+  const { reload } = useSettings()
+  const [strip, setStrip] = useState<PhoneStrip | null>(null)
+  const [saved, setSaved] = useState<PhoneStrip | null>(null)
+  const [ready, setReady] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const files = useRef<Partial<Record<StripKey, HTMLInputElement | null>>>({})
+  useEffect(() => { loadPhoneStrip().then((r) => { setStrip(r.strip); setSaved(r.strip); setReady(r.ready) }).catch((e) => { toast.error(e.message); setStrip(DEFAULT_STRIP) }) }, [])
+
+  const live = (products ?? []).filter((p) => p.active && !saleEnded(p) && p.category !== 'Character')
+  const set = (k: StripKey, patch: Partial<PhoneStrip[StripKey]>) => strip && setStrip({ ...strip, [k]: { ...strip[k], ...patch } })
+  const pick = (k: StripKey, f?: File) => {
+    if (!f) return
+    const r = new FileReader()
+    r.onload = () => set(k, { image: r.result as string })
+    r.readAsDataURL(f)
+  }
+  const publish = async () => {
+    if (!strip) return
+    setBusy(true)
+    try {
+      const next = { ...strip }
+      for (const k of STRIP_KEYS) if (next[k].image.startsWith('data:')) next[k] = { ...next[k], image: await uploadMedia(next[k].image, 'products') }
+      await savePhoneStrip(next)
+      setStrip(next); setSaved(next); reload()
+      toast.success('Phone photo strip is live on smugpara.com')
+    } catch (e) { toast.error((e as Error).message) } finally { setBusy(false) }
+  }
+  const dirty = JSON.stringify(strip) !== JSON.stringify(saved)
+  const tiles = strip ? resolveStrip(strip, live) : []
+
+  return (
+    <Panel className="p-4 sm:p-5" as="section">
+      <div id="phone-strip" className="flex scroll-mt-24 items-center justify-between">
+        <h2 className="font-display text-lg font-bold">Phone photo strip</h2>
+        {ready ? <Pill tone="green">Live</Pill> : <Pill tone="amber">Needs setup</Pill>}
+      </div>
+      <p className="mb-3 text-sm text-cmd-grey">Three photos across the top of the home page on phones. Each one opens its product.</p>
+      {!ready && (
+        <div className="mb-4 rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm">
+          <p className="font-semibold text-amber-200">One-time setup</p>
+          <p className="mt-1 text-cmd-ivory/80">Phones already show the strip with its starting picks. To change them here, the database needs one field first. <a href={STRIP_SQL_LINK} target="_blank" rel="noreferrer" className="text-cmd-blue underline">Open the SQL file</a>, copy all of it, paste it into the <a href={SQL_EDITOR} target="_blank" rel="noreferrer" className="text-cmd-blue underline">Supabase SQL editor</a> and press Run. Then refresh this page.</p>
+        </div>
+      )}
+      {!strip || !products ? <Skel className="h-64" /> : (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="space-y-4">
+            {STRIP_KEYS.map((k, i) => {
+              const tile = tiles.find((t) => t.key === k)
+              return (
+                <div key={k} className="grid grid-cols-[64px_1fr] gap-3 border-b border-cmd-line pb-4 last:border-0 last:pb-0">
+                  <div>
+                    <button type="button" onClick={() => files.current[k]?.click()} aria-label={`Photo for the ${STRIP_NAMES[k].toLowerCase()}`} className="grid aspect-[3/5] w-full place-items-center overflow-hidden rounded-[10px] border border-dashed border-cmd-line bg-white text-cmd-grey hover:border-cmd-coral">
+                      {tile?.src ? <img src={tile.src} alt="" className={cx('h-full w-full', tile.worn ? 'object-cover' : 'object-contain')} /> : <span className="flex flex-col items-center gap-1 text-[10px]"><ImagePlus size={16} /> Upload</span>}
+                    </button>
+                    {strip[k].image && <button type="button" onClick={() => set(k, { image: '' })} className="mt-1 text-[11px] text-cmd-grey hover:text-cmd-coral">Use product photo</button>}
+                    <input ref={(el) => { files.current[k] = el }} type="file" accept="image/*" hidden onChange={(e) => pick(k, e.target.files?.[0])} />
+                  </div>
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold uppercase tracking-[.14em] text-cmd-ivory">{i + 1}. {STRIP_NAMES[k]}</p>
+                    <Field label="Opens this product" hint={STRIP_HINTS[k]}>
+                      <Sel value={strip[k].product || (strip[k].title ? SOON : '')} onChange={(e) => {
+                        const v = e.target.value
+                        if (v === SOON) set(k, { product: '', title: strip[k].title || 'New piece', label: strip[k].label === DEFAULT_STRIP[k].label ? 'Coming soon' : strip[k].label })
+                        else set(k, { product: v, title: '' })
+                      }}>
+                        <option value="">Pick for me</option>
+                        <option value={SOON}>Coming soon (no product page yet)</option>
+                        {live.map((p) => <option key={p.id} value={p.slug}>{p.name}</option>)}
+                      </Sel>
+                    </Field>
+                    {!strip[k].product && strip[k].title && (
+                      <Field label="Name shown" hint="Opens nothing until you pick its product above."><In value={strip[k].title} onChange={(e) => set(k, { title: e.target.value })} maxLength={24} /></Field>
+                    )}
+                    <Field label="Small word above the photo"><In value={strip[k].label} onChange={(e) => set(k, { label: e.target.value })} maxLength={18} placeholder={DEFAULT_STRIP[k].label} /></Field>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          <div>
+            <span className="cmd-label">Phone preview</span>
+            <div className="pointer-events-none mx-auto max-w-[300px] overflow-hidden rounded-xl border border-cmd-line bg-white text-black"><PhoneHeroStrip strip={strip} products={live} /></div>
+            <p className="mt-2 text-center text-xs text-cmd-grey">Upload a photo to use your own for a slot, or leave it to use the product&rsquo;s photo.</p>
+          </div>
+        </div>
+      )}
+      <div className="mt-4 flex justify-end gap-2">
+        {dirty && <Btn tone="ghost" onClick={() => setStrip(saved)}>Undo changes</Btn>}
+        <Btn busy={busy} disabled={!dirty || !ready || !strip} onClick={publish}>Publish strip</Btn>
+      </div>
     </Panel>
   )
 }
