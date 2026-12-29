@@ -27,23 +27,35 @@ import { cardLines } from '../lib/cardLines'
 import { WHATSAPP } from '../lib/brand'
 
 /**
- * Size charts per fit, chest and length in cm (audit ticket 16). Each product shows only the sizes it sells.
- * Oversized and cropped measurements come from the owner; until a fit has its own numbers, the page says so
- * instead of showing the regular chart for it.
+ * Size charts per fit, chest width and length in inches with the tee laid flat (audit ticket 16). Each product shows
+ * only the sizes it sells; a size with no numbers yet gets a "message us" line instead of a guess.
  */
-type Fit = 'regular' | 'oversized' | 'cropped'
-// Chest width and length in inches, measured with the tee laid flat (audit ticket 16, owner 28 Dec 2026).
+type Fit = 'regular' | 'oversized' | 'cropped' | 'superCropped'
 // Regular: the Shaka Wear chart the design studio already uses. Oversized: Shaka Wear's 7.5 oz Garment Dye Drop
-// Shoulder (SHGDD) chart, shakawear.com/pages/size-chart-garment-dye-drop-shoulder. Cropped: owner's own numbers.
+// Shoulder (SHGDD) chart, shakawear.com/pages/size-chart-garment-dye-drop-shoulder.
+// Cropped (Sovereignty): owner's XL is 24 wide by 22 long (29 Dec 2026); the other sizes step 2 in of chest and 1 in of
+// length per size from it. Super cropped (Sovereignty Female): the same chart cropped 4 in shorter, per the owner.
+const step = (xl: [number, number], sizes: string[], lengthCut = 0) => {
+  const order = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']
+  return Object.fromEntries(sizes.map((sz) => {
+    const d = order.indexOf(sz) - order.indexOf('XL')
+    return [sz, [String(xl[0] + 2 * d), String(xl[1] + d - lengthCut)]]
+  })) as Record<string, [string, string]>
+}
+const CROP_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']
 const GUIDES: Record<Fit, Record<string, [string, string]>> = {
   regular: { S: ['18', '28'], M: ['20', '29'], L: ['22', '30'], XL: ['24', '31'], '2XL': ['26', '32'], '3XL': ['28', '33'] },
   oversized: { XS: ['20 3/4', '25 3/4'], S: ['22 3/4', '26 3/4'], M: ['24 3/4', '27 1/4'], L: ['26 1/2', '29 1/4'], XL: ['28', '31 1/4'], '2XL': ['30', '31 1/4'] },
-  cropped: { XL: ['24', '22'] },
+  cropped: step([24, 22], CROP_SIZES),
+  superCropped: step([24, 22], CROP_SIZES, 4),
 }
-const FIT_NAME: Record<Fit, string> = { regular: 'Regular fit', oversized: 'Oversized fit', cropped: 'Cropped fit' }
+const FIT_NAME: Record<Fit, string> = { regular: 'Regular fit', oversized: 'Oversized fit', cropped: 'Oversized cropped fit', superCropped: 'Super cropped fit' }
 const fitOf = (p: P): Fit => {
+  const about = (p.description ?? '').toLowerCase()
+  if (p.slug === 'sovereignty-fm' || /(super|extra)[ -]cropped/.test(about)) return 'superCropped'
   const line = cardLines(p)[0]?.toLowerCase() ?? ''
-  return line.includes('crop') ? 'cropped' : line.includes('oversized') && !line.includes('regular or') ? 'oversized' : 'regular'
+  if (line.includes('crop') || about.includes('cropped')) return 'cropped'
+  return line.includes('oversized') && !line.includes('regular or') ? 'oversized' : 'regular'
 }
 
 /** Shrinks the title with its column so the longest word (e.g. SOVEREIGNTY) fits on one line. The poster font runs about 0.9em per letter. */
